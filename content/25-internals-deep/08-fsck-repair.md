@@ -25,7 +25,7 @@ git fsck --full
    ```bash
    git fetch origin
    ```
-2. **Copy the missing object** from another clone: `git cat-file -p <id>` there, or copy the pack.
+2. **Copy the missing object** from another clone. For a blob: `git cat-file blob <id> > file` there, then `git hash-object -w file` here. Or copy that clone's pack files into `.git/objects/pack/`.
 3. **Remove empty loose objects** shown by fsck, then fetch again.
 4. **Fix a bad ref** with the reflog: `git reflog show main`, then `git update-ref refs/heads/main <good-id>`.
 5. **Last resort:** clone fresh and copy your uncommitted files over.

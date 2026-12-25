@@ -35,7 +35,10 @@ Answer `good` or `bad` after each `cat price.txt`, until Git names the first bad
 
 ## 4. Understand before you fix
 
+Make sure the bisect is finished first, or `HEAD~2` means a different commit:
+
 ```try
+git bisect reset
 git show HEAD~2
 ```
 

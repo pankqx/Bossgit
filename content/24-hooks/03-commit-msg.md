@@ -38,6 +38,8 @@ echo 'npx --no -- commitlint --edit "$1"' > .husky/commit-msg
 ```sh
 #!/bin/sh
 # branch feat/SHOP-123-cart  →  message starts with "SHOP-123: "
+# $2 says where the message came from; skip merges and amends so the ticket is not added twice
+case "$2" in merge|commit) exit 0 ;; esac
 ticket=$(git rev-parse --abbrev-ref HEAD | grep -oE '[A-Z]+-[0-9]+')
 [ -n "$ticket" ] && sed -i.bak "1s/^/$ticket: /" "$1"
 ```

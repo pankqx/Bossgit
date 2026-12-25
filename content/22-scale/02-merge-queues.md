@@ -31,7 +31,7 @@ In a **ruleset** for `main`: **Require merge queue**. Your CI must also run on t
 ```yaml
 on:
   pull_request:
-  merge_group:        # required, or the queue waits forever
+  merge_group:        # required: without it the required checks never run, and queued PRs time out
 ```
 
 ```tip

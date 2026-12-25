@@ -10,7 +10,7 @@ A **hook** is a script that Git runs automatically at a certain moment: before a
 ls .git/hooks
 ```
 
-A new repo has sample hooks ending in `.sample`. To activate one, make a file with the exact hook name (no extension) and make it executable.
+In a real repo, `git init` puts sample hooks there, ending in `.sample` (BossGit's lab keeps the folder empty). To activate one, make a file with the exact hook name (no extension) and make it executable.
 
 ## The hooks you will actually use
 

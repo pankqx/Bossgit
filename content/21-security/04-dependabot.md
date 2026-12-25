@@ -13,7 +13,7 @@ Your app has 900 dependencies. Every week, some of them get security fixes. You 
 | **Security updates** | Opens a PR that upgrades the vulnerable package to a fixed version |
 | **Version updates** | Opens PRs to keep dependencies up to date on a schedule |
 
-Turn the first two on in **Settings → Code security**. Version updates need a config file:
+Turn the first two on in the repo's **Settings → Advanced Security**. Version updates need a config file:
 
 ```yaml
 # .github/dependabot.yml

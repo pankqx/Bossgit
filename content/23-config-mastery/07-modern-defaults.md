@@ -17,7 +17,7 @@ Git keeps old defaults for backward compatibility. Experienced developers change
   followTags = true                 # push annotated tags that point at pushed commits
 [fetch]
   prune = true                      # forget remote branches that were deleted
-  pruneTags = true
+  pruneTags = true                  # also deletes LOCAL tags the remote does not have
 [rebase]
   autoStash = true                  # stash around a rebase
   autoSquash = true                 # use fixup! commits automatically
@@ -38,7 +38,7 @@ Git keeps old defaults for backward compatibility. Experienced developers change
 [help]
   autocorrect = prompt              # "did you mean...?"
 [core]
-  fsmonitor = true                  # faster status in big repos
+  fsmonitor = true                  # faster status in big repos (macOS and Windows)
 ```
 
 ```try

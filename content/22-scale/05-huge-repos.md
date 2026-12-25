@@ -8,7 +8,7 @@ When a repo has a million files or a decade of history, `git status` can take se
 ## Turn on the built-in boosters
 
 ```bash
-git maintenance start            # background jobs: prefetch, commit-graph, repack, gc
+git maintenance start            # background jobs: prefetch, commit-graph, loose objects, incremental repack, pack-refs
 git config core.fsmonitor true   # a file watcher tells Git what changed (macOS and Windows)
 git config core.untrackedCache true
 git config feature.manyFiles true

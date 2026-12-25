@@ -28,7 +28,7 @@ git log --oneline --graph --all
 ## Rules teams use
 
 - Create `release/X.Y` when a version is feature complete. Only **fixes** go in.
-- **Fix on main first, then cherry-pick** to the release branch (upstream first). This way no fix is ever forgotten in the next version. Google, Chromium and Kubernetes all work like this.
+- **Fix on main first, then cherry-pick** to the release branch (upstream first). This way no fix is ever forgotten in the next version. Google, Chromium and Kubernetes all work like this. (The try above went the other way, as in an emergency patch. Then the cherry-pick to main is the step you must never skip.)
 - Use `cherry-pick -x` so every backport points at its original.
 - Protect release branches like main.
 - Decide how many old versions you support, and write it in SECURITY.md.

@@ -18,7 +18,7 @@ remote:     locations:
 remote:       - commit: 8a2e1f0  path: config/.env:2
 ```
 
-Both are on by default for public repositories and free for them. Private repos need GitHub Secret Protection (part of Advanced Security) in organizations. Personal accounts can turn on push protection for themselves in **Settings → Code security**.
+Both are free for public repositories: secret scanning runs automatically and push protection is on by default. Private repos in organizations need **GitHub Secret Protection**, a paid product on the Team and Enterprise plans (repo **Settings → Advanced Security**). Your personal account also has **Push protection for yourself** (profile **Settings → Code security**), on by default for pushes to public repositories.
 
 ## When push protection blocks you
 
@@ -32,7 +32,7 @@ Both are on by default for public repositories and free for them. Private repos 
 Run a scanner before every commit, with a pre-commit hook (module 24):
 
 ```bash
-gitleaks protect --staged          # or: trufflehog, detect-secrets
+gitleaks git --pre-commit --staged   # older gitleaks: gitleaks protect --staged. Others: trufflehog, detect-secrets
 ```
 
 ```quiz

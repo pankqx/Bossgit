@@ -21,7 +21,7 @@ flowchart TD
 | **blob** | a file's content | just the bytes, no name |
 | **tree** | a folder | a list of names, each pointing to a blob or another tree |
 | **commit** | a snapshot | one root tree, parent commit(s), author, committer, message |
-| **tag** (annotated) | a label | a pointer to a commit, tagger, message |
+| **tag** (annotated) | a label | a pointer to an object (almost always a commit), tagger, message |
 
 ## Walk down from a commit
 
@@ -49,7 +49,7 @@ git cat-file -p v1
 A commit does **not** store "what changed". It stores the **whole project** as a tree. Unchanged files point to the **same** blob as before, so nothing is duplicated. Diffs are calculated when you ask for them.
 
 ```fact
-Because a blob has no name, renaming a file without changing it costs nothing. The new tree points at the same blob. Git detects renames afterwards by comparing content.
+Because a blob has no name, renaming a file without changing it stores no new blob. Only a small new tree is written, pointing at the same blob. Git detects renames afterwards by comparing content.
 ```
 
 ```quiz

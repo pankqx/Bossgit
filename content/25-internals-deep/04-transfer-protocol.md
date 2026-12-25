@@ -18,14 +18,14 @@ sequenceDiagram
   Server-->>You: packfile with only the missing objects
 ```
 
-1. **Ref advertisement**: the server lists its refs. Protocol v2 (default since Git 2.26) lets you ask only for the refs you care about, which is much faster for repos with thousands of branches.
+1. **Ref advertisement**: the server lists its refs. Protocol v2 (the default since Git 2.28) lets you ask only for the refs you care about, which is much faster for repos with thousands of branches.
 2. **Negotiation**: your Git says **want** (tips it needs) and **have** (commits it already has). They find the common ancestors.
 3. The server builds a **packfile** with only the missing objects, already delta-compressed, and streams it.
 4. Your Git indexes the pack and updates `refs/remotes/origin/*`.
 
 ## Push is the reverse
 
-Your Git asks which refs the server has, works out what the server is missing, sends a pack, and asks the server to update refs: "move `main` from X to Y". The server refuses if Y is not a descendant of X (non-fast-forward), unless forced.
+Push still uses the older protocol: the server lists its refs, your Git works out what the server is missing, sends a pack, and asks the server to update refs: "move `main` from X to Y". The server refuses if Y is not a descendant of X (non-fast-forward), unless forced.
 
 ## Transports
 

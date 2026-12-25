@@ -28,7 +28,7 @@ GitHub links this file in the **Security** tab and on the new-issue page.
 
 ## Private vulnerability reporting
 
-Turn it on in **Settings → Code security → Private vulnerability reporting**. Reporters get a private form. You then work in a **draft security advisory**: discuss privately, make a **temporary private fork** to fix it, request a **CVE** id, and publish the advisory with the release. Dependabot then alerts everyone who uses the vulnerable versions.
+Turn it on in the repo's **Settings → Advanced Security → Private vulnerability reporting**. Reporters get a private form. You then work in a **draft security advisory**: discuss privately, make a **temporary private fork** to fix it, request a **CVE** id, and publish the advisory with the release. Dependabot then alerts everyone who uses the vulnerable versions.
 
 ## If you find a hole in someone else's project
 

@@ -10,14 +10,14 @@ setup: mkdir app && cd app && git init -q && echo "app" > README.md && git add .
 
 ```try
 mkdir .githooks
-echo "#!/bin/sh" > .githooks/pre-commit
+echo '#!/bin/sh' > .githooks/pre-commit
 echo "npm run lint" >> .githooks/pre-commit
 git config core.hooksPath .githooks
 git add .githooks && git commit -m "chore: share git hooks"
 git config core.hooksPath
 ```
 
-On a real system also run `chmod +x .githooks/*`, and commit that (Git stores the executable bit). Each developer runs the `git config` line once, or a setup script does it.
+Use single quotes around `#!/bin/sh`: in a real bash or zsh terminal, `!` inside double quotes triggers history expansion and fails with "event not found". On a real system also run `chmod +x .githooks/*`, and commit that (Git stores the executable bit). Each developer runs the `git config` line once, or a setup script does it.
 
 ## Husky (JavaScript projects)
 

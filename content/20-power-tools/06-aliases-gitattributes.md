@@ -34,15 +34,26 @@ An alias starting with `!` runs a shell command. `gone` deletes local branches w
 A `.gitattributes` file in the repo tells Git how to treat files:
 
 ```
-* text=auto eol=lf                # normalise line endings to LF in the repo
-*.sh text eol=lf                  # scripts must keep LF, even on Windows
+# Normalise line endings to LF, in the repo and on checkout
+* text=auto eol=lf
+# Scripts must keep LF, even on Windows; .bat files need CRLF
+*.sh text eol=lf
 *.bat text eol=crlf
-*.png binary                      # never diff or merge as text
-package-lock.json -diff merge=ours  # hide noisy diffs; on conflict keep ours (needs a merge driver)
-*.md diff=markdown                # nicer hunk headers
-docs/** linguist-documentation    # GitHub's language bar ignores docs
+# Never diff or merge as text
+*.png binary
+# Hide noisy diffs; on conflict keep ours (needs a merge driver called "ours")
+package-lock.json -diff merge=ours
+# Nicer hunk headers
+*.md diff=markdown
+# GitHub's language bar ignores these
+docs/** linguist-documentation
 vendor/** linguist-vendored
-*.psd filter=lfs diff=lfs merge=lfs -text   # Git LFS
+# Git LFS
+*.psd filter=lfs diff=lfs merge=lfs -text
+```
+
+```warn
+In `.gitattributes`, a `#` starts a comment **only at the start of a line**. A comment at the end of a rule is read as more attributes, and Git warns `"#" is not a valid attribute name`.
 ```
 
 ```tip
