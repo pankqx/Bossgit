@@ -938,7 +938,7 @@ export class Shell {
       ? 'You have unmerged paths.\n  (fix conflicts and run "git commit")\n  (use "git merge --abort" to abort the merge)'
       : 'All conflicts fixed but you are still merging.\n  (use "git commit" to conclude merge)'
     if (op.kind === 'rebase') {
-      const line = async (oid: string) => `   pick ${short(oid)} ${subjectOf((await this.readCommit(dir, oid)).message)}`
+      const line = async (oid: string) => `   pick ${short(oid)} # ${subjectOf((await this.readCommit(dir, oid)).message)}`
       const done = op.done ?? [], todo = op.todo ?? []
       const lines: string[] = []
       if (!done.length) lines.push('No commands done.')
@@ -1544,7 +1544,7 @@ export class Shell {
         const oid = await this.resolve(dir, `refs/heads/${name}`).catch(() => fail(out + `error: branch '${name}' not found`))
         const head = await this.headOid(dir)
         if (p.has('-d', '--delete') && !p.has('-D') && head && !(await this.isAncestor(dir, oid, head)))
-          fail(`error: the branch '${name}' is not fully merged.\nIf you are sure you want to delete it, run 'git branch -D ${name}'`)
+          fail(`error: the branch '${name}' is not fully merged\nIf you are sure you want to delete it, run 'git branch -D ${name}'`)
         await git.deleteBranch({ fs: this.fs, dir, ref: name })
         out += `Deleted branch ${name} (was ${short(oid)}).\n`
       }
@@ -1557,7 +1557,7 @@ export class Shell {
       const names = await git.listBranches({ fs: this.fs, dir })
       if (!names.includes(a!) && (a !== cur || (await this.headOid(dir)))) fail(`error: refname refs/heads/${a} not found\nfatal: Branch rename failed`)
       if (names.includes(b!) && !p.has('-M')) fail(`fatal: a branch named '${b}' already exists`)
-      if (!/^[A-Za-z0-9._\/-]+$/.test(b!) || b!.endsWith('/') || b!.includes('..')) fail(`fatal: '${b}' is not a valid branch name`)
+      if (!/^[A-Za-z0-9._\/-]+$/.test(b!) || b!.endsWith('/') || b!.includes('..')) fail(`fatal: '${b}' is not a valid branch name\nhint: See 'git help check-ref-format'`)
       if (!names.includes(a!)) { await this.writeText(`${dir}/.git/HEAD`, `ref: refs/heads/${b}\n`); return '' }
       if (names.includes(b!)) await git.deleteBranch({ fs: this.fs, dir, ref: b! })
       await git.renameBranch({ fs: this.fs, dir, oldref: a!, ref: b!, checkout: a === cur })
@@ -1566,7 +1566,7 @@ export class Shell {
     if (p.pos.length && !p.has('--list')) {
       const [name, start] = p.pos
       if (!(await this.headOid(dir)) && !start) fail(`fatal: not a valid object name: '${cur}'`)
-      if (!/^[A-Za-z0-9._\/-]+$/.test(name) || name.endsWith('/') || name.includes('..')) fail(`fatal: '${name}' is not a valid branch name`)
+      if (!/^[A-Za-z0-9._\/-]+$/.test(name) || name.endsWith('/') || name.includes('..')) fail(`fatal: '${name}' is not a valid branch name\nhint: See 'git help check-ref-format'`)
       if (name === cur && !detached && p.has('-f', '--force')) fail(`fatal: cannot force update the current branch.`)
       if (!p.has('-f', '--force') && (await git.listBranches({ fs: this.fs, dir })).includes(name)) fail(`fatal: a branch named '${name}' already exists`)
       const oid = await this.resolve(dir, start ?? 'HEAD').catch(() => fail(`fatal: not a valid object name: '${start}'`))
@@ -1676,7 +1676,7 @@ export class Shell {
     const from = await this.headName(dir)
     if (create) {
       if (exists && !force) fail(`fatal: a branch named '${name}' already exists`)
-      if (!/^[A-Za-z0-9._\/-]+$/.test(name) || name.endsWith('/') || name.includes('..') || name.startsWith('-')) fail(`fatal: '${name}' is not a valid branch name`)
+      if (!/^[A-Za-z0-9._\/-]+$/.test(name) || name.endsWith('/') || name.includes('..') || name.startsWith('-')) fail(`fatal: '${name}' is not a valid branch name\nhint: See 'git help check-ref-format'`)
       const head = await this.headOid(dir)
       if (!head && !start) {
         // unborn branch: just point HEAD at the new name
@@ -2136,7 +2136,7 @@ export class Shell {
   private async gRebase(dir: string, args: string[]) {
     const p = parseArgs(args, ['--onto'])
     const s = await this.state(dir)
-    if (p.has('--abort', '--continue', '--skip', '--quit') && s.op?.kind !== 'rebase') fail('fatal: No rebase in progress?')
+    if (p.has('--abort', '--continue', '--skip', '--quit') && s.op?.kind !== 'rebase') fail('fatal: no rebase in progress')
     if (p.has('--abort')) {
       const { branch, orig } = s.op!
       s.op = undefined; s.conflicts = []; s.kinds = {}; s.stages = {}; await this.saveState(dir, s)
@@ -2219,7 +2219,7 @@ export class Shell {
         return result.log.map(l => (l.startsWith('CONFLICT') ? C.red(l) : l) + '\n').join('') +
           `error: could not apply ${short(oid)}... ${subject}\n` +
           hint(`Resolve all conflicts manually, mark them as resolved with\n"git add/rm <conflicted_files>", then run "git rebase --continue".\nYou can instead skip this commit: run "git rebase --skip".\nTo abort and get back to the state before "git rebase", run "git rebase --abort".`) +
-          `\nCould not apply ${short(oid)}... ${subject}\n`
+          `\nCould not apply ${short(oid)}... # ${subject}\n`
       }
       // a commit that changes nothing any more is dropped, like git does
       if (touched.length) {
@@ -2494,7 +2494,7 @@ export class Shell {
       const up = branch ? await this.getConfig(dir, `branch.${branch}.remote`) : undefined
       if (!up) {
         const remotes = await git.listRemotes({ fs: this.fs, dir })
-        if (!remotes.length) fail('fatal: No configured push destination.\nEither specify the URL from the command-line or configure a remote repository using\n\n    git remote add <name> <url>\n\nand then push using the remote name\n\n    git push <name>')
+        if (!remotes.length) fail('fatal: No configured push destination.\nEither specify the URL from the command-line or configure a remote repository using\n\n    git remote add <name> <url>\n\nand then push using the remote name\n\n    git push <name>\n\nTo push to multiple remotes at once, configure a remote group using\n\n    git config remotes.<groupname> "<remote1> <remote2>"\n\nand then push using the group name\n\n    git push <groupname>')
         fail(`fatal: The current branch ${branch} has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream ${remotes[0].remote} ${branch}\n\nTo have this happen automatically for branches without a tracking\nupstream, see 'push.autoSetupRemote' in 'git help config'.\n`)
       }
       remote = up!
@@ -2591,6 +2591,11 @@ export class Shell {
         await git.writeRef({ fs: this.fs, dir, ref: `refs/remotes/${remote}/${b}`, value: oid, force: true })
         lines.push(old ? `   ${short(old)}..${short(oid)}  ${b.padEnd(10)} -> ${remote}/${b}` : ` * [new branch]      ${b.padEnd(10)} -> ${remote}/${b}`)
       }
+      // since Git 2.48 a fetch also records the remote's default branch (origin/HEAD) when it is missing
+      const remoteHead = (await this.readText(rdir + '/HEAD').catch(() => '')).match(/^ref: refs\/heads\/(.+)$/m)?.[1]
+      if (remoteHead && remoteBranches.includes(remoteHead) && !(await this.exists(`${dir}/.git/refs/remotes/${remote}/HEAD`))) {
+        await this.writeText(`${dir}/.git/refs/remotes/${remote}/HEAD`, `ref: refs/remotes/${remote}/${remoteHead}\n`)
+      }
       if (p.has('--prune', '-p')) {
         for (const b of await git.listBranches({ fs: this.fs, dir, remote })) {
           if (b !== 'HEAD' && !remoteBranches.includes(b)) { await git.deleteRef({ fs: this.fs, dir, ref: `refs/remotes/${remote}/${b}` }); lines.push(` - [deleted]         (none)     -> ${remote}/${b}`) }
@@ -2679,7 +2684,7 @@ export class Shell {
   private async gClean(dir: string, args: string[]) {
     const p = parseArgs(args)
     const dry = p.has('-n', '--dry-run')
-    if (!dry && !p.has('-f', '--force')) fail('fatal: clean.requireForce defaults to true and neither -i, -n, nor -f given; refusing to clean')
+    if (!dry && !p.has('-f', '--force')) fail('fatal: clean.requireForce is true and -f not given: refusing to clean')
     // -x also removes ignored files: then every file the index does not know is fair game
     let paths: string[]
     if (p.has('-x')) {
@@ -2712,7 +2717,7 @@ export class Shell {
       s.bisect.good = []; s.bisect.bad = undefined
       await save()
       const given = revs.filter(a => !a.startsWith('-'))
-      if (!given.length) return 'status: waiting for both good and bad commits\n'
+      if (!given.length) return "status: waiting for both 'good' and 'bad' commits\n"
       s.bisect.bad = await this.resolve(dir, given[0])
       for (const g of given.slice(1)) s.bisect.good.push(await this.resolve(dir, g))
       await save()
@@ -2736,15 +2741,15 @@ export class Shell {
   /** pick the next commit to test, the way git does: the one that splits the suspects most evenly */
   private async bisectNext(dir: string, s: BossState) {
     const b = s.bisect!
-    if (!b.bad && !b.good.length) return 'status: waiting for both good and bad commits\n'
-    if (!b.good.length) return 'status: waiting for good commit(s), bad commit known\n'
-    if (!b.bad) return `status: waiting for bad commit, ${plural(b.good.length, 'good commit')} known\n`
+    if (!b.bad && !b.good.length) return "status: waiting for both 'good' and 'bad' commits\n"
+    if (!b.good.length) return "status: waiting for 'good' commit(s), 'bad' commit known\n"
+    if (!b.bad) return `status: waiting for 'bad' commit, ${plural(b.good.length, "'good' commit")} known\n`
     const goodSet = new Set((await this.commitsFrom(dir, b.good)).map(x => x.oid))
     const suspects = (await this.commitsFrom(dir, [b.bad])).filter(x => !goodSet.has(x.oid))
     if (!suspects.length) fail('Some good revs are not ancestors of the bad rev.\ngit bisect cannot work properly in this case.\nMaybe you mistook good and bad revs?')
     if (suspects.length === 1) {
       const c = suspects[0]
-      return C.bold(`${c.oid} is the first bad commit`) + '\n' + (await this.formatLog(dir, [c], parseArgs([]))) + '\n' +
+      return C.bold(`${c.oid} is the first 'bad' commit`) + '\n' + (await this.formatLog(dir, [c], parseArgs([]))) + '\n' +
         this.statText(await this.treeFiles(dir, c.commit.parent[0] ?? null), await this.treeFiles(dir, c.oid), true)
     }
     const inSet = new Set(suspects.map(x => x.oid))

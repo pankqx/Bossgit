@@ -1,7 +1,8 @@
-// Differential tests: every scenario runs in BossGit and in real git 2.4x,
+// Differential tests: every scenario runs in BossGit and in real git,
 // then the repositories are compared (branches, HEAD, commit graph by message,
 // working folder, staging area, conflicts) plus the output of chosen commands.
-// See harness.ts for the script line prefixes (= ^ ~ @state).
+// See harness.ts for the script line prefixes (= ^ ~ @state). The wording of
+// output is compared only with git 2.56 or newer (see WORDING_GIT).
 import { describe, it, expect } from 'vitest'
 import { execFileSync } from 'node:child_process'
 import { play, report, BossSide, norm } from './harness'
@@ -20,7 +21,7 @@ describe.skipIf(!hasGit).concurrent('BossGit behaves like real git', () => {
 
   // the harness itself must notice a difference, or every test above would pass for nothing
   it('notices when the two sides differ', async () => {
-    const ms = await play({ name: 'self-check', script: ['git init -q project', 'cd project', '= echo $HOME', 'echo "a" > a.txt', 'git add a.txt', 'git commit -q -m "One"', 'git commit -q --amend -m "Two"'] })
+    const ms = await play({ name: 'self-check', script: ['git init -q project', 'cd project', '= echo $HOME', 'echo "a" > a.txt', 'git add a.txt', 'git commit -q -m "One"', 'git commit -q --amend -m "Two"'] }, { wording: true })
     expect(ms.map(m => m.at)).toEqual(['echo $HOME'])
     const ms2 = await play({ name: 'self-check 2', script: ['git init -q project', 'cd project', 'echo "a" > a.txt', 'git add a.txt', '@state'] })
     expect(ms2).toEqual([])

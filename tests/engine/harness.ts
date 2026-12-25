@@ -6,7 +6,7 @@
 // Commit ids never match (BossGit uses the wall clock for dates), so state is
 // compared by structure: every commit is described by its message, its
 // parents' messages and its files.
-import { execFile } from 'node:child_process'
+import { execFile, execFileSync } from 'node:child_process'
 import { promisify } from 'node:util'
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, statSync, rmSync, existsSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -324,10 +324,21 @@ export type Mismatch = { at: string; boss: unknown; real: unknown }
 /** the wording learners read: errors, conflicts and git's main status lines */
 export function keyLines(out: string): string[] {
   return norm(out).split('\n').map(l => l.trim()).filter(l =>
-    /^(fatal|error|CONFLICT|Auto-merging|Already|Fast-forward|Updating|Successfully|Switched|HEAD is now|Deleted|On branch|nothing|Your branch|Saved|Dropped|No local changes|Merge made|Automatic merge|Current branch|You are|All conflicts|Unstaged|Note: switching|Previous HEAD|Reinitialized|Initialized|Would remove|Removing|branch '|rm '|\* \[new|To |Bisecting|.* is the first bad commit)/.test(l))
+    /^(fatal|error|CONFLICT|Auto-merging|Already|Fast-forward|Updating|Successfully|Switched|HEAD is now|Deleted|On branch|nothing|Your branch|Saved|Dropped|No local changes|Merge made|Automatic merge|Current branch|You are|All conflicts|Unstaged|Note: switching|Previous HEAD|Reinitialized|Initialized|Would remove|Removing|branch '|rm '|\* \[new|To |Bisecting|.* is the first '?bad'? commit)/.test(l))
 }
 
-export async function play(sc: Scenario) {
+// BossGit prints what current Git prints. Its wording was checked against this
+// version of git (the one GitHub's ubuntu-latest runners have). An older local
+// git words some messages differently, so with an older git only the
+// repository state is compared, not the words.
+export const WORDING_GIT = [2, 56]
+export const realGitVersion = (() => {
+  try { return (execFileSync('git', ['--version'], { encoding: 'utf8' }).match(/(\d+)\.(\d+)/) ?? []).slice(1).map(Number) } catch { return [0, 0] }
+})()
+export const compareWording = realGitVersion[0] > WORDING_GIT[0] || (realGitVersion[0] === WORDING_GIT[0] && realGitVersion[1] >= WORDING_GIT[1])
+
+export async function play(sc: Scenario, opts: { wording?: boolean } = {}) {
+  const wording = opts.wording ?? compareWording
   const boss = new BossSide(), real = new RealSide()
   await boss.start(); real.start()
   const mismatches: Mismatch[] = []
@@ -348,12 +359,12 @@ export async function play(sc: Scenario) {
       const bo = await boss.run(line)
       const ro = await real.run(line)
       const shown = (s: string) => mode === '=' ? norm(s, real.root) : mode === '^' ? norm(s, real.root).split('\n')[0] : keyLines(norm(s, real.root)).join('\n')
-      if (mode && shown(bo) !== shown(ro)) mismatches.push({ at: line, boss: shown(bo), real: shown(ro) })
+      if (mode && wording && shown(bo) !== shown(ro)) mismatches.push({ at: line, boss: shown(bo), real: shown(ro) })
     }
     await compareState('end')
     for (const cmd of sc.finally ?? []) {
       const bo = norm(await boss.run(cmd), real.root), ro = norm(await real.run(cmd), real.root)
-      if (bo !== ro) mismatches.push({ at: cmd, boss: bo, real: ro })
+      if (wording && bo !== ro) mismatches.push({ at: cmd, boss: bo, real: ro })
     }
   } finally { real.cleanup() }
   return mismatches
