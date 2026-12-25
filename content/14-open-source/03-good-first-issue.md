@@ -9,7 +9,7 @@ Open source is the best free work experience you can get. Real code, real review
 
 - **github.com/topics** and **github.com/explore**: projects by topic.
 - Search issues: `is:issue is:open label:"good first issue" language:TypeScript`.
-- **github.com/contribute** and `https://github.com/OWNER/REPO/contribute` list beginner issues for a repo.
+- `https://github.com/OWNER/REPO/contribute` lists the beginner issues of one repo.
 - Sites like **goodfirstissue.dev** and **up-for-grabs.net**.
 - **Tools you already use.** You understand their bugs. That is your edge.
 

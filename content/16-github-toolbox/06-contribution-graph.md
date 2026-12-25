@@ -10,10 +10,13 @@ The green squares on your profile count **contributions**. Knowing the rules sav
 - **Commits**, if all of these are true:
   - the commit email is linked to your account,
   - it is on the repository's **default branch** (usually `main`) or the `gh-pages` branch,
-  - it is in a standalone repository, not in a fork.
+  - it is in a standalone repository, not in a fork,
+  - and you are a collaborator or org member there, or you forked it, or you opened an issue or PR in it.
 - **Opening** issues and pull requests.
 - **Reviewing** pull requests.
-- **Creating** a repository, and opening discussions and answering them.
+- **Creating** or **forking** a repository, and opening discussions and answering them.
+
+New contributions can take up to 24 hours to appear.
 
 ## What does not count
 
@@ -31,7 +34,7 @@ If old commits used the wrong email, add that email to your account (Settings â†
 ```
 
 ```fact
-Commit dates come from the commit itself, in the author's time zone. That is why a commit at 11:30 p.m. can show up on the next day's square.
+Commits are placed by the time zone stored in the commit itself, and issues and PRs by your browser's time zone. That is why a commit made on a laptop set to another time zone can land on a different day's square.
 ```
 
 ```quiz

@@ -33,7 +33,7 @@ git log --oneline
 - It is **local only**. It is never pushed or cloned. Your teammate's reflog is different from yours.
 - Entries expire: by default after **90 days**, or **30 days** for commits no branch can reach.
 - Each branch has its own reflog too: `git reflog show feature`.
-- It does **not** save uncommitted work. If it was never committed (or at least staged), it is truly gone.
+- It does **not** save uncommitted work. Staged files can sometimes be dug out with `git fsck` (lesson 3), but work that was never staged is truly gone.
 
 ```bash
 git reflog --date=relative      # "HEAD@{2 hours ago}"

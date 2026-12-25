@@ -33,7 +33,7 @@ Git Flow is **heavy**. Two long-lived branches, merges in two directions, and lo
 It still makes sense when you must **support several versions at once** (for example 1.x and 2.x of a library), or when releases are planned months ahead.
 
 ```fact
-The `git flow` command-line extension (git-flow, later git-flow-avh) automates the branch commands: `git flow feature start login`, `git flow release finish 2.0`.
+The `git flow` command-line extension (git-flow, later git-flow-avh, both no longer maintained) automates the branch commands: `git flow feature start login`, `git flow release finish 2.0`.
 ```
 
 ```quiz

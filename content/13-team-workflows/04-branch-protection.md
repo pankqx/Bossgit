@@ -7,8 +7,10 @@ Rules on GitHub stop mistakes before they happen. Without them, anyone with writ
 
 ## Where
 
-- **Settings → Rules → Rulesets** (the modern way, since 2023). A ruleset can target many branches or tags by pattern, can be applied to a whole organization, and has an **Evaluate** mode to test rules before turning them on.
+- **Settings → Rules → Rulesets** (the modern way, since 2023). A ruleset can target many branches or tags by pattern, can be applied to a whole organization, and anyone with read access can see which rules apply. On GitHub Enterprise there is also an **Evaluate** mode to test rules before turning them on.
 - **Settings → Branches → Branch protection rules** (the classic way, still common).
+
+Both are free for public repositories. For private repositories you need a paid plan (Pro, Team or Enterprise).
 
 ## The rules every team should turn on for main
 
@@ -41,7 +43,7 @@ remote: error: GH006: Protected branch update failed for refs/heads/main.
 remote: - Changes must be made through a pull request.
 ```
 
-That is not a bug. Push a branch, open a PR.
+That is not a bug. Push a branch, open a PR. (With rulesets the message starts with `GH013: Repository rule violations found` instead.)
 
 ```tip
 Allow a **bypass list** only for a release bot or an admin team, and keep "Do not allow bypassing the above settings" on for everyone else. Rules that admins quietly bypass are not rules.

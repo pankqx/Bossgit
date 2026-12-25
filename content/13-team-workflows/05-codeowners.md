@@ -27,9 +27,10 @@ A **CODEOWNERS** file says who owns which parts of the code. When a PR touches t
 
 ## How matching works
 
-- Patterns work like `.gitignore`.
+- Patterns work like `.gitignore`, except that `!` (negation) and `[ ]` ranges are not supported.
+- GitHub reads the CODEOWNERS file from the PR's **base** branch (usually `main`), so a new file only takes effect once it is merged there.
 - **The last matching line wins.** Put the general rules at the top and the specific ones at the bottom.
-- Owners are `@user`, `@org/team` or an email. Teams must have **write** access to the repo.
+- Owners are `@user`, `@org/team` or an email. Users and teams must have **write** access to the repo.
 
 ```try
 mkdir .github

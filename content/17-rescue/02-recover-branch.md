@@ -11,7 +11,7 @@ git branch
 git reflog
 ```
 
-Find the last commit of the branch: the line `commit: Brilliant idea`, or the one just before `checkout: moving from experiment to main`. Then give it a name again:
+Find the last commit of the branch: the line `commit: Brilliant idea`, just below `checkout: moving from experiment to main` (the newest line is at the top). Then give it a name again:
 
 ```try
 git branch experiment HEAD@{1}
@@ -52,7 +52,7 @@ check: branch payments
 check: branchhas payments refund.js
 check: branchhas payments pay.js
 check: head main
-hint: git reflog: the line before "moving from payments to main" is the last commit.
+hint: git reflog: the line just below "moving from payments to main" is the last commit.
 hint: git branch payments HEAD@{1}
 solve: git branch payments HEAD@{1}
 ```

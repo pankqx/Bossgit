@@ -38,6 +38,8 @@ Before 1.0.0, anything can change at any time. `0.4.0` to `0.5.0` may break thin
 2.4.1    exactly this
 ```
 
+Below 1.0.0 the caret is stricter: `^0.4.1` allows only `0.4.x`, because in 0.x a MINOR bump may break things.
+
 ```tip
 Tag every release with a `v` and the version: `git tag -a v2.5.0 -m "..."`. Tools like GitHub Releases, Go modules and many CI pipelines expect this exact form.
 ```

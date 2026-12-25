@@ -59,5 +59,7 @@ setup: mkdir app && cd app && git init -q && echo "v1" > app.txt && git add . &&
 check: tag v1.1.0
 check: same v1.1.0 HEAD
 check: run git cat-file -t v1.1.0 => tag
+hint: -a makes an annotated tag, -m gives its message.
+hint: git tag -a v1.1.0 -m "Dark mode release"
 solve: git tag -a v1.1.0 -m "Dark mode release"
 ```

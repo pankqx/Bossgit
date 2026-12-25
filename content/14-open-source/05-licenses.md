@@ -11,7 +11,7 @@ Code on GitHub with **no license** is **not** free to use. By default, copyright
 |---|---|---|
 | **MIT** | Do anything, keep the copyright notice. No warranty. | React, Node.js, Rails, many npm packages |
 | **Apache 2.0** | Like MIT, plus an explicit **patent grant**, and you must note changes. | Kubernetes, Android, TensorFlow |
-| **BSD 2/3-Clause** | Like MIT. The 3-clause version adds "don't use our name to promote". | FreeBSD, parts of Go |
+| **BSD 2/3-Clause** | Like MIT. The 3-clause version adds "don't use our name to promote". | FreeBSD, Go |
 | **GPL v3** | **Copyleft**: if you distribute software that includes it, you must release your source under GPL too. | Bash, GIMP |
 | **GPL v2** | Older copyleft version. | Linux kernel, **Git itself** |
 | **LGPL** | Copyleft for the library, but apps can link to it without becoming GPL. | glibc |

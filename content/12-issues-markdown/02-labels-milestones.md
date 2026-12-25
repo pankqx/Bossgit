@@ -17,7 +17,7 @@ Colored tags on issues and PRs. Every repo starts with defaults like `bug`, `enh
 | Status | `needs-triage`, `blocked`, `needs-design` |
 
 ```tip
-`good first issue` is special: GitHub shows these to newcomers on github.com/contribute. Use it for small, well-described tasks.
+`good first issue` is special: GitHub lists these for newcomers on the repo's contribute page (`github.com/OWNER/REPO/contribute`) and in search. Use it for small, well-described tasks.
 ```
 
 ## Milestones: when should it be done?

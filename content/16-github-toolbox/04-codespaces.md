@@ -19,7 +19,7 @@ The setup lives in `.devcontainer/devcontainer.json`:
 ```json
 {
   "name": "Shop",
-  "image": "mcr.microsoft.com/devcontainers/typescript-node:22",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:24",
   "features": {
     "ghcr.io/devcontainers/features/github-cli:1": {}
   },
@@ -35,7 +35,7 @@ The same file works locally with Docker and the VS Code **Dev Containers** exten
 
 ## Cost
 
-Personal accounts get a free monthly quota of core-hours and storage. Codespaces **stop after 30 minutes idle** by default, and you should delete old ones. Check Settings → Billing.
+Personal accounts get a free monthly quota of core-hours and storage. Codespaces **stop after 30 minutes idle** by default, and stopped ones are deleted after 30 days unused. Delete old ones yourself to save storage. Check Settings → Billing.
 
 ```tip
 Press `.` on any GitHub repo page to open **github.dev**, a lightweight editor in the browser. No terminal, but perfect for quick edits and reading code.

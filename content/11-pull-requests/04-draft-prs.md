@@ -18,6 +18,8 @@ A **draft PR** says "I am working on this, it is not ready to merge, but you can
 - When it is done: click **Ready for review**, or `gh pr ready`.
 - Changed your mind about an open PR? **Convert to draft** is in the reviewers sidebar.
 
+Drafts work in every public repository. In private repositories they need a paid plan (Team or Enterprise for organizations).
+
 ```tip
 Write a checklist in the description of a draft PR. GitHub shows its progress ("3 of 5 tasks") on the PR list.
 ```

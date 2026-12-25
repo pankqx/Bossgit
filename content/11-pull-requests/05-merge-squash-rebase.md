@@ -27,7 +27,7 @@ flowchart TD
 
 ## What most teams choose
 
-**Squash and merge** is the most popular in product companies. The PR title becomes the commit message, so with Conventional Commit titles (`feat: add wishlist (#42)`) the main history reads like a changelog.
+**Squash and merge** is the most popular in product companies. The PR title becomes the commit title (for a PR with one commit GitHub suggests that commit's message instead, unless you set the repo to always use the PR title), so with Conventional Commit titles (`feat: add wishlist (#42)`) the main history reads like a changelog.
 
 ```warn
 After a squash merge, your local feature branch is **not** "merged" in Git's eyes, because main got a new commit with a different id. `git branch -d` will refuse. Use `git branch -D` once you have checked the PR is merged.

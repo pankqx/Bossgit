@@ -29,6 +29,8 @@ gh project list --owner my-org
 gh project item-add 3 --owner my-org --url https://github.com/my-org/app/issues/42
 ```
 
+The `gh project` commands need an extra permission the first time: `gh auth refresh -s project`.
+
 ```tip
 For a solo project like BossGit, a simple board (Todo, Doing, Done) with one issue per lesson keeps you moving and gives you a public record of what you shipped.
 ```

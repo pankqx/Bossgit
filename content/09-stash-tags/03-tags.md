@@ -28,7 +28,7 @@ git show v1.0.0
 ```bash
 git push origin v1.0.0       # push one tag
 git push --tags              # push all tags
-git push --follow-tags       # push commits plus the annotated tags that point at them
+git push --follow-tags       # push commits plus the annotated tags on those commits
 git push origin --delete v0.1-test   # delete a tag on GitHub
 git tag -d v0.1-test         # delete it locally
 ```
@@ -51,12 +51,12 @@ git checkout v1.0.0          # look at the code of that release (detached HEAD)
 q: Which tag type should you use for a release?
 - Lightweight
 - [x] Annotated
-why: Annotated tags store who tagged, when and why. Tools like GitHub Releases and git describe expect them.
+why: Annotated tags store who tagged, when and why. git describe ignores lightweight tags unless you add --tags, and release tools expect annotated ones.
 
 q: You ran git push. Are your new tags on GitHub?
 - Yes
 - [x] No, tags need git push --tags or git push origin TAG
-why: Tags are pushed separately on purpose.
+why: Tags are pushed separately on purpose (unless you set push.followTags, which sends annotated tags along).
 ```
 
 ```mission

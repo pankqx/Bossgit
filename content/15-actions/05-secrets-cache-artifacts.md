@@ -29,12 +29,12 @@ Printing a secret in pieces, base64 encoding it, or writing it to a file can get
 Downloading dependencies on every run is slow. Cache them:
 
 ```yaml
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: npm             # built-in caching for npm, yarn and pnpm
       # or the general action:
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.cache/pip
           key: pip-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
@@ -48,7 +48,13 @@ The **key** changes when the lockfile changes, so the cache refreshes only when 
 Files a job produces (test reports, builds, screenshots) vanish with the runner unless you **upload** them:
 
 ```yaml
-      - uses: actions/upload-artifact@v4
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm ci && npm test        # writes a coverage/ folder
+      - uses: actions/upload-artifact@v7
         with:
           name: coverage
           path: coverage/
@@ -57,14 +63,15 @@ Files a job produces (test reports, builds, screenshots) vanish with the runner 
     needs: test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with: { name: coverage }
+      - run: ls -R               # the files are now in this job too
 ```
 
 | | Cache | Artifact |
 |---|---|---|
 | Purpose | Speed: reuse dependencies between runs | Output: keep or pass files |
-| Shared between | Runs on the same branch (and main) | Jobs of the same run; download from the UI |
+| Shared between | Runs on the same branch, its PR base branch, and the default branch | Jobs of the same run; download from the UI |
 
 ```quiz
 q: Where should an API key used by a workflow be stored?

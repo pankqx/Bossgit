@@ -52,8 +52,8 @@ git push --force      # overwrites GitHub with your version: Sam's commit is del
 |---|---|---|
 | `non-fast-forward` / `fetch first` | Remote has new commits | `git pull --rebase`, then push |
 | `protected branch hook declined` | Branch protection on GitHub | Push a branch and open a pull request |
-| `Permission denied (publickey)` | SSH key not set up | Module lesson 2, `ssh -T git@github.com` |
-| `GH013: Repository rule violations` / push protection | A secret was found in your commit | Remove the secret from the commit (module 21) |
+| `Permission denied (publickey)` | SSH key not set up | Lesson 2 of this module, then test with `ssh -T git@github.com` |
+| `GH013: Repository rule violations` / push protection | A secret was found in your commit, or another ruleset rule failed | Remove the secret from the commit (module 17, lesson 5) |
 | `file exceeds GitHub's file size limit of 100 MB` | Big file | Remove it from history, use Git LFS |
 
 ```quiz

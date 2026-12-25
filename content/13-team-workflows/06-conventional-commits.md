@@ -16,6 +16,8 @@ setup: mkdir app && cd app && git init -q && echo "app" > README.md && git add .
 
 ## The types
 
+Only `feat` and `fix` are in the official spec. The other types are a common convention (from the Angular project) that most tools accept.
+
 | Type | For | Version bump |
 |---|---|---|
 | `feat` | A new feature | MINOR |
@@ -23,7 +25,7 @@ setup: mkdir app && cd app && git init -q && echo "app" > README.md && git add .
 | `docs` | Documentation only | none |
 | `style` | Formatting, no code change | none |
 | `refactor` | Code change that is not a fix or feature | none |
-| `perf` | Faster code | PATCH |
+| `perf` | Faster code | PATCH (in most tools) |
 | `test` | Adding or fixing tests | none |
 | `build` / `ci` | Build system, pipelines | none |
 | `chore` | Everything else (deps, tooling) | none |
