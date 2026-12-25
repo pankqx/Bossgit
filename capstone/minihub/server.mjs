@@ -18,7 +18,10 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const validName = n => /^[a-z0-9][a-z0-9._-]*$/i.test(n) && !n.includes('..')
 const repos = () => fs.readdirSync(ROOT).filter(d => d.endsWith('.git')).map(d => d.slice(0, -4)).sort()
 const branches = repo => (tryGit(repo, 'for-each-ref', '--format=%(refname:short)', 'refs/heads') ?? '').split('\n').filter(Boolean)
-const defaultBranch = repo => (tryGit(repo, 'symbolic-ref', '--short', 'HEAD') ?? 'main').trim()
+// HEAD of a bare repo can name a branch that was never pushed (often master): fall back to main, then to any branch
+const defaultBranch = repo => { const b = branches(repo), h = (tryGit(repo, 'symbolic-ref', '--short', 'HEAD') ?? '').trim(); return b.includes(h) ? h : b.includes('main') ? 'main' : (b[0] ?? 'main') }
+// Revisions come from the URL or a form. Only accept existing branches or hex ids, so "--output=..." can never become a git option.
+const isRev = (repo, rev) => branches(repo).includes(rev) || /^[0-9a-f]{7,40}$/.test(rev)
 
 function page(title, body) {
   return `<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>${esc(title)} · MiniHub</title>
@@ -40,8 +43,11 @@ function gitHttp(req, res, url) {
   const child = spawn('git', ['http-backend'], {
     env: { ...process.env, GIT_PROJECT_ROOT: ROOT, GIT_HTTP_EXPORT_ALL: '1', PATH_INFO: decodeURIComponent(url.pathname),
       REQUEST_METHOD: req.method, QUERY_STRING: url.search.slice(1), CONTENT_TYPE: req.headers['content-type'] ?? '',
-      REMOTE_USER: 'minihub', REMOTE_ADDR: req.socket.remoteAddress ?? '', GIT_HTTP_MAX_REQUEST_BUFFER: '100M' },
+      REMOTE_USER: 'minihub', REMOTE_ADDR: req.socket.remoteAddress ?? '', GIT_HTTP_MAX_REQUEST_BUFFER: '100M',
+      HTTP_CONTENT_ENCODING: req.headers['content-encoding'] ?? '',   // clients gzip big fetch requests
+      HTTP_GIT_PROTOCOL: req.headers['git-protocol'] ?? '' },          // lets modern clients use protocol v2
   })
+  child.on('error', e => { res.writeHead(500); res.end(String(e)) })
   req.pipe(child.stdin)
   let head = Buffer.alloc(0), started = false
   child.stdout.on('data', chunk => {
@@ -65,6 +71,8 @@ function gitHttp(req, res, url) {
 /* ---------- a pull request is a comparison of two branches, merged on the server ---------- */
 
 function merge(repo, base, head) {
+  const all = branches(repo)
+  if (!all.includes(base) || !all.includes(head) || base === head) return { ok: false, msg: 'Pick two different, existing branches.' }
   const baseId = git(repo, 'rev-parse', `refs/heads/${base}`).trim()
   const headId = git(repo, 'rev-parse', `refs/heads/${head}`).trim()
   if (tryGit(repo, 'merge-base', '--is-ancestor', headId, baseId) !== null) return { ok: false, msg: 'Nothing to merge: already up to date.' }
@@ -88,21 +96,22 @@ const routes = [
     if (!branches(repo).length) return page(r, `<p>This repository is empty. Push to it:</p><pre>git remote add hub http://localhost:${PORT}/${r}.git\ngit push -u hub main</pre>`)
     const files = git(repo, 'ls-tree', '--name-only', br).split('\n').filter(Boolean)
     const readme = files.find(f => /^readme/i.test(f))
-    return page(r, `<p>Branches: ${branches(repo).map(b => `<a href="/${r}/commits/${b}">${esc(b)}</a>`).join(' · ')} · <a href="/${r}/pulls">Pull requests</a></p>
+    return page(r, `<p>Branches: ${branches(repo).map(b => `<a href="/${r}/commits/${encodeURI(b)}">${esc(b)}</a>`).join(' · ')} · <a href="/${r}/pulls">Pull requests</a></p>
       <p class=muted>Clone: <code>git clone http://localhost:${PORT}/${r}.git</code></p>
-      <table>${files.map(f => `<tr><td><a href="/${r}/blob/${br}/${f}">${esc(f)}</a></td></tr>`).join('')}</table>
+      <table>${files.map(f => `<tr><td><a href="/${r}/blob/${encodeURI(br)}/${encodeURI(f)}">${esc(f)}</a></td></tr>`).join('')}</table>
       ${readme ? `<h3>${esc(readme)}</h3><pre>${esc(git(repo, 'show', `${br}:${readme}`))}</pre>` : ''}`)
   }],
-  [/^\/([^/]+)\/blob\/([^/]+)\/(.+)$/, (r, rev, file) => page(`${r} / ${file}`, `<pre>${esc(tryGit(r + '.git', 'show', `${rev}:${file}`) ?? 'Not found')}</pre>`)],
-  [/^\/([^/]+)\/commits\/([^/]+)$/, (r, rev) => page(`${r} commits on ${rev}`, `<table>${git(r + '.git', 'log', '--format=%H%x09%s%x09%an%x09%ar', '-50', rev).split('\n').filter(Boolean).map(l => { const [id, s, a, t] = l.split('\t'); return `<tr><td><a href="/${r}/commit/${id}"><code>${id.slice(0, 7)}</code></a></td><td>${esc(s)}</td><td class=muted>${esc(a)}, ${esc(t)}</td></tr>` }).join('')}</table>`)],
+  [/^\/([^/]+)\/blob\/([^/]+)\/(.+)$/, (r, rev, file) => page(`${r} / ${file}`, `<pre>${esc((isRev(r + '.git', rev) && tryGit(r + '.git', 'show', `${rev}:${file}`)) || 'Not found')}</pre>`)],
+  [/^\/([^/]+)\/commits\/(.+)$/, (r, rev) => !isRev(r + '.git', rev) ? page('Not found', '<p>No such branch.</p>') : page(`${r} commits on ${rev}`, `<table>${git(r + '.git', 'log', '--format=%H%x09%s%x09%an%x09%ar', '-50', rev).split('\n').filter(Boolean).map(l => { const [id, s, a, t] = l.split('\t'); return `<tr><td><a href="/${r}/commit/${id}"><code>${id.slice(0, 7)}</code></a></td><td>${esc(s)}</td><td class=muted>${esc(a)}, ${esc(t)}</td></tr>` }).join('')}</table>`)],
   [/^\/([^/]+)\/commit\/([0-9a-f]{7,40})$/, (r, id) => page(`${r} ${id.slice(0, 7)}`, diffHtml(git(r + '.git', 'show', '--format=%H%n%an <%ae>%n%ad%n%n%B', id)))],
   [/^\/([^/]+)\/pulls$/, (r) => {
     const repo = r + '.git', base = defaultBranch(repo)
     const open = branches(repo).filter(b => b !== base && Number(git(repo, 'rev-list', '--count', `${base}..${b}`)) > 0)
-    return page(`${r} pull requests`, open.length ? `<table>${open.map(b => `<tr><td><a href="/${r}/compare/${base}...${b}">${esc(b)} → ${esc(base)}</a></td><td class=muted>${git(repo, 'rev-list', '--count', `${base}..${b}`).trim()} commits</td></tr>`).join('')}</table>` : '<p>No open pull requests. Push a branch with new commits.</p>')
+    return page(`${r} pull requests`, open.length ? `<table>${open.map(b => `<tr><td><a href="/${r}/compare/${encodeURI(base)}...${encodeURI(b)}">${esc(b)} → ${esc(base)}</a></td><td class=muted>${git(repo, 'rev-list', '--count', `${base}..${b}`).trim()} commits</td></tr>`).join('')}</table>` : '<p>No open pull requests. Push a branch with new commits.</p>')
   }],
-  [/^\/([^/]+)\/compare\/([^/.]+)\.\.\.([^/]+)$/, (r, base, head) => {
+  [/^\/([^/]+)\/compare\/(.+?)\.\.\.(.+)$/, (r, base, head) => {                     // branch names may contain / and .
     const repo = r + '.git'
+    if (!branches(repo).includes(base) || !branches(repo).includes(head)) return page('Not found', '<p>No such branches.</p>')
     const commits = git(repo, 'log', '--format=%h %s', `${base}..${head}`)
     return page(`${r}: ${head} → ${base}`, `<h3>${esc(commits.split('\n').filter(Boolean).length)} commits</h3><pre>${esc(commits)}</pre>
       <form method=post action="/${r}/merge"><input type=hidden name=base value="${esc(base)}"><input type=hidden name=head value="${esc(head)}"><button class=btn>Merge pull request</button></form>
