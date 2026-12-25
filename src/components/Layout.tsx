@@ -2,10 +2,12 @@ import { NavLink, Link, Outlet, useLocation } from 'react-router-dom'
 import { Suspense, useEffect, useState } from 'react'
 import { Wordmark, Loader } from './Logo'
 import { useProgress, streak, level } from '../store/progress'
+import { localDay } from '../store/review'
 
 const NAV = [
   { to: '/learn', label: 'Course' },
   { to: '/problems', label: 'Problems' },
+  { to: '/gym', label: 'Git gym' },
   { to: '/playground', label: 'Playground' },
   { to: '/cheatsheet', label: 'Cheat sheet' },
   { to: '/rescue', label: 'Rescue' },
@@ -32,6 +34,8 @@ export default function Layout() {
   const p = useProgress()
   const s = streak(p)
   const lv = level(p.xp)
+  const today = localDay()
+  const due = Object.values(p.review).filter(c => c.due <= today).length
   const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
   useEffect(() => { window.scrollTo(0, 0); setOpen(false) }, [pathname])
@@ -42,7 +46,10 @@ export default function Layout() {
           <Link to="/" className="shrink-0" aria-label="BossGit home"><Wordmark size={28} /></Link>
           <nav className="hidden md:flex items-center gap-1 text-[15px]">
             {NAV.map(n => (
-              <NavLink key={n.to} to={n.to} className={({ isActive }) => `px-3 py-1.5 rounded-full transition ${isActive ? 'bg-ink text-paper' : 'text-ink-2 hover:bg-paper-2 hover:text-ink'}`}>{n.label}</NavLink>
+              <NavLink key={n.to} to={n.to} className={({ isActive }) => `px-3 py-1.5 rounded-full transition inline-flex items-center gap-1.5 ${isActive ? 'bg-ink text-paper' : 'text-ink-2 hover:bg-paper-2 hover:text-ink'}`}>
+                {n.label}
+                {n.to === '/gym' && due > 0 && <span className="font-mono text-[10px] leading-none bg-signal text-white rounded-full px-1.5 py-1" aria-label={`${due} cards due`}>{due}</span>}
+              </NavLink>
             ))}
           </nav>
           <div className="ml-auto flex items-center gap-2">
@@ -59,7 +66,7 @@ export default function Layout() {
         </div>
         {open && (
           <nav className="md:hidden gutter pb-5 pt-1 flex flex-col text-xl font-semibold">
-            {[...NAV, { to: '/me', label: `My progress · LV ${lv.level} · ${s} day${s === 1 ? '' : 's'}` }].map(n => (
+            {[...NAV.map(n => n.to === '/gym' && due ? { ...n, label: `Git gym · ${due} due` } : n), { to: '/me', label: `My progress · LV ${lv.level} · ${s} day${s === 1 ? '' : 's'}` }].map(n => (
               <NavLink key={n.to} to={n.to} className={({ isActive }) => `py-3 border-b border-dashed border-ink/25 flex items-center justify-between ${isActive ? 'text-signal' : ''}`}>{n.label}<span aria-hidden="true" className="font-mono text-sm text-mute">→</span></NavLink>
             ))}
           </nav>
@@ -79,7 +86,7 @@ function Footer() {
           <Wordmark size={26} />
           <p className="font-serif text-ink-2 max-w-sm">The complete, hands-on course for Git and GitHub, from your first folder to building your own GitHub.</p>
         </div>
-        <FooterCol title="Learn" links={[['/learn', 'The course'], ['/problems', 'Practice problems'], ['/playground', 'Playground'], ['/cheatsheet', 'Cheat sheet'], ['/rescue', 'I broke something']]} />
+        <FooterCol title="Learn" links={[['/learn', 'The course'], ['/problems', 'Practice problems'], ['/gym', 'Git gym (daily review)'], ['/playground', 'Playground'], ['/cheatsheet', 'Cheat sheet'], ['/rescue', 'I broke something']]} />
         <FooterCol title="You" links={[['/me', 'Progress and backup'], ['/certificate', 'Your certificate'], ['/learn/29-capstone', 'The capstone']]} />
         <div className="space-y-2 text-sm">
           <div className="eyebrow">Source</div>

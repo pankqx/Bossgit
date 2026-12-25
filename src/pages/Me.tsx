@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { allLessons, missionCount } from '../content'
+import { localDay } from '../store/review'
 import { exportProgress, importProgress, level, resetProgress, setName, streak, useProgress } from '../store/progress'
 
 function Heatmap({ days }: { days: Record<string, number> }) {
@@ -10,7 +11,7 @@ function Heatmap({ days }: { days: Record<string, number> }) {
   start.setDate(end.getDate() - (weeks * 7 - 1) - end.getDay())
   const cells: { date: string; n: number }[] = []
   for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
-    const k = d.toISOString().slice(0, 10)
+    const k = localDay(d)
     cells.push({ date: k, n: days[k] ?? 0 })
   }
   const shade = (n: number) => (n === 0 ? 'var(--paper-2)' : n < 2 ? 'color-mix(in srgb, var(--moss) 35%, var(--paper))' : n < 4 ? 'color-mix(in srgb, var(--moss) 65%, var(--paper))' : 'var(--moss)')

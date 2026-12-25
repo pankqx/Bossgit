@@ -13,6 +13,7 @@ const Problems = lazy(() => import('./pages/Problems'))
 const Certificate = lazy(() => import('./pages/Certificate'))
 const ProblemPage = lazy(() => import('./pages/ProblemPage'))
 const NotFound = lazy(() => import('./pages/NotFound'))
+const Gym = lazy(() => import('./pages/Gym'))
 
 // Hash routing (#/learn) works on GitHub Pages with no server setup.
 export default function App() {
@@ -29,6 +30,7 @@ export default function App() {
           <Route path="playground" element={<Playground />} />
           <Route path="cheatsheet" element={<Cheatsheet />} />
           <Route path="rescue" element={<Rescue />} />
+          <Route path="gym" element={<Gym />} />
           <Route path="me" element={<Me />} />
           <Route path="certificate" element={<Certificate />} />
           <Route path="*" element={<NotFound />} />
