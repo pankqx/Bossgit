@@ -1,6 +1,6 @@
 ---
 title: Keep the feature visible
-difficulty: Medium
+difficulty: Easy
 tags: merge
 ---
 

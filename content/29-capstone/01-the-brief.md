@@ -22,7 +22,7 @@ The reference code is in the BossGit repository under [`capstone/`](https://gith
 ## Setup
 
 ```bash
-node --version            # 20 or newer
+node --version            # 22 or newer
 git --version             # 2.38 or newer (MiniHub needs git merge-tree --write-tree)
 mkdir minigit && cd minigit
 git init                  # yes: use real Git to version your own Git

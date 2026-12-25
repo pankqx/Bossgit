@@ -34,7 +34,7 @@ gh api graphql -f query='
 |---|---|
 | a simple single call | you need nested data (PRs + reviews + checks) |
 | uploading files, webhooks admin | you want to save rate limit and round trips |
-| quick curl scripts | **GitHub Projects** (its API is GraphQL only) |
+| quick curl scripts | **GitHub Projects** automation (GraphQL has the full API; REST covers items and fields since 2025) |
 
 ## Good to know
 
@@ -44,10 +44,10 @@ gh api graphql -f query='
 - Explore the schema at **docs.github.com/graphql/overview/explorer**.
 
 ```quiz
-q: Which API must you use to automate GitHub Projects fields?
+q: Which API has the full GitHub Projects API, including views and project-wide changes?
 - REST
 - [x] GraphQL
-why: Projects (v2) are only available through GraphQL.
+why: Projects (v2) were built on GraphQL. REST added endpoints for items and field values in 2025, but GraphQL still covers the most.
 
 q: What is the main advantage of GraphQL here?
 - It is older

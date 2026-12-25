@@ -18,7 +18,7 @@ inputs:
 outputs:
   comment-url: { description: URL of the comment }
 runs:
-  using: node20
+  using: node24
   main: dist/index.js
 ```
 
@@ -42,6 +42,8 @@ try {
 }
 ```
 
+`using: node24` picks the Node version the runner uses. Node 20 was removed from GitHub's runners in September 2026, so old `node20` actions must be updated.
+
 Bundle `src` and its dependencies into one file with **@vercel/ncc** or **esbuild**, and commit `dist/` (the runner does not run `npm install` for you).
 
 ## Use and release it
@@ -51,6 +53,8 @@ Bundle `src` and its dependencies into one file with **@vercel/ncc** or **esbuil
   with:
     token: ${{ secrets.GITHUB_TOKEN }}
 ```
+
+On a PR from a fork, `GITHUB_TOKEN` is read-only, so a welcome bot like this one usually runs on `pull_request_target`. That is safe **only** because it never checks out or runs the PR's code (lesson 10 shows why).
 
 Tag releases `v1.0.0` and move a major tag `v1` to the newest 1.x, so users get fixes automatically. Publish to the **Marketplace** from the release page.
 
@@ -72,17 +76,17 @@ why: setFailed logs the error and sets a failing exit code.
 
 ```mission
 title: Ship an action
-goal: Create the metadata file `action.yml` for an action named `Greet contributor` that runs on `node20` with `main: dist/index.js`, and commit it.
+goal: Create the metadata file `action.yml` for an action named `Greet contributor` that runs on `node24` with `main: dist/index.js`, and commit it.
 setup: mkdir greet-action && cd greet-action && git init -q
 check: tracked action.yml
 check: contains action.yml name: Greet contributor
-check: contains action.yml using: node20
+check: contains action.yml using: node24
 check: contains action.yml main: dist/index.js
 check: clean
 solve: echo "name: Greet contributor" > action.yml
 solve: echo "description: Welcome first-time contributors" >> action.yml
 solve: echo "runs:" >> action.yml
-solve: echo "  using: node20" >> action.yml
+solve: echo "  using: node24" >> action.yml
 solve: echo "  main: dist/index.js" >> action.yml
 solve: git add .
 solve: git commit -m "feat: action metadata"

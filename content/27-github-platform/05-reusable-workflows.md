@@ -19,8 +19,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: '${{ inputs.node-version }}', cache: npm }
       - run: npm ci && npm test
 ```
@@ -31,7 +31,7 @@ on: [pull_request]
 jobs:
   ci:
     uses: acme/workflows/.github/workflows/node-ci.yml@v1
-    with: { node-version: '20' }
+    with: { node-version: '24' }
     secrets: inherit
 ```
 
@@ -42,11 +42,11 @@ jobs:
 name: Setup app
 description: Install Node, restore cache, install deps
 inputs:
-  node-version: { default: '22' }
+  node-version: { description: Node.js version, default: '22' }
 runs:
   using: composite
   steps:
-    - uses: actions/setup-node@v4
+    - uses: actions/setup-node@v7
       with: { node-version: '${{ inputs.node-version }}', cache: npm }
     - run: npm ci
       shell: bash

@@ -1,7 +1,7 @@
 ---
 title: Copilot and AI in the pull request flow
 minutes: 9
-setup: mkdir app && cd app && git init -q && echo "app" > README.md && git add . && git commit -q -m "Start" && mkdir .github && mkdir .github/workflows && echo "name: Label PRs" > .github/workflows/bot.yml && echo "on: pull_request_target" >> .github/workflows/bot.yml && echo "permissions: write-all" >> .github/workflows/bot.yml && echo "jobs:" >> .github/workflows/bot.yml && echo "  label:" >> .github/workflows/bot.yml && echo "    runs-on: ubuntu-latest" >> .github/workflows/bot.yml && echo "    steps:" >> .github/workflows/bot.yml && echo "      - uses: actions/checkout@v4" >> .github/workflows/bot.yml && echo "      - run: npm ci && npm run label" >> .github/workflows/bot.yml && git add . && git commit -q -m "Add label bot"
+setup: mkdir app && cd app && git init -q && echo "app" > README.md && git add . && git commit -q -m "Start" && mkdir .github && mkdir .github/workflows && echo "name: Label PRs" > .github/workflows/bot.yml && echo "on: pull_request_target" >> .github/workflows/bot.yml && echo "permissions: write-all" >> .github/workflows/bot.yml && echo "jobs:" >> .github/workflows/bot.yml && echo "  label:" >> .github/workflows/bot.yml && echo "    runs-on: ubuntu-latest" >> .github/workflows/bot.yml && echo "    steps:" >> .github/workflows/bot.yml && echo "      - uses: actions/checkout@v7" >> .github/workflows/bot.yml && echo "      - run: npm ci && npm run label" >> .github/workflows/bot.yml && git add . && git commit -q -m "Add label bot"
 ---
 
 AI tools are now part of everyday Git and GitHub work. Used well, they save hours. Used badly, they ship bugs nobody understood.
@@ -44,7 +44,7 @@ why: The trigger is privileged; running untrusted code there leaks secrets.
 title: The Rogue Bot
 boss: true
 goal: `.github/workflows/bot.yml` is dangerous: it uses `pull_request_target` and `permissions: write-all` while running PR code. Rewrite it to use the `pull_request` trigger and `permissions:` with `contents: read` only. Keep the job. Commit.
-setup: mkdir app && cd app && git init -q && echo "app" > README.md && git add . && git commit -q -m "Start" && mkdir .github && mkdir .github/workflows && echo "name: Label PRs" > .github/workflows/bot.yml && echo "on: pull_request_target" >> .github/workflows/bot.yml && echo "permissions: write-all" >> .github/workflows/bot.yml && echo "jobs:" >> .github/workflows/bot.yml && echo "  label:" >> .github/workflows/bot.yml && echo "    runs-on: ubuntu-latest" >> .github/workflows/bot.yml && echo "    steps:" >> .github/workflows/bot.yml && echo "      - uses: actions/checkout@v4" >> .github/workflows/bot.yml && echo "      - run: npm ci && npm run label" >> .github/workflows/bot.yml && git add . && git commit -q -m "Add label bot"
+setup: mkdir app && cd app && git init -q && echo "app" > README.md && git add . && git commit -q -m "Start" && mkdir .github && mkdir .github/workflows && echo "name: Label PRs" > .github/workflows/bot.yml && echo "on: pull_request_target" >> .github/workflows/bot.yml && echo "permissions: write-all" >> .github/workflows/bot.yml && echo "jobs:" >> .github/workflows/bot.yml && echo "  label:" >> .github/workflows/bot.yml && echo "    runs-on: ubuntu-latest" >> .github/workflows/bot.yml && echo "    steps:" >> .github/workflows/bot.yml && echo "      - uses: actions/checkout@v7" >> .github/workflows/bot.yml && echo "      - run: npm ci && npm run label" >> .github/workflows/bot.yml && git add . && git commit -q -m "Add label bot"
 check: lacks .github/workflows/bot.yml pull_request_target
 check: lacks .github/workflows/bot.yml write-all
 check: contains .github/workflows/bot.yml on: pull_request
@@ -61,7 +61,7 @@ solve: echo "jobs:" >> .github/workflows/bot.yml
 solve: echo "  label:" >> .github/workflows/bot.yml
 solve: echo "    runs-on: ubuntu-latest" >> .github/workflows/bot.yml
 solve: echo "    steps:" >> .github/workflows/bot.yml
-solve: echo "      - uses: actions/checkout@v4" >> .github/workflows/bot.yml
+solve: echo "      - uses: actions/checkout@v7" >> .github/workflows/bot.yml
 solve: echo "      - run: npm ci && npm run label" >> .github/workflows/bot.yml
 solve: git commit -am "ci: run the label bot without write access"
 ```

@@ -30,12 +30,14 @@ function add(files) {
 }
 ```
 
+`add` gets file paths. For `minigit add .` or `minigit add src`, first expand each folder into the files inside it (a small recursive `walk()` that skips `.git`), and also include tracked files that are gone from disk, so their deletion is staged. Reading a folder with `readFileSync` crashes with `EISDIR`.
+
 ## write-tree: from a flat list to nested trees
 
 `{ "README.md": id1, "src/app.js": id2 }` must become a root tree with `README.md` and a `src` tree.
 
 ```js
-const sortKey = e => e.mode === '40000' ? e.name + '/' : e.name   // Git's sort rule for folders
+const sortKey = e => Buffer.from(e.mode === '40000' ? e.name + '/' : e.name)   // Git's sort rule for folders, as bytes
 
 function writeTree(files) {
   const here = new Map(), subdirs = new Map()
@@ -50,7 +52,7 @@ function writeTree(files) {
     ...[...here].map(([name, id]) => ({ mode: '100644', name, id })),
     ...[...subdirs].map(([name, m]) => ({ mode: '40000', name, id: writeTree(m) })),   // recursion
   ]
-  entries.sort((a, b) => (sortKey(a) < sortKey(b) ? -1 : 1))
+  entries.sort((a, b) => Buffer.compare(sortKey(a), sortKey(b)))
   const body = Buffer.concat(entries.map(e =>
     Buffer.concat([Buffer.from(`${e.mode} ${e.name}\0`), Buffer.from(e.id, 'hex')])))
   return hashObject('tree', body, true)
@@ -60,6 +62,8 @@ function writeTree(files) {
 ## The sneaky sort rule
 
 Git sorts entries by name **as if folder names ended in `/`**. So a file `app.js` and a folder `app` sort as `app.js` < `app/`. Get this wrong and your tree id differs from Git's only in repos with such names, which is a nasty bug to find.
+
+Git also compares **bytes** (UTF-8), not JavaScript strings. `<` on strings compares UTF-16 units, which puts an emoji before a character like `\uE000` while Git puts it after. That is why `sortKey` returns a Buffer and the sort uses `Buffer.compare`.
 
 ## Test it
 

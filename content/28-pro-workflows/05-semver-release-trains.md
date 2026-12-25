@@ -13,7 +13,7 @@ A **release train** leaves on a fixed schedule, whatever is on board. Features t
 |---|---|
 | Chrome | a new stable version about every 4 weeks |
 | Firefox | about every 4 weeks |
-| Node.js | a new major every 6 months; even numbers become LTS |
+| Node.js | until v26: a major every 6 months, even numbers LTS. From v27 (April 2027): one major a year, every one LTS |
 | Kubernetes | 3 minor releases a year |
 | Many mobile apps | weekly or every 2 weeks |
 

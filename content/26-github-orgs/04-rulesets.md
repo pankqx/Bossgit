@@ -7,7 +7,7 @@ minutes: 8
 
 1. **Many targets:** one ruleset can cover `main`, `release/*` and every `v*` tag.
 2. **Layers:** several rulesets can apply at once; the strictest rule wins. Organizations can apply rulesets to **all repos** (or all matching a name or a property).
-3. **Evaluate mode:** try a rule and see in **Rule insights** what *would* have been blocked, without blocking anyone.
+3. **Evaluate mode** (Enterprise plans): try a rule and see in **Rule insights** what *would* have been blocked, without blocking anyone.
 4. **Bypass list:** specific teams, roles or GitHub Apps can bypass, always or only through a PR.
 
 ## Rules available

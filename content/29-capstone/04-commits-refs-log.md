@@ -43,6 +43,11 @@ const headRef = () => {
 }
 function resolve(ref) {                                         // name → commit id
   if (/^[0-9a-f]{40}$/.test(ref)) return ref
+  if (/^[0-9a-f]{4,39}$/.test(ref)) {                           // a short id: the one object that starts with it
+    const dir = path.join(GIT, 'objects', ref.slice(0, 2))
+    const hits = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.startsWith(ref.slice(2))) : []
+    if (hits.length === 1) return ref.slice(0, 2) + hits[0]      // 2 or more: ambiguous, like Git says
+  }
   for (const r of [ref, `refs/heads/${ref}`, `refs/tags/${ref}`]) {
     const f = path.join(GIT, r)
     if (fs.existsSync(f) && fs.statSync(f).isFile()) {

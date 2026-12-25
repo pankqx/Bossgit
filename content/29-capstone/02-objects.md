@@ -65,7 +65,7 @@ echo hello > hello.txt
 node minigit.mjs hash-object -w hello.txt     # ce013625030ba8dba906f756967f9e9ca394464a
 git hash-object hello.txt                     # must print the SAME id
 git cat-file -p ce01362                       # real Git reads YOUR object: "hello"
-node minigit.mjs cat-file -p ce01362
+node minigit.mjs cat-file -p ce013625030ba8dba906f756967f9e9ca394464a   # full id for now; short ids come in Part 3
 ```
 
 If the ids match, you have just written the core of Git. Commit: `feat: blob objects with hash-object and cat-file`.

@@ -12,10 +12,12 @@ curl -s https://api.github.com/repos/git/git | jq '.stargazers_count'      # pub
 
 curl -s -H "Authorization: Bearer $GITHUB_TOKEN" \
      -H "Accept: application/vnd.github+json" \
-     -H "X-GitHub-Api-Version: 2022-11-28" \
-     https://api.github.com/user/repos?per_page=100 | jq '.[].full_name'
+     -H "X-GitHub-Api-Version: 2026-03-10" \
+     "https://api.github.com/user/repos?per_page=100" | jq '.[].full_name'
 
 curl -s -X POST -H "Authorization: Bearer $GITHUB_TOKEN" \
+     -H "Accept: application/vnd.github+json" \
+     -H "X-GitHub-Api-Version: 2026-03-10" \
      https://api.github.com/repos/acme/shop/issues \
      -d '{"title":"Checkout is slow","labels":["bug"]}'
 ```
@@ -37,7 +39,7 @@ gh api repos/{owner}/{repo}/actions/runs --jq '.workflow_runs[0].conclusion'
 |---|---|
 | **Rate limits** | 60 requests/hour without a token, 5,000/hour with one, more for GitHub Apps. Check `gh api rate_limit`. |
 | **Pagination** | Lists return 30 items by default (`per_page` up to 100). Follow the `Link` header, or use `--paginate`. |
-| **Versioning** | Send `X-GitHub-Api-Version` so your script does not break. |
+| **Versioning** | Send `X-GitHub-Api-Version` so your script does not break. `2026-03-10` is the newest; without the header you get `2022-11-28` (supported until March 2028). |
 | **Conditional requests** | Send `If-None-Match` with the last `ETag`: a 304 reply does not count against the limit. |
 | **Errors** | 401 bad token, 403 forbidden or rate limited, 404 also means "no access" (GitHub hides private repos), 422 invalid data. |
 
