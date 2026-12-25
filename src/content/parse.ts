@@ -79,7 +79,8 @@ function parseMission(src: string, id: string): Mission {
   const m: Mission = { id, title: 'Mission', goal: '', setup: [], checks: [], hints: [], boss: false }
   for (const raw of src.split('\n')) {
     const line = raw.trim()
-    const kv = line.match(/^(\w+):\s*(.*)$/)
+    // only the known keys start a new field; any other line (even "Note: ...") continues the goal
+    const kv = line.match(/^(title|goal|setup|check|hint|boss|solve):\s*(.*)$/)
     if (!kv) { if (line && m.goal) m.goal += ' ' + line; continue }
     const [, k, v] = kv
     if (k === 'title') m.title = v

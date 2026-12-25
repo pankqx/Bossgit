@@ -169,9 +169,8 @@ describe('mission blocks', () => {
     expect(mission('check: run git log --oneline => First').checks).toEqual(['run git log --oneline => First'])
   })
 
-  // Known limitation (src/content/parse.ts is outside the engine): a goal line
-  // that starts with "Word:" is read as an unknown key and dropped.
-  it('drops a goal continuation line that looks like "Word: text" (documented limitation)', () => {
-    expect(mission('goal: Do this.\nNote: then that.').goal).toBe('Do this.')
+  // a goal line that starts with "Word:" used to be dropped; it now stays in the goal
+  it('keeps a goal continuation line that looks like "Word: text"', () => {
+    expect(mission('goal: Do this.\nNote: then that.').goal).toBe('Do this. Note: then that.')
   })
 })

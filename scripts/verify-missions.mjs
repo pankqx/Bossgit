@@ -50,4 +50,5 @@ for (const it of items) {
 }
 console.log(`${items.length - skipped - bad} missions pass, ${bad} broken, ${skipped} without an answer.`)
 try { (await import('node:fs')).rmSync(out) } catch {}
-process.exit(bad ? 1 : 0)
+// a mission with no answer cannot be proven solvable, so it fails the run too
+process.exit(bad || skipped ? 1 : 0)
