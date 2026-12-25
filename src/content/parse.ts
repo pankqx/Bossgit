@@ -24,7 +24,8 @@ export function frontmatter(src: string): { data: Record<string, string>; body: 
   const data: Record<string, string> = {}
   for (const line of m[1].split(/\r?\n/)) {
     const kv = line.match(/^([\w-]+):\s*(.*)$/)
-    if (kv) data[kv[1]] = kv[2].replace(/^["']|["']$/g, '')
+    // strip quotes only when they wrap the whole value: a setup line can end with "a commit message"
+    if (kv) data[kv[1]] = kv[2].replace(/^(["'])(.*)\1$/, '$2')
   }
   return { data, body: src.slice(m[0].length) }
 }
