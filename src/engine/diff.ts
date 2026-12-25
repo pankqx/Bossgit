@@ -62,7 +62,9 @@ export function unifiedHunks(oldText: string, newText: string, context = 3): str
     const slice = lines.slice(start, end)
     const oldLen = slice.filter(l => l.op !== '+').length
     const newLen = slice.filter(l => l.op !== '-').length
-    out.push(`@@ -${oldLen ? oldStart : oldStart - 1},${oldLen} +${newLen ? newStart : newStart - 1},${newLen} @@`)
+    // git leaves out a count of 1: "@@ -3 +3,2 @@"
+    const range = (start: number, len: number) => `${len ? start : start - 1}${len === 1 ? '' : ',' + len}`
+    out.push(`@@ -${range(oldStart, oldLen)} +${range(newStart, newLen)} @@`)
     for (const l of slice) out.push(l.op + l.text)
     k = end
   }
