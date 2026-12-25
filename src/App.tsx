@@ -1,7 +1,7 @@
 import { lazy } from 'react'
 import { HashRouter, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
-import Landing from './pages/Landing'
+const Landing = lazy(() => import('./pages/Landing'))
 const Learn = lazy(() => import('./pages/Learn'))
 const ModulePage = lazy(() => import('./pages/ModulePage'))
 const LessonPage = lazy(() => import('./pages/LessonPage'))

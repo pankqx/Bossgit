@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import { problems, allTags, problemOfTheDay, type Difficulty } from '../content/problems'
 import { useProgress } from '../store/progress'
 
-export const DIFF_TONE: Record<Difficulty, string> = { Easy: 'var(--moss)', Medium: 'var(--ochre)', Hard: 'var(--signal)' }
+export { DIFF_TONE } from '../content/meta'
+import { DIFF_TONE } from '../content/meta'
 
 function Ring({ label, done, total }: { label: Difficulty; done: number; total: number }) {
   const r = 26, c = 2 * Math.PI * r

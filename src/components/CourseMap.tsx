@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { tracks } from '../content'
+import { tracks } from '../content/meta'
 import { useProgress } from '../store/progress'
 import { TrackIcon } from './LineArt'
 
