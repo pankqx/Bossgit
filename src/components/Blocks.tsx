@@ -113,7 +113,7 @@ function QuizQuestion({ q, n, total }: { q: Question; n: number; total: number }
     <fieldset className="rounded-xl border-[1.5px] border-ink bg-card p-5 sm:p-6">
       <legend className="sr-only">Question {n}</legend>
       <div className="eyebrow mb-2">Quick check{total > 1 ? ` · ${n} of ${total}` : ''}</div>
-      <p className="text-lg font-semibold leading-snug mb-4">{q.q}</p>
+      <p className="text-lg font-semibold leading-snug mb-4" dangerouslySetInnerHTML={{ __html: safeHtml(marked.parseInline(q.q) as string) }} />
       <div className="grid gap-2">
         {q.options.map((o, i) => {
           const right = i === q.answer
