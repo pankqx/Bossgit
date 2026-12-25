@@ -1,8 +1,31 @@
 import { NavLink, Link, Outlet, useLocation } from 'react-router-dom'
-import { Suspense, useEffect, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
+import { MotionConfig } from 'framer-motion'
 import { Wordmark, Loader } from './Logo'
 import { useProgress, streak, level } from '../store/progress'
 import { localDay } from '../store/review'
+import { modules, problemList } from '../content/meta'
+
+const SITE = 'BossGit'
+const PAGES: Record<string, string> = {
+  '/': 'BossGit: learn Git and GitHub from zero to mastery',
+  '/learn': 'The course', '/problems': 'Practice problems', '/gym': 'Git gym: daily review', '/playground': 'Playground',
+  '/cheatsheet': 'Git cheat sheet', '/rescue': 'I broke something: Git rescue guide', '/me': 'Your progress', '/certificate': 'Your certificate',
+  '/about': 'About BossGit', '/privacy': 'Privacy',
+}
+/** a readable page title for every address, for the browser tab, bookmarks and screen readers */
+export function titleFor(path: string): string {
+  if (PAGES[path]) return path === '/' ? PAGES[path] : `${PAGES[path]} · ${SITE}`
+  const [, a, b, c] = path.split('/')
+  if (a === 'learn') {
+    const m = modules.find(x => x.id === b)
+    const l = m?.lessons.find(x => x.slug === c)
+    if (l) return `${l.title} · M${m!.number} ${m!.title} · ${SITE}`
+    if (m) return `M${m.number} ${m.title} · ${SITE}`
+  }
+  if (a === 'problems') { const pr = problemList.find(x => x.slug === b); if (pr) return `${pr.title} (${pr.difficulty}) · ${SITE}` }
+  return `Page not found · ${SITE}`
+}
 
 const NAV = [
   { to: '/learn', label: 'Course' },
@@ -38,13 +61,23 @@ export default function Layout() {
   const due = Object.values(p.review).filter(c => c.due <= today).length
   const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
-  useEffect(() => { window.scrollTo(0, 0); setOpen(false) }, [pathname])
+  const main = useRef<HTMLElement>(null)
+  const first = useRef(true)
+  useEffect(() => {
+    window.scrollTo(0, 0); setOpen(false)
+    document.title = titleFor(pathname)
+    // after a page change, move keyboard and screen reader focus to the new page
+    if (first.current) first.current = false
+    else main.current?.focus({ preventScroll: true })
+  }, [pathname])
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-screen flex flex-col">
+      <a href="#main" className="skip-link" onClick={e => { e.preventDefault(); main.current?.focus() }}>Skip to content</a>
       <header className="print:hidden sticky z-30 bg-paper/90 backdrop-blur-md border-b-[1.5px] border-ink" style={{ top: 'env(safe-area-inset-top, 0px)' }}>
         <div className="gutter max-w-[1400px] mx-auto h-16 flex items-center gap-6">
           <Link to="/" className="shrink-0" aria-label="BossGit home"><Wordmark size={28} /></Link>
-          <nav className="hidden md:flex items-center gap-1 text-[15px]">
+          <nav aria-label="Main" className="hidden md:flex items-center gap-1 text-[15px]">
             {NAV.map(n => (
               <NavLink key={n.to} to={n.to} className={({ isActive }) => `px-3 py-1.5 rounded-full transition inline-flex items-center gap-1.5 ${isActive ? 'bg-ink text-paper' : 'text-ink-2 hover:bg-paper-2 hover:text-ink'}`}>
                 {n.label}
@@ -59,22 +92,23 @@ export default function Layout() {
               <span className={`font-mono text-xs px-2 py-0.5 rounded-full ${s ? 'bg-signal text-paper' : 'bg-paper-2 text-mute'}`}>{s} day{s === 1 ? '' : 's'}</span>
             </Link>
             <ThemeToggle />
-            <button className="md:hidden w-9 h-9 grid place-items-center rounded-full hover:bg-paper-2" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
+            <button className="md:hidden w-9 h-9 grid place-items-center rounded-full hover:bg-paper-2" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open} aria-controls="mobile-menu">
               <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d={open ? 'M6 6l12 12M18 6L6 18' : 'M4 8h16M4 16h16'} /></svg>
             </button>
           </div>
         </div>
         {open && (
-          <nav className="md:hidden gutter pb-5 pt-1 flex flex-col text-xl font-semibold">
+          <nav id="mobile-menu" aria-label="Main" className="md:hidden gutter pb-5 pt-1 flex flex-col text-xl font-semibold">
             {[...NAV.map(n => n.to === '/gym' && due ? { ...n, label: `Git gym · ${due} due` } : n), { to: '/me', label: `My progress · LV ${lv.level} · ${s} day${s === 1 ? '' : 's'}` }].map(n => (
               <NavLink key={n.to} to={n.to} className={({ isActive }) => `py-3 border-b border-dashed border-ink/25 flex items-center justify-between ${isActive ? 'text-signal' : ''}`}>{n.label}<span aria-hidden="true" className="font-mono text-sm text-mute">→</span></NavLink>
             ))}
           </nav>
         )}
       </header>
-      <main className="flex-1"><Suspense fallback={<Loader inline label="loading…" />}><Outlet /></Suspense></main>
+      <main id="main" ref={main} tabIndex={-1} className="flex-1 outline-none"><Suspense fallback={<Loader inline label="loading…" />}><Outlet /></Suspense></main>
       <Footer />
     </div>
+    </MotionConfig>
   )
 }
 
@@ -87,11 +121,12 @@ function Footer() {
           <p className="font-serif text-ink-2 max-w-sm">The complete, hands-on course for Git and GitHub, from your first folder to building your own GitHub.</p>
         </div>
         <FooterCol title="Learn" links={[['/learn', 'The course'], ['/problems', 'Practice problems'], ['/gym', 'Git gym (daily review)'], ['/playground', 'Playground'], ['/cheatsheet', 'Cheat sheet'], ['/rescue', 'I broke something']]} />
-        <FooterCol title="You" links={[['/me', 'Progress and backup'], ['/certificate', 'Your certificate'], ['/learn/29-capstone', 'The capstone']]} />
+        <FooterCol title="You" links={[['/me', 'Progress and backup'], ['/certificate', 'Your certificate'], ['/learn/29-capstone', 'The capstone'], ['/about', 'About and questions'], ['/privacy', 'Privacy']]} />
         <div className="space-y-2 text-sm">
           <div className="eyebrow">Source</div>
-          <a className="block text-ink-2 hover:text-signal" href="https://github.com/pankqx/BossGit" target="_blank" rel="noreferrer">github.com/pankqx/BossGit</a>
-          <a className="block text-ink-2 hover:text-signal" href="https://github.com/pankqx/BossGit/blob/main/HOW-TO-ADD-A-LESSON.md" target="_blank" rel="noreferrer">Write a lesson</a>
+          <a className="block text-ink-2 hover:text-signal" href="https://github.com/pankqx/Bossgit" target="_blank" rel="noopener noreferrer">github.com/pankqx/Bossgit</a>
+          <a className="block text-ink-2 hover:text-signal" href="https://github.com/pankqx/Bossgit/blob/main/HOW-TO-ADD-A-LESSON.md" target="_blank" rel="noopener noreferrer">Write a lesson</a>
+          <a className="block text-ink-2 hover:text-signal" href="https://github.com/pankqx/Bossgit/issues/new" target="_blank" rel="noopener noreferrer">Report a mistake</a>
         </div>
       </div>
       <div className="gutter max-w-[1400px] mx-auto">
@@ -104,7 +139,7 @@ function Footer() {
         </div>
       </div>
       <div className="gutter max-w-[1400px] mx-auto pb-10 flex flex-wrap gap-x-6 gap-y-2 justify-between text-xs font-mono text-mute" style={{ paddingBottom: 'max(2.5rem, env(safe-area-inset-bottom, 0px))' }}>
-        <span>Your progress stays in this browser. No account, no tracking.</span>
+        <Link to="/privacy" className="hover:text-ink">Your progress stays in this browser. No account, no tracking.</Link>
         <span>git commit -m "keep going"</span>
       </div>
     </footer>

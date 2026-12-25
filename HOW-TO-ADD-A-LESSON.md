@@ -163,7 +163,9 @@ check: branch feature
 solve: git branch feature
 ```
 
-Run `npm run verify` before you open a pull request. CI runs it too.
+A mission with no `solve:` lines fails `npm run verify`, so every mission is proven solvable. Run `npm run verify` and `npm test` before you open a pull request. CI runs both.
+
+Every quiz question you write also joins the **Git gym**, the daily spaced review, once a learner finishes your lesson. So write each question so it makes sense on its own, without the lesson around it.
 | `neverin FILE` | no commit in the current history contains FILE |
 
 ## Lab helpers for setup

@@ -3,6 +3,7 @@ import { Lab } from '../engine/lab'
 import { useSnapshot, Areas } from '../components/LabPanel'
 import Terminal from '../components/Terminal'
 import GitGraph from '../components/GitGraph'
+import CommandBar from '../components/CommandBar'
 
 const SCENES: { name: string; about: string; setup: string[] }[] = [
   { name: 'Empty folder', about: 'A folder called project with nothing in it. Start with git init.', setup: ['mkdir project', 'cd project'] },
@@ -26,7 +27,7 @@ export default function Playground() {
         </div>
         <div className="flex flex-wrap gap-2">
           {SCENES.map((s, i) => (
-            <button key={s.name} onClick={() => load(i)} title={s.about} className={`px-4 py-2 rounded-full text-sm border transition ${scene === s.name ? 'bg-ink text-paper border-ink' : 'border-line hover:border-ink'}`}>{s.name}</button>
+            <button key={s.name} onClick={() => load(i)} title={s.about} aria-pressed={scene === s.name} className={`px-4 py-2 rounded-full text-sm border transition ${scene === s.name ? 'bg-ink text-paper border-ink' : 'border-line hover:border-ink'}`}>{s.name}</button>
           ))}
         </div>
       </div>
@@ -36,7 +37,10 @@ export default function Playground() {
           <div className="rounded-2xl border-[1.5px] border-ink bg-card min-h-[300px] p-2">{snap && <GitGraph snap={snap} />}</div>
           {snap?.repo && <Areas snap={snap} />}
         </div>
-        <Terminal lab={lab} height={520} welcome={'\x1b[2mWelcome to the BossGit playground. Your repository is saved in this browser.\x1b[0m'} />
+        <div className="flex flex-col gap-3 min-w-0">
+          <Terminal lab={lab} height={typeof window !== 'undefined' && window.innerWidth < 640 ? 320 : 520} welcome={'\x1b[2mWelcome to the BossGit playground. Your repository is saved in this browser.\x1b[0m'} />
+          <CommandBar lab={lab} suggestions={['git init', 'git add .', 'git commit -m "Save my work"', 'git switch -c idea', 'git log --oneline --graph --all']} />
+        </div>
       </div>
     </div>
   )

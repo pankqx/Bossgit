@@ -13,13 +13,14 @@
   --card: #fbf9f4;
   --ink: #14213d;
   --ink-2: #3a4664;
-  --mute: #6c7690;
+  --mute: #5a6480; /* 4.8:1 or better on paper, for small text */
   --line: #d3d4d4;
   --grid: rgba(20, 33, 61, 0.055);
   --signal: #f0511b;
+  --signal-text: #c23c0a; /* signal orange dark enough for small text and for white text on it */
   --lime: #c8f03c;
-  --moss: #23805a;
-  --ochre: #c4870c;
+  --moss: #1e7351;
+  --ochre: #93650a;
   --slate: #2f5cb8;
   --term-bg: #0e1a2e;
   --term-fg: #e4ebf6;
@@ -36,6 +37,7 @@
     --line: #22395c;
     --grid: rgba(150, 190, 255, 0.07);
     --signal: #ff7440;
+    --signal-text: #ff8a5c;
     --lime: #d4ff4f;
     --moss: #6dd3a0;
     --ochre: #f2bb4c;
@@ -55,6 +57,7 @@
   --line: #22395c;
   --grid: rgba(150, 190, 255, 0.07);
   --signal: #ff7440;
+  --signal-text: #ff8a5c;
   --lime: #d4ff4f;
   --moss: #6dd3a0;
   --ochre: #f2bb4c;
@@ -212,3 +215,13 @@ a.drawn:active, button.drawn:active { transform: translate(2px, 2px); box-shadow
   body { background: #fff !important; background-image: none !important; }
   @page { margin: 12mm; }
 }
+
+/* ---------- accessibility ---------- */
+/* small orange text uses the darker orange so it is easy to read (WCAG AA) */
+.text-signal { color: var(--signal-text); }
+/* white text on an orange button needs the darker orange behind it */
+.bg-signal.text-white { background-color: #c23c0a; }
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--ink); color: var(--paper); padding: .6rem 1rem; border-radius: 999px; font-weight: 600; transition: top .15s; }
+.skip-link:focus { top: 12px; }
+.sr-only-focusable:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (forced-colors: active) { .drawn, .btn-ink, .btn-line { border: 2px solid CanvasText; } }

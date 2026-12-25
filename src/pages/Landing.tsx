@@ -29,7 +29,7 @@ const STEPS: { n: string; t: string; d: string; code: string; art: 'terminal' | 
 const HOOKS = [
   { t: 'A streak you will not want to break', d: 'One lesson a day lights up your streak. Miss a day and it starts again, just like your GitHub graph.' },
   { t: 'Eight ranks to climb', d: 'Every lesson, quiz, mission and problem gives XP. Go from Newcomer to Committer, Rebaser, Rescuer and finally Git Boss.' },
-  { t: 'A boss at the end of every module', d: 'A broken repository that only real skill can fix. Beat it and the module turns solid on your map.' },
+  { t: 'Five minutes of review a day', d: 'The Git gym brings back questions and commands from lessons you finished, just before you would forget them. That is how it sticks for good.' },
   { t: 'A certificate with your name', d: 'Finish the course and print a certificate that lists every lesson, mission and problem you cleared.' },
 ]
 
@@ -43,8 +43,8 @@ export default function Landing() {
       <section className="gutter max-w-[1400px] mx-auto pt-10 sm:pt-16 pb-14 sm:pb-20 grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] gap-8 lg:gap-14 items-center">
         <div>
           <motion.div {...fade(0)} className="inline-flex items-center gap-2 border-[1.5px] border-ink rounded-full pl-1.5 pr-4 py-1 mb-7 bg-card">
-            <span className="font-mono text-[11px] bg-ink text-paper rounded-full px-2 py-0.5">v1.0</span>
-            <span className="text-[13px] sm:text-sm font-medium">The whole course is out: {written} lessons</span>
+            <span className="font-mono text-[11px] bg-ink text-paper rounded-full px-2 py-0.5">v1.1</span>
+            <span className="text-[13px] sm:text-sm font-medium">{written} lessons, now with a daily Git gym</span>
           </motion.div>
           <h1 className="font-display font-extrabold tracking-[-0.04em] leading-[0.95] text-[clamp(2.7rem,8vw,6.6rem)]">
             <motion.span className="block" {...fade(0.08)}>From your first</motion.span>

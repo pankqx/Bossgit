@@ -7,7 +7,7 @@ export class Lab {
   readonly name: string
   readonly shell: Shell
   ready: Promise<void>
-  private typer?: (cmd: string) => Promise<void>
+  private typer?: (cmd: string, focus: boolean) => Promise<void>
   private resetListeners = new Set<() => void>()
 
   constructor(name: string, setup: string[] = [], keep = false) {
@@ -41,15 +41,16 @@ export class Lab {
   onReset(fn: () => void) { this.resetListeners.add(fn); return () => { this.resetListeners.delete(fn) } }
 
   /** the terminal registers itself so lesson buttons can type into it */
-  attachTyper(fn: (cmd: string) => Promise<void>) { this.typer = fn; return () => { if (this.typer === fn) this.typer = undefined } }
+  attachTyper(fn: (cmd: string, focus: boolean) => Promise<void>) { this.typer = fn; return () => { if (this.typer === fn) this.typer = undefined } }
 
   private typeListeners = new Set<() => void>()
   onType(fn: () => void) { this.typeListeners.add(fn); return () => { this.typeListeners.delete(fn) } }
 
-  async type(cmd: string) {
+  /** run a command as if typed; `focus: false` keeps the phone keyboard closed */
+  async type(cmd: string, opts: { focus?: boolean } = {}) {
     this.typeListeners.forEach(f => f())
     await this.ready
-    if (this.typer) await this.typer(cmd)
+    if (this.typer) await this.typer(cmd, opts.focus ?? !matchMedia('(pointer: coarse)').matches)
     else await this.shell.run(cmd)
   }
 }

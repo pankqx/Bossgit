@@ -65,14 +65,14 @@ export default function Problems() {
       )}
 
       <div className="mt-8 flex flex-wrap items-center gap-2">
-        {(['All', 'Easy', 'Medium', 'Hard'] as const).map(d => <button key={d} className={chip(diff === d)} onClick={() => setDiff(d)}>{d}</button>)}
+        {(['All', 'Easy', 'Medium', 'Hard'] as const).map(d => <button key={d} aria-pressed={diff === d} className={chip(diff === d)} onClick={() => setDiff(d)}>{d}</button>)}
         <span className="w-px h-6 bg-line mx-1" />
-        {(['All', 'Unsolved', 'Solved'] as const).map(s => <button key={s} className={chip(status === s)} onClick={() => setStatus(s)}>{s === 'All' ? 'Any status' : s}</button>)}
-        <select id="problem-tag" value={tag} onChange={e => setTag(e.target.value)} className="px-3 py-1.5 rounded-full text-sm border border-line bg-paper">
+        {(['All', 'Unsolved', 'Solved'] as const).map(s => <button key={s} aria-pressed={status === s} className={chip(status === s)} onClick={() => setStatus(s)}>{s === 'All' ? 'Any status' : s}</button>)}
+        <select id="problem-tag" aria-label="Filter by topic" value={tag} onChange={e => setTag(e.target.value)} className="px-3 py-1.5 rounded-full text-sm border border-line bg-paper">
           <option value="">Every topic</option>
           {allTags.map(t => <option key={t} value={t}>{t}</option>)}
         </select>
-        <input id="problem-search" value={q} onChange={e => setQ(e.target.value)} placeholder="Search" className="ml-auto px-4 py-1.5 rounded-full text-sm border border-line bg-paper outline-none focus:border-ink w-44" />
+        <input id="problem-search" aria-label="Search problems" value={q} onChange={e => setQ(e.target.value)} placeholder="Search" className="ml-auto px-4 py-1.5 rounded-full text-sm border border-line bg-paper outline-none focus:border-ink w-44" />
       </div>
 
       <div className="mt-6 border-t border-line">

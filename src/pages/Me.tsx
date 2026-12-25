@@ -77,7 +77,7 @@ export default function Me() {
           <div className="flex flex-wrap gap-2">
             <button onClick={download} className="px-5 py-2.5 rounded-full bg-ink text-paper font-semibold">Export backup</button>
             <button onClick={() => file.current?.click()} className="px-5 py-2.5 rounded-full border-[1.5px] border-ink hover:bg-paper-2">Import backup</button>
-            <input id="import-file" ref={file} type="file" accept="application/json,.json" className="hidden" onChange={e => load(e.target.files?.[0])} />
+            <input id="import-file" ref={file} type="file" aria-label="Choose a BossGit backup file" tabIndex={-1} accept="application/json,.json" className="hidden" onChange={e => load(e.target.files?.[0])} />
           </div>
           {msg && <p className="mt-3 text-sm text-moss" role="status">{msg}</p>}
         </div>

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { Lab } from '../engine/lab'
 import type { Snapshot } from '../engine/shell'
 import Terminal from './Terminal'
+import CommandBar from './CommandBar'
 import GitGraph from './GitGraph'
 
 export function useSnapshot(lab: Lab) {
@@ -50,29 +51,34 @@ export function Areas({ snap }: { snap: Snapshot }) {
   )
 }
 
-export default function LabPanel({ lab, onReset, height = 300, welcome }: { lab: Lab; onReset?: () => void; height?: number; welcome?: string }) {
+export default function LabPanel({ lab, onReset, height = 300, welcome, suggestions }: { lab: Lab; onReset?: () => void; height?: number; welcome?: string; suggestions?: string[] }) {
   const snap = useSnapshot(lab)
+  const [asText, setAsText] = useState(false)
   return (
     <div className="flex flex-col gap-3">
       <div className="rounded-xl border-[1.5px] border-ink bg-card overflow-hidden">
         <div className="flex items-center justify-between px-3.5 py-2 border-b border-line">
           <span className="eyebrow">History</span>
-          <span className="font-mono text-[11px] text-mute truncate ml-3">
+          {snap?.repo && !!snap.commits.length && (
+            <button onClick={() => setAsText(t => !t)} aria-pressed={asText} className="ml-3 font-mono text-[11px] text-mute hover:text-ink underline-offset-2 hover:underline">{asText ? 'picture' : 'text view'}</button>
+          )}
+          <span className="font-mono text-[11px] text-mute truncate ml-auto pl-3" aria-live="polite">
             {snap?.repo ? (snap.head.branch ? `on ${snap.head.branch}` : 'HEAD detached') : 'no repository'}
             {snap?.op ? ` · ${snap.op} in progress` : ''}
           </span>
         </div>
-        {snap ? <GitGraph snap={snap} compact /> : <div className="h-28" />}
+        {snap ? <GitGraph snap={snap} compact asText={asText} /> : <div className="h-28" />}
       </div>
       {snap?.repo && <Areas snap={snap} />}
       <div className="relative">
         <Terminal lab={lab} height={height} welcome={welcome} />
         {onReset && (
-          <button onClick={onReset} className="absolute top-2 right-3 text-[11px] font-mono px-2 py-1 rounded-md text-[#b5aca1] hover:text-white hover:bg-white/10 transition">
+          <button onClick={onReset} className="absolute top-2 right-3 z-10 text-[11px] font-mono px-2 py-1 rounded-md text-[#b5aca1] hover:text-white hover:bg-white/10 transition">
             reset lab
           </button>
         )}
       </div>
+      <CommandBar lab={lab} suggestions={suggestions} />
     </div>
   )
 }
