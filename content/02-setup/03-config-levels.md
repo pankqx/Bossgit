@@ -10,7 +10,7 @@ Git reads settings from three places. Each one is more specific than the one bef
 |---|---|---|---|
 | System | `--system` | `/etc/gitconfig` | Every user on this computer |
 | Global | `--global` | `~/.gitconfig` | You, in every repository |
-| Local | `--local` (the default) | `.git/config` in one repo | Only this repository |
+| Local | `--local` (the default when you set a value) | `.git/config` in one repo | Only this repository |
 
 ```flow
 flowchart LR
@@ -18,6 +18,8 @@ flowchart LR
 ```
 
 ## See where a value comes from
+
+When you **read** a value with no flag, Git looks at all three files and gives you the winner.
 
 ```try
 git config --list

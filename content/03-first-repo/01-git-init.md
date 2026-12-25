@@ -39,6 +39,10 @@ git status
 
 Now Git answers. It says you are on branch `main`, there are no commits yet, and `pancakes.txt` is *untracked*. We'll deal with that in the next lessons.
 
+```tip
+On your own computer, a new repository may start on a branch called `master` instead, with a long hint about it. That is the old default name. Run `git config --global init.defaultBranch main` once, and every new repository starts on `main`, like the lab.
+```
+
 ```fact
 `git init` only needs to be run once per project. Run it again and Git simply says "Reinitialized existing Git repository". It does not delete anything.
 ```
@@ -64,4 +68,8 @@ check: dir ~/diary
 check: dir ~/diary/.git
 hint: cd ~ && mkdir diary
 hint: cd diary && git init
+solve: cd ~
+solve: mkdir diary
+solve: cd diary
+solve: git init
 ```

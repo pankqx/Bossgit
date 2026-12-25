@@ -93,9 +93,9 @@ check: nottracked debug.js
 check: contains login.html button
 check: clean
 hint: git reset --soft HEAD~3 keeps all three changes staged.
-hint: git rm debug.js removes it from the staging area and your folder.
+hint: git rm -f debug.js removes it from the staging area and your folder. You need -f because the file is staged.
 hint: Then git commit -m "Add login page"
 solve: git reset --soft HEAD~3
-solve: git rm debug.js
+solve: git rm -f debug.js
 solve: git commit -m "Add login page"
 ```

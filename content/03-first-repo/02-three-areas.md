@@ -69,4 +69,6 @@ check: nottracked pancakes.txt
 check: untracked pancakes.txt
 hint: git add toast.txt
 hint: git commit -m "Add toast recipe"
+solve: git add toast.txt
+solve: git commit -m "Add toast recipe"
 ```

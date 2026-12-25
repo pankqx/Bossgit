@@ -4,7 +4,7 @@ minutes: 8
 setup: mkdir recipes && cd recipes && git init -q && echo "flour" > cake.txt && echo "sugar" >> cake.txt && echo "eggs" >> cake.txt && echo "butter" >> cake.txt && git add . && git commit -q -m "Cake recipe" && echo "flour" > cake.txt && echo "honey" >> cake.txt && echo "eggs" >> cake.txt && echo "butter" >> cake.txt && echo "vanilla" >> cake.txt
 ---
 
-A diff looks scary the first time. It is only five kinds of line. Run this and keep it on screen:
+A diff looks scary the first time. It is only a handful of kinds of line. Run this and keep it on screen:
 
 ```try
 git diff
@@ -14,6 +14,7 @@ You see something like this:
 
 ```
 diff --git a/cake.txt b/cake.txt
+index 2d0ae1f..0ce4246 100644
 --- a/cake.txt
 +++ b/cake.txt
 @@ -1,4 +1,5 @@
@@ -30,6 +31,7 @@ diff --git a/cake.txt b/cake.txt
 | Line | Meaning |
 |---|---|
 | `diff --git a/cake.txt b/cake.txt` | This part is about `cake.txt`. `a` is the old version, `b` is the new one. |
+| `index 2d0ae1f..0ce4246 100644` | Short ids of the old and new file contents, and the file mode. You can skip it. (The lab leaves this line out.) |
 | `--- a/...` and `+++ b/...` | Lines with `-` come from the old file, lines with `+` from the new one. |
 | `@@ -1,4 +1,5 @@` | The **hunk header**. Old file: from line 1, 4 lines. New file: from line 1, 5 lines. |
 | ` flour` (a space at the start) | **Context.** It did not change. It is there so you know where you are. |

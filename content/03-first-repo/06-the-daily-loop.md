@@ -63,4 +63,8 @@ check: run git log --oneline => budget
 hint: git add shopping.txt budget.txt
 hint: git commit -m "Plan the budget"
 hint: Then add and commit ideas.txt on its own
+solve: git add shopping.txt budget.txt
+solve: git commit -m "Plan the budget"
+solve: git add ideas.txt
+solve: git commit -m "Add ideas"
 ```

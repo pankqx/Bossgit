@@ -53,7 +53,7 @@ cat n.txt
 The commit **and** the changes are gone. Your folder matches the older commit exactly.
 
 ```warn
-`--hard` deletes uncommitted work with no way back. Committed work can still be found with `git reflog` for about 90 days (module 17). Never use `reset` on commits you have already pushed to a shared branch.
+`--hard` deletes uncommitted work with no way back. Committed work can still be found with `git reflog` for a while: commits you dropped stay there for at least 30 days by default (module 17). Never use `reset` on commits you have already pushed to a shared branch.
 ```
 
 | Mode | Branch | Staging area | Your files |

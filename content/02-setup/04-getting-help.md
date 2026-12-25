@@ -28,8 +28,9 @@ Git's error messages are very good. They often tell you the exact next command. 
 
 ```
 hint: Updates were rejected because the remote contains work that you do not
-hint: have locally. ... You may want to first integrate the remote changes
-hint: (e.g., 'git pull ...') before pushing again.
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
 ```
 
 Beginners panic and copy the message into a search engine. Professionals **read the hint**. It says "pull first, then push". That is the answer.

@@ -21,7 +21,7 @@ pwd
 ls
 ```
 
-`pwd` says `/home/learner`. That is your home folder. `ls` shows what is inside it: two folders (in blue, ending with `/`) and one file.
+`pwd` says `/home/learner`. That is your home folder. `ls` shows what is inside it: two folders and one file. In the lab, folders are blue and end with `/`. Your own terminal may only colour them.
 
 ## Move around
 
@@ -69,4 +69,6 @@ setup: mkdir -p projects/website && mkdir photos && echo "buy milk" > todo.txt &
 check: cwd photos
 hint: Use ls to see the folders in your home folder.
 hint: cd photos
+solve: ls
+solve: cd photos
 ```

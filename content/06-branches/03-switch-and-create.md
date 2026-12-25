@@ -38,16 +38,16 @@ ls
 
 Back again. This is the magic of branches: one folder, many versions, and you can jump between them in a second.
 
-## Switch needs a clean desk
+## When switch stops you
 
-If you have changes that are not committed and they would be overwritten by the switch, Git stops you to protect your work:
+If you have changes that are not committed and they would be overwritten by the switch, Git stops you to protect your work. Let's see what happens with a small edit:
 
 ```try
 echo "half-done" >> index.html
 git switch main
 ```
 
-Here Git let you switch, because `index.html` is the same on both branches, so nothing would be lost. Your unfinished change came with you. When the file is different on the other branch, Git refuses and asks you to commit or **stash** first (module 9).
+Here Git let you switch, because `index.html` is the same on both branches, so nothing would be lost. Your unfinished change came with you. When the file is different on the other branch, Git refuses with `error: Your local changes to the following files would be overwritten by checkout`, and asks you to commit or **stash** first (module 9).
 
 ```tip
 `git switch -` jumps back to the branch you were on before, like the back button in a browser.
@@ -79,4 +79,9 @@ check: nottracked prices.txt
 hint: git switch -c prices
 hint: echo "apples: 2" > prices.txt, then add and commit
 hint: git switch main
+solve: git switch -c prices
+solve: echo "apples: 2" > prices.txt
+solve: git add prices.txt
+solve: git commit -m "Add prices"
+solve: git switch main
 ```

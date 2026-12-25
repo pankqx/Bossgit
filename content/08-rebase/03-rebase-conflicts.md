@@ -27,7 +27,7 @@ git rebase --continue
 git log --oneline
 ```
 
-If more commits are left, Git keeps going and may stop again. Repeat until it says it is done.
+In a real terminal, `--continue` may open your editor so you can keep or change the commit message. Save and close it. If more commits are left, Git keeps going and may stop again. Repeat until it says it is done.
 
 ## Your three exits
 

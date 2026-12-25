@@ -4,7 +4,7 @@ minutes: 7
 setup: bossgit identity off && mkdir project && cd project && git init -q && echo "hello" > hello.txt && git add hello.txt
 ---
 
-Every commit records **who** made it: a name and an email. Git will refuse to commit until you tell it. The lab is set up like a brand new computer, so let's see:
+Every commit records **who** made it: a name and an email. Until you tell it, Git usually refuses to commit (on some computers it guesses a name from your login, which is even worse). The lab is set up like a brand new computer, so let's see:
 
 ```try
 git commit -m "My first commit"
@@ -28,7 +28,7 @@ Your name and email are in the commit forever.
 
 ## Why your email really matters
 
-On GitHub, the green squares on your profile (the **contribution graph**) count a commit **only if its email matches an email on your GitHub account**. If you commit with the wrong email, your work is real but your graph stays grey.
+On GitHub, the green squares on your profile (the **contribution graph**) count a commit **only if its email matches an email on your GitHub account** (and the commit is on the repository's main branch). If you commit with the wrong email, your work is real but your graph stays grey.
 
 ```warn
 Never use a made-up email like `you@example.com` for real work. Use the email you signed up to GitHub with, or GitHub's private address that looks like `12345+username@users.noreply.github.com`. You can find it in GitHub under **Settings → Emails**.
@@ -68,4 +68,7 @@ check: commits 1
 hint: git config --global user.name "Your Name"
 hint: git config --global user.email "you@example.com"
 hint: git commit -m "First commit"
+solve: git config --global user.name "Your Name"
+solve: git config --global user.email "you@example.com"
+solve: git commit -m "First commit"
 ```

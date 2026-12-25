@@ -64,4 +64,7 @@ check: nobranch search
 hint: Make sure you are on main
 hint: git merge search
 hint: git branch -d search
+solve: git switch main
+solve: git merge search
+solve: git branch -d search
 ```

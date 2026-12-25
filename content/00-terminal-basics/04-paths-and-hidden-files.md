@@ -71,4 +71,7 @@ check: contains ~/found.txt treasure
 hint: ls -a shows hidden files. Try tree -a maze
 hint: cat maze/right/door/stairs/.key
 hint: echo "treasure" > ~/found.txt
+solve: tree -a maze
+solve: cat maze/right/door/stairs/.key
+solve: echo "treasure" > ~/found.txt
 ```

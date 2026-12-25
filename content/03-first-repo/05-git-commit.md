@@ -80,4 +80,8 @@ check: tracked contact.html
 check: clean
 hint: git add about.html, then commit
 hint: Then do the same for contact.html
+solve: git add about.html
+solve: git commit -m "Add about page"
+solve: git add contact.html
+solve: git commit -m "Add contact page"
 ```

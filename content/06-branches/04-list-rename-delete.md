@@ -40,7 +40,7 @@ git branch -d search
 git branch -d old-idea
 ```
 
-`-d` is the safe delete: it refuses if the branch has work that is not merged anywhere. `old-idea` has no commits of its own, so it goes too.
+`-d` is the safe delete: it refuses if the branch has commits that are not merged into the branch you are on (Git says it is `not fully merged`). `old-idea` has no commits of its own, so it goes too.
 
 ```try
 git branch -D sign-in
@@ -53,7 +53,7 @@ Deleting a branch locally does not delete it on GitHub. That is `git push origin
 ```
 
 ```tip
-A deleted branch's commits are not gone yet. `git reflog` shows the id, and `git branch NAME ID` brings the branch back. Problem 22 practises this.
+A deleted branch's commits are not gone yet. Git prints the last id when it deletes, like `Deleted branch sign-in (was 1a2b3c4).`, and `git branch NAME ID` brings the branch back. If that line is gone from your screen, `git reflog` usually still has the id. Problem 22 practises this.
 ```
 
 ```quiz
