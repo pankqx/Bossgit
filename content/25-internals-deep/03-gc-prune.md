@@ -21,7 +21,7 @@ flowchart LR
 3. Expires old **reflog** entries (90 days, or 30 for unreachable commits).
 4. **Prunes** unreachable objects older than 2 weeks (`gc.pruneExpire`).
 
-So a commit you lost is safe for at least 2 weeks, and usually 30 to 90 days, **if** it is in the reflog.
+So a lost commit that is still in the reflog is safe for 30 to 90 days. Once nothing (not even the reflog) points to it, gc still waits 2 weeks before deleting it.
 
 ```bash
 git fsck --unreachable --no-reflogs   # list objects nothing points to

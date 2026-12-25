@@ -3,7 +3,7 @@ title: Matrix builds
 minutes: 7
 ---
 
-Your library must work on Node 18, 20 and 22, on Linux and Windows. That is 6 combinations. A **matrix** runs the same job once for each, in parallel.
+Your library must work on Node 22, 24 and 26, on Linux and Windows. That is 6 combinations. A **matrix** runs the same job once for each, in parallel.
 
 ```yaml
 jobs:
@@ -13,18 +13,18 @@ jobs:
       max-parallel: 4
       matrix:
         os: [ubuntu-latest, windows-latest]
-        node: [18, 20, 22]
+        node: [22, 24, 26]
         include:                     # add one extra combination
           - os: macos-latest
-            node: 22
+            node: 24
         exclude:                     # remove one
           - os: windows-latest
-            node: 18
+            node: 22
     runs-on: ${{ matrix.os }}
     name: Node ${{ matrix.node }} on ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
       - run: npm ci && npm test
@@ -35,7 +35,7 @@ jobs:
 ## When to use a matrix
 
 - Libraries and CLIs that users run on many versions or systems.
-- Databases: test against Postgres 15, 16 and 17.
+- Databases: test against Postgres 16, 17 and 18.
 - Splitting a slow test suite into **shards**: `matrix: { shard: [1, 2, 3, 4] }` and `npm test -- --shard=${{ matrix.shard }}/4`.
 
 ```tip

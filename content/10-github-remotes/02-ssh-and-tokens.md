@@ -16,7 +16,7 @@ gh auth setup-git      # tell Git to use gh for passwords
 
 Or use **Git Credential Manager**, which comes with Git for Windows and can be installed on macOS and Linux. It opens a browser login once and stores the token safely.
 
-If a tool asks for a password, use a **personal access token** (Settings → Developer settings → Personal access tokens). Prefer **fine-grained tokens**: give them access to only the repos and permissions they need, with an expiry date.
+If a tool asks for a password, use a **personal access token** (Settings → Developer settings → Personal access tokens). Prefer **fine-grained tokens**: give them access to only the repos and permissions they need, with an expiry date. Use a **classic** token only when a tool or organization does not support fine-grained ones yet.
 
 ## Option B: SSH keys
 
@@ -45,7 +45,7 @@ flowchart LR
 | | HTTPS + helper | SSH |
 |---|---|---|
 | Setup | One browser login | Make a key, paste it |
-| Works through strict office firewalls | Usually | Sometimes blocked (port 22) |
+| Works through strict office firewalls | Usually | Port 22 is sometimes blocked (GitHub also accepts SSH on port 443 at `ssh.github.com`) |
 | Good for | Most people, Windows | Linux and macOS power users, servers |
 
 ```tip

@@ -45,7 +45,7 @@ git restore guide.md
 ```
 
 ```bash
-git checkout abc123 -- guide.md      # the older command, same result
+git checkout abc123 -- guide.md      # the older command; it also stages the file
 git log --diff-filter=D --oneline -- faq.md   # find the commit that Deleted a file
 git show abc123:path/to/file > copy.txt       # save an old version under a new name
 ```
@@ -68,7 +68,7 @@ why: restore with a path is precise. git reset or git switch would move everythi
 
 ```mission
 title: Resurrection
-goal: `contact.html` was deleted in the last commit. Bring it back, and commit it, so the branch has 3 commits and nothing is left to commit.
+goal: `contact.html` was deleted in the last commit. Bring it back, and commit it, so the branch has 4 commits and nothing is left to commit.
 setup: mkdir site && cd site && git init -q && echo "home" > index.html && echo "email us" > contact.html && git add . && git commit -q -m "Site" && echo "home v2" > index.html && git commit -q -am "New home" && git rm -q contact.html && git commit -q -m "Remove contact page"
 check: tracked contact.html
 check: contains contact.html email us

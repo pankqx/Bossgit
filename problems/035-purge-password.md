@@ -25,4 +25,6 @@ hint: `git reset --soft HEAD~3` goes back to the clean first commit and keeps to
 ```solution
 git reset --soft HEAD~3
 git commit -m "Add app and login"
+# In a real repo with a long or already pushed history, use: git filter-repo --invert-paths --path password.txt
+# and change the password anyway: anyone who cloned before still has it.
 ```

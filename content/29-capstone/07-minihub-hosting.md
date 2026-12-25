@@ -10,7 +10,7 @@ Now the other half: **GitHub**. At its heart, a Git host is three things: a fold
 A bare repo is just the `.git` folder, with no working files. Servers use them because nobody edits files there.
 
 ```bash
-git init --bare repos/shop.git
+git init --bare -b main repos/shop.git                        # -b main: HEAD names the branch you will push
 git --git-dir repos/shop.git config http.receivepack true    # allow pushes over HTTP
 ```
 
@@ -32,6 +32,8 @@ function gitHttp(req, res, url) {
       QUERY_STRING: url.search.slice(1),    // service=git-upload-pack
       CONTENT_TYPE: req.headers['content-type'] ?? '',
       REMOTE_USER: 'minihub',
+      HTTP_CONTENT_ENCODING: req.headers['content-encoding'] ?? '',   // clients gzip big fetch requests
+      HTTP_GIT_PROTOCOL: req.headers['git-protocol'] ?? '',            // lets modern clients use protocol v2
     },
   })
   req.pipe(child.stdin)
@@ -70,7 +72,7 @@ git('shop.git', 'log', '--format=%H%x09%s%x09%an%x09%ar', '-50', 'main')       /
 ```
 
 ```warn
-Security matters even in a toy. Validate repository names (`/^[a-z0-9._-]+$/i`, no `..`), escape every value you put into HTML, and use `execFileSync` with an argument array so nobody can inject shell commands. Real GitHub spends enormous effort on exactly these problems.
+Security matters even in a toy. Validate repository names (`/^[a-z0-9._-]+$/i`, no `..`), escape every value you put into HTML, and use `execFileSync` with an argument array so nobody can inject shell commands. An argument array still lets a value become a Git **option**: a URL like `/shop/blob/--output=x/y` would run `git show --output=x:y` and write a file on your server. Accept only branch names that exist (or hex ids) before you pass them to Git. Real GitHub spends enormous effort on exactly these problems.
 ```
 
 ```quiz

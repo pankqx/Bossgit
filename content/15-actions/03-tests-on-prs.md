@@ -14,22 +14,22 @@ on:
   push:
     branches: [main]
 concurrency:                       # cancel older runs of the same PR
-  group: ci-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm }
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
       - run: npm ci
-      - run: npm test -- --reporter=junit --outputFile=report.xml
+      - run: npm test
 ```
 
 ## 2. Make it required
 
-**Settings → Rules → Rulesets** (or Branch protection) → **Require status checks to pass** → search for the job name (`test`) → add it. Now the merge button stays grey until it is green.
+**Settings → Rules → Rulesets** (or Branch protection) → **Require status checks to pass** → search for the job name (`test`) → add it. The check only appears in the search after the workflow has run at least once. Now the merge button stays grey until it is green.
 
 ## 3. Read a failure
 

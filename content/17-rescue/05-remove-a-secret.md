@@ -42,7 +42,7 @@ For an older commit, use interactive rebase: mark the commit `edit`, remove the 
 5. On GitHub, contact Support to clear cached views and PR diffs if needed.
 
 ```tip
-Turn on **push protection** (module 21). GitHub then blocks a push that contains a known secret format, before it ever leaves your laptop.
+Turn on **push protection** (module 21). GitHub then rejects a push that contains a known secret format, so the secret never lands in the repository. It is already on for your pushes to public repositories.
 ```
 
 ```quiz

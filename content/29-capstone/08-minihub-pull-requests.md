@@ -29,6 +29,7 @@ Since Git 2.38, `git merge-tree --write-tree` does a full three-way merge (the s
 
 ```js
 function merge(repo, base, head) {
+  if (!branches(repo).includes(base) || !branches(repo).includes(head)) return { ok: false, msg: 'No such branch' }   // form values are user input
   const baseId = git(repo, 'rev-parse', `refs/heads/${base}`).trim()
   const headId = git(repo, 'rev-parse', `refs/heads/${head}`).trim()
   let tree

@@ -1,6 +1,6 @@
 ---
 title: Publish a new branch
-difficulty: Medium
+difficulty: Easy
 tags: remotes, push, branches
 ---
 

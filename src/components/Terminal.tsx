@@ -21,6 +21,8 @@ export default function Terminal({ lab, height = 320, welcome }: { lab: Lab; hei
       fontFamily: '"JetBrains Mono", ui-monospace, Menlo, monospace',
       fontSize: 13.5, lineHeight: 1.35, cursorBlink: true, theme, scrollback: 3000, allowProposedApi: true,
       convertEol: false,
+      // keeps an accessible copy of the output that screen readers can read
+      screenReaderMode: true,
     })
     const fit = new FitAddon()
     term.loadAddon(fit)
@@ -120,13 +122,15 @@ export default function Terminal({ lab, height = 320, welcome }: { lab: Lab; hei
         }
         case '\t': await complete(); return
         case '\x03': await write('^C\r\n'); await showPrompt(); return
+        // Escape leaves the terminal, so keyboard users are never trapped (Tab is used for completion)
+        case '\x1b': term.blur(); host.current?.closest<HTMLElement>('[role=region]')?.focus(); return
         case '\x0c': term.clear(); redraw(); return
         case '\x15': buf = buf.slice(pos); pos = 0; redraw(); return
       }
       if (data >= ' ' && !data.startsWith('\x1b')) { buf = buf.slice(0, pos) + data + buf.slice(pos); pos += data.length; redraw() }
     })
 
-    const detach = lab.attachTyper(async (cmd: string) => {
+    const detach = lab.attachTyper(async (cmd: string, focus: boolean) => {
       while (busy) await new Promise(r => setTimeout(r, 30))
       busy = true
       buf = ''; pos = 0; redraw()
@@ -136,7 +140,7 @@ export default function Terminal({ lab, height = 320, welcome }: { lab: Lab; hei
         if (!reduce) await new Promise(r => setTimeout(r, 14))
       }
       await execute(cmd)
-      term.focus()
+      if (focus) term.focus()
     })
 
     let generation = 0
@@ -155,7 +159,7 @@ export default function Terminal({ lab, height = 320, welcome }: { lab: Lab; hei
   }, [lab, welcome])
 
   return (
-    <div className="term-shell rounded-xl overflow-hidden" style={{ background: theme.background }} onClick={() => host.current?.querySelector('textarea')?.focus()}>
+    <div role="region" tabIndex={-1} aria-label={`Lab terminal. Type commands here, or use the command box below. Press Escape then Tab to leave.`} className="term-shell rounded-xl overflow-hidden" style={{ background: theme.background }} onClick={() => host.current?.querySelector('textarea')?.focus()}>
       <div ref={host} style={{ height }} />
     </div>
   )

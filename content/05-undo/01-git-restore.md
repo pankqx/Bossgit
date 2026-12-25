@@ -41,7 +41,7 @@ Before Git 2.23 (2019) people used `git checkout -- file` for this. It still wor
 ```
 
 ```quiz
-q: You run git restore notes.txt on a file you never committed changes to. Can you get your edits back?
+q: You edited notes.txt, never staged or committed the edit, then ran git restore notes.txt. Can you get your edits back?
 - Yes, with git reflog
 - [x] No, uncommitted edits are gone
 - Yes, with git restore --undo

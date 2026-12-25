@@ -31,7 +31,7 @@ git rev-parse --short HEAD  # short id, unique in this repo (usually 7+ characte
 ```
 
 ```fact
-SHA-1 was shown to be breakable in 2017 (the "SHAttered" attack). Git added collision detection right away, and since Git 2.29 supports SHA-256 repositories. Module 25 covers the transition.
+In 2017 researchers made the first practical SHA-1 collision (the "SHAttered" attack). Git added collision detection right away, and since Git 2.29 supports SHA-256 repositories. Module 25 covers the transition.
 ```
 
 ```quiz

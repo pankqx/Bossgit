@@ -35,7 +35,7 @@ Now Git only shows `app.js` and `.gitignore` itself. Commit the `.gitignore`, be
 |---|---|
 | `*.log` | every file ending in .log, in any folder |
 | `node_modules/` | that folder (the slash means "folder") |
-| `/build` | `build` only at the top of the repo |
+| `/build` | `build` only in the same folder as the `.gitignore`, not deeper |
 | `docs/*.pdf` | PDFs directly inside docs |
 | `**/temp` | a `temp` folder at any depth |
 | `!keep.log` | **do not** ignore keep.log, even though `*.log` matched it |

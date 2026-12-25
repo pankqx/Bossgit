@@ -54,10 +54,10 @@ check: tracked .githooks/pre-push
 check: contains .githooks/pre-push npm test
 check: contains .githooks/pre-push #!/bin/sh
 check: clean
-hint: mkdir .githooks, then echo "#!/bin/sh" > .githooks/pre-push and echo "npm test" >> .githooks/pre-push
+hint: mkdir .githooks, then echo '#!/bin/sh' > .githooks/pre-push and echo "npm test" >> .githooks/pre-push
 hint: git config core.hooksPath .githooks, then add and commit
 solve: mkdir .githooks
-solve: echo "#!/bin/sh" > .githooks/pre-push
+solve: echo '#!/bin/sh' > .githooks/pre-push
 solve: echo "npm test" >> .githooks/pre-push
 solve: git config core.hooksPath .githooks
 solve: git add .

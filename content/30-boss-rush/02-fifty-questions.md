@@ -30,7 +30,7 @@ Lesson 28.7 covered the twenty classics. These thirty go deeper, the kind asked 
 
 36. **A secret was pushed. Steps?** Rotate it immediately, remove it from history (filter-repo), force-push, ask everyone to re-clone, check logs for misuse, enable push protection.
 37. **Someone force-pushed over main. Recover?** Find the old tip in any clone's reflog or the PR/branch events, push it back with lease, then protect the branch.
-38. **How do you prove a commit is from you?** Sign it (SSH, GPG or Sigstore) and add the key to GitHub; enable vigilant mode.
+38. **How do you prove a commit is from you?** Sign it (SSH, GPG or S/MIME, the kinds GitHub verifies) and add the key to GitHub; enable vigilant mode.
 39. **Why pin Actions to a SHA?** Tags can be moved to malicious code; a commit SHA cannot change.
 40. **What is OIDC in CI?** Workflows get short-lived signed identity tokens and exchange them for temporary cloud credentials, so no long-lived keys are stored.
 41. **Why is `pull_request_target` dangerous?** It runs with write permissions and secrets; checking out and running PR code there lets anyone steal them.

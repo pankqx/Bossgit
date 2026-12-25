@@ -15,6 +15,8 @@ export default function LessonPage() {
   const nav = useNavigate()
   const lab = useMemo(() => (lesson ? new Lab('lesson', lesson.setup) : null), [lesson])
   const [sheet, setSheet] = useState(false)
+  // the commands this lesson asks you to try become one-tap chips under the lab
+  const suggestions = useMemo(() => [...new Set(lesson?.blocks.flatMap(b => (b.type === 'try' ? b.commands : [])) ?? [])].slice(0, 6), [lesson])
   // only one terminal per lab, so lesson buttons type into the visible one
   const [wide, setWide] = useState(() => window.matchMedia('(min-width: 1024px)').matches)
   useEffect(() => {
@@ -55,18 +57,18 @@ export default function LessonPage() {
 
       {wide ? <aside>
         <div className="sticky top-24 pb-8">
-          <LabPanel lab={lab} onReset={reset} height={340} />
+          <LabPanel lab={lab} onReset={reset} height={340} suggestions={suggestions} />
         </div>
       </aside> : (
       /* phones and tablets: the lab slides up from the bottom */
       <div>
-        <button onClick={() => setSheet(true)} className="fixed z-40 right-4 bg-ink text-paper rounded-full px-5 py-3 font-semibold shadow-lg" style={{ bottom: 'calc(16px + env(safe-area-inset-bottom, 0px))' }}>Open lab</button>
-        <div className={`fixed inset-x-0 bottom-0 z-50 bg-paper border-t border-line rounded-t-2xl shadow-2xl transition-transform duration-300 ${sheet ? 'translate-y-0' : 'translate-y-full'}`} style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }} aria-hidden={!sheet}>
+        <button onClick={() => setSheet(true)} aria-expanded={sheet} aria-controls="lab-sheet" className={`fixed z-40 right-4 ${sheet ? 'hidden' : ''} bg-ink text-paper rounded-full px-5 py-3 font-semibold shadow-lg`} style={{ bottom: 'calc(16px + env(safe-area-inset-bottom, 0px))' }}>Open lab</button>
+        <div id="lab-sheet" role="dialog" aria-label="Lab" {...(sheet ? {} : ({ inert: '' } as object))} className={`fixed inset-x-0 bottom-0 z-50 bg-paper border-t border-line rounded-t-2xl shadow-2xl transition-transform duration-300 ${sheet ? 'translate-y-0' : 'translate-y-full'}`} style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
           <div className="gutter py-3 flex items-center justify-between">
             <span className="eyebrow">Lab</span>
-            <button onClick={() => setSheet(false)} className="font-mono text-sm px-3 py-1 rounded-full border border-line">close</button>
+            <button onClick={() => setSheet(false)} className="font-mono text-sm px-3 py-1.5 rounded-full border border-line">close lab</button>
           </div>
-          <div className="gutter pb-4 max-h-[78vh] overflow-y-auto"><LabPanel lab={lab} onReset={reset} height={240} /></div>
+          <div className="gutter pb-4 max-h-[78vh] overflow-y-auto"><LabPanel lab={lab} onReset={reset} height={240} suggestions={suggestions} /></div>
         </div>
       </div>)}
     </div>

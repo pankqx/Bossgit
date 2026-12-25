@@ -18,7 +18,7 @@ Let's read it from the top.
 
 **`Changes not staged for commit`** (red): files Git already knows, that you changed, but did not add. Here, `toast.txt`.
 
-**`Untracked files`** (red): files Git has never seen. Here, `soup.txt`. Git will ignore them until you `git add` them.
+**`Untracked files`** (red): files Git has never seen. Here, `soup.txt`. Git will not put them in a commit until you `git add` them.
 
 Notice that Git also tells you **what to do next** in brackets: `(use "git add <file>..." to ...)`. When you are lost, read those hints. They are usually exactly right.
 
@@ -53,4 +53,6 @@ check: tracked soup.txt
 check: commits 2
 hint: git add . stages everything in this folder
 hint: Then commit with a message
+solve: git add .
+solve: git commit -m "Add soup and update recipes"
 ```

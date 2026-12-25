@@ -50,7 +50,7 @@ export function layout(snap: Snapshot) {
 
 const laneColor = (lane: number) => ['var(--moss)', 'var(--ochre)', 'var(--slate)', 'var(--signal)', 'var(--ink-2)'][lane % 5]
 
-export default function GitGraph({ snap, compact = false }: { snap: Snapshot; compact?: boolean }) {
+export default function GitGraph({ snap, compact = false, asText = false }: { snap: Snapshot; compact?: boolean; asText?: boolean }) {
   const { nodes, edges, width, height } = useMemo(() => layout(snap), [snap])
   const scroller = useRef<HTMLDivElement>(null)
   useEffect(() => { const el = scroller.current; if (el) el.scrollTo({ left: el.scrollWidth, behavior: 'smooth' }) }, [nodes.length])
@@ -69,9 +69,28 @@ export default function GitGraph({ snap, compact = false }: { snap: Snapshot; co
   if (!nodes.length) return <Empty text={`On ${snap.head.branch ?? 'main'}. No commits yet — make your first one.`} />
 
   const headOid = snap.head.oid
+  // the same history as a list, for screen readers (always) and for anyone who picks "text view"
+  const list = (
+    <ol className={asText ? 'font-mono text-[12px] leading-relaxed px-3.5 py-2.5 max-h-[220px] overflow-y-auto' : 'sr-only'} aria-label={`History: ${nodes.length} commit${nodes.length === 1 ? '' : 's'}, newest first`}>
+      {nodes.map(nd => {
+        const tags = labels.get(nd.oid) ?? []
+        return (
+          <li key={nd.oid} className="flex gap-2">
+            <span className="text-mute shrink-0">{nd.oid.slice(0, 7)}</span>
+            <span className="min-w-0">
+              {tags.length > 0 && <span className="text-signal">({tags.map(t => (t.kind === 'head' ? `HEAD -> ${t.text}` : t.kind === 'tag' ? `tag: ${t.text}` : t.text)).join(', ').replace('HEAD -> HEAD', 'HEAD')}) </span>}
+              {nd.message}{nd.parents.length > 1 ? ' (merge)' : ''}
+            </span>
+          </li>
+        )
+      })}
+    </ol>
+  )
+  if (asText) return list
   return (
     <div ref={scroller} className="overflow-x-auto overflow-y-hidden" style={{ maxHeight: compact ? 220 : 360 }}>
-      <svg width={width} height={height} role="img" aria-label={`Commit graph with ${nodes.length} commits`} className="block">
+      {list}
+      <svg width={width} height={height} aria-hidden="true" className="block">
         <g fill="none" strokeWidth={2.5} strokeLinecap="round">
           <AnimatePresence>
             {edges.map(e => (

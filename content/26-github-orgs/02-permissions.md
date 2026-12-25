@@ -1,19 +1,20 @@
 ---
-title: "Permissions: read, triage, write, maintain and admin"
+title: "Permissions: read, triage, moderate, write, maintain and admin"
 minutes: 6
 ---
 
-Every person or team gets one **repository role**:
+Every person or team gets one **repository role**. From least to most access:
 
 | Role | Can | Give it to |
 |---|---|---|
 | **Read** | view, clone, open issues and comment | anyone who needs to see the code |
 | **Triage** | + manage issues and PRs: labels, assign, close, mark duplicate | support staff, community helpers |
-| **Write** | + push branches, merge PRs (if rules allow), manage releases | developers |
-| **Maintain** | + manage some settings: topics, Pages, wikis (not destructive ones) | tech leads |
-| **Admin** | + everything: rules, secrets, collaborators, delete or transfer the repo | very few people |
+| **Moderate** | + edit and moderate issues, discussions and PRs, still no push | community moderators |
+| **Write** | + push branches, merge PRs (if rules allow), manage releases and Actions secrets | developers |
+| **Maintain** | + manage some settings: topics, Pages, wikis, merge options, push to protected branches (nothing security-related or destructive) | tech leads |
+| **Admin** | + everything: rulesets and branch protection, webhooks, collaborators and teams, delete or transfer the repo | very few people |
 
-Enterprise organizations can create **custom roles**, for example "Write, plus can bypass the merge queue".
+Organizations on GitHub Enterprise Cloud can create **custom repository roles**, for example "Write, plus can bypass the merge queue".
 
 ## Principles
 

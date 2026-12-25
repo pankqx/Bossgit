@@ -1,6 +1,6 @@
 ---
 title: Back up to a second remote
-difficulty: Hard
+difficulty: Medium
 tags: remotes, push
 ---
 

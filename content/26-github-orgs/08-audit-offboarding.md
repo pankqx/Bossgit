@@ -5,7 +5,7 @@ minutes: 7
 
 ## Audit logs
 
-Organization owners can see an **audit log** (Settings → Logs → Audit log) of who did what: members added or removed, repos created or deleted, settings changed, rulesets bypassed, tokens created, secrets read by workflows. Enterprise plans can **stream** it to a SIEM like Splunk or Datadog.
+Organization owners can see an **audit log** (the org's Settings → Archive → Logs → Audit log) of who did what: members added or removed, repos created or deleted, settings changed, rulesets bypassed, tokens created, secrets created or changed. Enterprise plans can **stream** it to a SIEM like Splunk or Datadog.
 
 ```
 action:repo.destroy
@@ -14,7 +14,7 @@ actor:pankaj created:>2026-10-01
 ```
 
 ```bash
-gh api orgs/acme/audit-log -f phrase='action:repo.destroy'     # Enterprise Cloud
+gh api --method GET orgs/acme/audit-log -f phrase='action:repo.destroy'     # Enterprise Cloud
 ```
 
 When something goes wrong ("who turned off branch protection?"), the audit log answers in a minute.
@@ -23,7 +23,7 @@ When something goes wrong ("who turned off branch protection?"), the audit log a
 
 1. Remove them from the org; **outside collaborator** access too.
 2. Revoke their **personal access tokens** and **SSH keys** with org access (the org can require SSO-authorized tokens and revoke them).
-3. Transfer ownership of their repos, Gists and Actions secrets they created.
+3. Transfer any repos they own that the company still needs, and check their Gists for company content.
 4. Rotate any **shared secrets** they could see.
 5. Check bots and GitHub Apps installed by them.
 

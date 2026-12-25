@@ -18,6 +18,19 @@ flowchart TD
   Q3 -->|Yes| R6[git revert ID]
 ```
 
+Try the two quickest ones now, for mistakes that are not committed yet:
+
+```try
+echo "broken" > app.js
+git restore app.js
+echo "oops" > extra.txt
+git add extra.txt
+git restore --staged extra.txt
+git status
+```
+
+`app.js` is back to the committed version, and `extra.txt` is out of the box but still on your desk.
+
 ## The table to remember
 
 | Situation | Command | Safe after push? |
@@ -27,7 +40,7 @@ flowchart TD
 | Fix the last commit | `git commit --amend` | no |
 | Remove local commits | `git reset --soft/--mixed/--hard` | no |
 | Undo a pushed commit | `git revert id` | **yes** |
-| "I lost everything!" | `git reflog` | yes |
+| "I lost a commit!" | `git reflog` | yes (it only reads) |
 
 ```story
 A junior developer ran git reset --hard on main, then git push --force. Two teammates' work disappeared from GitHub. A senior dev recovered it from their own laptop's reflog in ten minutes, then turned on branch protection so nobody could force-push to main again. The lesson the team wrote down: on shared branches, revert, never reset.

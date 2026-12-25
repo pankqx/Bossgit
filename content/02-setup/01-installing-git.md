@@ -8,7 +8,7 @@ The lab in this course already has Git. But you will want it on your own compute
 ## Windows
 
 1. Go to **git-scm.com** and click **Download for Windows**.
-2. Run the installer. The default answers are fine. When it asks about the default branch name, choose **main**.
+2. Run the installer. The default answers are fine. When it asks about the name of the initial branch, choose **Override** and type **main**.
 3. Open the new program called **Git Bash**. It is a terminal that understands every command in this course.
 
 ## macOS

@@ -24,10 +24,10 @@ jobs:
     runs-on: ubuntu-latest       # the runner
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4          # get the code
-      - uses: actions/setup-node@v4        # install Node
+      - uses: actions/checkout@v7          # get the code
+      - uses: actions/setup-node@v7        # install Node
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
       - run: npm ci                        # install exact versions from package-lock.json
       - run: npm run lint
@@ -59,7 +59,7 @@ YAML is strict about **spaces**. Use 2 spaces per level, never tabs. One wrong i
 ```
 
 ```tip
-Pin third-party actions to a full commit SHA (`uses: some/action@8f4b7f8...`) instead of a tag. Tags can be moved by an attacker. GitHub's own `actions/*` are usually pinned to a major version like `@v4`.
+Pin third-party actions to a full commit SHA (`uses: some/action@8f4b7f8...`) instead of a tag. Tags can be moved by an attacker. GitHub's own `actions/*` are usually pinned to a major version like `@v7`. Dependabot can keep both kinds up to date for you.
 ```
 
 ```quiz

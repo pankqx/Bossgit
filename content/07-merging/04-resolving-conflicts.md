@@ -49,10 +49,13 @@ flowchart LR
 ## Shortcuts for whole files
 
 ```bash
-git checkout --ours setlist.txt     # keep my version of this file
-git checkout --theirs setlist.txt   # keep their version
+git restore --ours setlist.txt      # keep my version of this file
+git restore --theirs setlist.txt    # keep their version
+git checkout --ours setlist.txt     # the older way, same result
 git diff --name-only --diff-filter=U  # list files still in conflict
 ```
+
+After picking a side, you still `git add` the file to mark it resolved.
 
 ```tip
 VS Code shows buttons above each conflict: **Accept Current**, **Accept Incoming**, **Accept Both**. Use them, but always read the result, and run the tests before you commit.

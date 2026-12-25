@@ -16,7 +16,7 @@ You know Git and GitHub better than most working developers. Here is how to keep
 
 - **docs.github.com**: Actions security hardening, rulesets, GitHub Apps.
 - **GitHub Skills** (skills.github.com): short hands-on courses.
-- **GitHub certifications**: GitHub Foundations, Actions, Advanced Security, Administration. Useful for DevOps and platform roles.
+- **GitHub certifications**: GitHub Foundations, Actions, Advanced Security, Administration and Copilot. Useful for DevOps and platform roles.
 
 ## Use it at work, starting Monday
 

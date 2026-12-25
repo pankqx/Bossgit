@@ -24,7 +24,7 @@ You commit to work projects with `pankaj@company.com` and to your own with your 
   email = pankaj@acme.com
   signingkey = ~/.ssh/id_ed25519_work.pub
 [core]
-  sshCommand = ssh -i ~/.ssh/id_ed25519_work
+  sshCommand = ssh -i ~/.ssh/id_ed25519_work -o IdentitiesOnly=yes
 ```
 
 Now every repository under `~/work/`, **or** any repo whose remote is in the `acme-corp` organization, uses the work email, the work signing key and the work SSH key.

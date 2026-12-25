@@ -1,6 +1,7 @@
 ---
 title: "The golden rule: never rebase shared history"
 minutes: 7
+setup: mkdir app && cd app && git init -q && echo "app" > README.md && git add . && git commit -q -m "Start" && git switch -q -c feature && echo "login" > login.txt && git add . && git commit -q -m "Add login" && git switch -q main && echo "fix" > fix.txt && git add . && git commit -q -m "Hotfix" && git switch -q feature
 ---
 
 > **Do not rebase commits that exist outside your own computer and that other people may have built on.**
@@ -16,6 +17,16 @@ flowchart TD
 ```
 
 Rebase makes **new copies** of commits and throws the old ones away. If someone else has the old ones, their history and yours have split. Git cannot tell that "Add login" and "Add login (copy)" are the same work, so it tries to merge both.
+
+See it with your own eyes. Watch the id of "Add login":
+
+```try
+git log --oneline -1
+git rebase main
+git log --oneline -1
+```
+
+Same message, new id. Anyone who pulled the old "Add login" now has a different commit from you.
 
 ## What counts as shared
 

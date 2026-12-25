@@ -31,6 +31,8 @@ git log --oneline
 
 `git pull` = `git fetch` + `git merge origin/main`. With `--rebase` it is `fetch` + `rebase`.
 
+If both you and GitHub have new commits (the branches have **diverged**), modern Git (2.33+) stops and asks you to choose: `git pull --rebase`, `git pull --no-rebase` (merge), or set a default once with `git config --global pull.rebase true`. Here you have no local commits, so pull just fast-forwards.
+
 ```flow
 flowchart LR
   F[git fetch] --> O[origin/main moves]
@@ -66,7 +68,7 @@ why: fetch only updates remote-tracking branches like origin/main.
 q: What does git pull do by default?
 - Only downloads
 - [x] Fetches and then merges the upstream branch into yours
-why: pull is two commands in one. The second step is a merge unless you configure rebase.
+why: pull is two commands in one. The second step is a merge unless you configure rebase. If the branches diverged and you set nothing, modern Git asks you to pick.
 ```
 
 ```mission

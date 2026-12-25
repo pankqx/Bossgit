@@ -22,7 +22,7 @@ Your code is safe. But you run code from hundreds of packages, GitHub Actions an
 | Stolen tokens in CI | OIDC instead of stored keys, environment protection, short-lived tokens |
 | Impersonated commits | Signed commits + "require signed commits" |
 | Tampered builds | Build in CI only, **artifact attestations** (`actions/attest-build-provenance`), SLSA levels |
-| Unknown contents | Generate an **SBOM** (software bill of materials): Settings → Insights → Dependency graph → Export SBOM |
+| Unknown contents | Generate an **SBOM** (software bill of materials): the repo's **Insights** tab → Dependency graph → Export SBOM |
 
 ```tip
 Treat a new dependency like a new teammate with production access. Check: who maintains it, when it was last updated, how many people use it, and whether you could write the 20 lines yourself.

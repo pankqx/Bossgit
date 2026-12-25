@@ -59,7 +59,7 @@ why: ignore-rev tells blame to look past that commit, to the change before it.
 ```mission
 title: The Missing Line
 boss: true
-goal: The club rules used to say `Rule 3: bring snacks`. Someone removed it in a commit, and later someone else changed another file. **Undo only the commit that removed the line** with `git revert`, so the line comes back and the later work stays.
+goal: The club rules used to say `Rule 3: bring snacks`. Someone removed it in a commit, and later someone else changed another file. **Undo only the commit that removed the line** with `git revert ID`, so the line comes back and the later work stays. (`git revert` makes a new commit that does the opposite of an old one. Module 5 explains it fully.)
 setup: mkdir club && cd club && git init -q && echo "Rule 1: be kind" > rules.txt && echo "Rule 2: no phones" >> rules.txt && echo "Rule 3: bring snacks" >> rules.txt && git add . && git commit -q -m "Club rules" && echo "Rule 1: be kind" > rules.txt && echo "Rule 2: no phones" >> rules.txt && git commit -q -am "Tidy up the rules" && echo "Meet on Friday" > events.txt && git add . && git commit -q -m "Add events"
 check: contains rules.txt Rule 3
 check: file events.txt

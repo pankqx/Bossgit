@@ -66,4 +66,7 @@ check: file ~/shop/prices.txt
 check: contains ~/shop/prices.txt apples
 hint: mkdir shop, then cd shop
 hint: echo "apples 2 coins" > prices.txt
+solve: mkdir shop
+solve: cd shop
+solve: echo "apples 2 coins" > prices.txt
 ```

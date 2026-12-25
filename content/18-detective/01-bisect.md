@@ -34,7 +34,7 @@ cat math.txt
 If you see `add=BROKEN`, type `git bisect bad`. If `add=ok`, type `git bisect good`. Repeat until Git prints:
 
 ```
-a1b2c3d... is the first bad commit
+a1b2c3d... is the first 'bad' commit
 ```
 
 Then **always** finish with:

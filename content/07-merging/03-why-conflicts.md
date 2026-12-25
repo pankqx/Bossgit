@@ -46,7 +46,7 @@ Conflicts are normal in every company. Being calm and fast at resolving them is 
 ```
 
 ```fact
-Git uses the **merge base** to decide. If only one side changed a line since the base, there is no conflict, even if the other side's line looks different from it.
+Git uses the **merge base** to decide. If only one side changed a line since the base, there is no conflict: Git simply takes the changed side. A conflict needs **both** sides to have changed the same lines.
 ```
 
 ```quiz

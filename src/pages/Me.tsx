@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { allLessons, missionCount } from '../content'
+import { localDay } from '../store/review'
 import { exportProgress, importProgress, level, resetProgress, setName, streak, useProgress } from '../store/progress'
 
 function Heatmap({ days }: { days: Record<string, number> }) {
@@ -10,7 +11,7 @@ function Heatmap({ days }: { days: Record<string, number> }) {
   start.setDate(end.getDate() - (weeks * 7 - 1) - end.getDay())
   const cells: { date: string; n: number }[] = []
   for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
-    const k = d.toISOString().slice(0, 10)
+    const k = localDay(d)
     cells.push({ date: k, n: days[k] ?? 0 })
   }
   const shade = (n: number) => (n === 0 ? 'var(--paper-2)' : n < 2 ? 'color-mix(in srgb, var(--moss) 35%, var(--paper))' : n < 4 ? 'color-mix(in srgb, var(--moss) 65%, var(--paper))' : 'var(--moss)')
@@ -76,7 +77,7 @@ export default function Me() {
           <div className="flex flex-wrap gap-2">
             <button onClick={download} className="px-5 py-2.5 rounded-full bg-ink text-paper font-semibold">Export backup</button>
             <button onClick={() => file.current?.click()} className="px-5 py-2.5 rounded-full border-[1.5px] border-ink hover:bg-paper-2">Import backup</button>
-            <input id="import-file" ref={file} type="file" accept="application/json,.json" className="hidden" onChange={e => load(e.target.files?.[0])} />
+            <input id="import-file" ref={file} type="file" aria-label="Choose a BossGit backup file" tabIndex={-1} accept="application/json,.json" className="hidden" onChange={e => load(e.target.files?.[0])} />
           </div>
           {msg && <p className="mt-3 text-sm text-moss" role="status">{msg}</p>}
         </div>

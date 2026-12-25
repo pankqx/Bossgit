@@ -4,7 +4,7 @@ minutes: 9
 setup: mkdir site && cd site && git init -q && echo "<h1>Hi</h1>" > index.html && git add . && git commit -q -m "Site"
 ---
 
-**GitHub Pages** hosts static websites for free at `https://USER.github.io/REPO/`. This is exactly how BossGit is hosted. The modern way to publish is a workflow.
+**GitHub Pages** hosts static websites for free (from public repositories on a free plan) at `https://USER.github.io/REPO/`. This is exactly how BossGit is hosted. The modern way to publish is a workflow.
 
 ## The workflow
 
@@ -26,11 +26,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm }
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
       - run: npm ci && npm run build
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with: { path: dist }
   deploy:
     needs: build
@@ -40,7 +40,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 ```
 
 ## Turn it on
@@ -51,7 +51,8 @@ jobs:
 
 - **Paths.** The site lives under `/REPO/`, not `/`. In Vite set `base: '/REPO/'` (or `'./'`), in other tools the "base path" or "public path".
 - **Single-page apps** with real URLs get 404 on refresh. Use hash routing (`/#/learn`), like BossGit does, or copy `index.html` to `404.html`.
-- **Custom domain:** add it in Settings → Pages and create a DNS `CNAME` record. Tick **Enforce HTTPS**.
+- **Custom domain:** add it in Settings → Pages and create a DNS record: a `CNAME` for a subdomain like `www.example.com`, or `A`/`AAAA` records for the bare domain. Tick **Enforce HTTPS**.
+- **Dotfiles** like `.nojekyll` or `.well-known/` are left out of the upload unless you set `include-hidden-files: true` on `upload-pages-artifact`.
 
 ```fact
 The older way is "Deploy from a branch": GitHub serves the files from a `gh-pages` branch or the `/docs` folder. It still works, but the Actions way lets you build first.
@@ -73,7 +74,7 @@ why: The site lives in a subfolder, so asset paths must include it.
 title: The Red Pipeline
 boss: true
 goal: The deploy workflow never runs. It has **two bugs**: the trigger says `pussh` instead of `push`, and the branch is `master` but this repo uses `main`. Fix both in `.github/workflows/deploy.yml` and commit.
-setup: mkdir site && cd site && git init -q && echo "<h1>Hi</h1>" > index.html && mkdir .github && mkdir .github/workflows && echo "name: Deploy" > .github/workflows/deploy.yml && echo "on:" >> .github/workflows/deploy.yml && echo "  pussh:" >> .github/workflows/deploy.yml && echo "    branches: [master]" >> .github/workflows/deploy.yml && echo "jobs:" >> .github/workflows/deploy.yml && echo "  deploy:" >> .github/workflows/deploy.yml && echo "    runs-on: ubuntu-latest" >> .github/workflows/deploy.yml && echo "    steps:" >> .github/workflows/deploy.yml && echo "      - uses: actions/deploy-pages@v4" >> .github/workflows/deploy.yml && git add . && git commit -q -m "Add deploy"
+setup: mkdir site && cd site && git init -q && echo "<h1>Hi</h1>" > index.html && mkdir .github && mkdir .github/workflows && echo "name: Deploy" > .github/workflows/deploy.yml && echo "on:" >> .github/workflows/deploy.yml && echo "  pussh:" >> .github/workflows/deploy.yml && echo "    branches: [master]" >> .github/workflows/deploy.yml && echo "jobs:" >> .github/workflows/deploy.yml && echo "  deploy:" >> .github/workflows/deploy.yml && echo "    runs-on: ubuntu-latest" >> .github/workflows/deploy.yml && echo "    steps:" >> .github/workflows/deploy.yml && echo "      - uses: actions/deploy-pages@v5" >> .github/workflows/deploy.yml && git add . && git commit -q -m "Add deploy"
 check: contains .github/workflows/deploy.yml   push:
 check: lacks .github/workflows/deploy.yml pussh
 check: contains .github/workflows/deploy.yml [main]
@@ -90,6 +91,6 @@ solve: echo "jobs:" >> .github/workflows/deploy.yml
 solve: echo "  deploy:" >> .github/workflows/deploy.yml
 solve: echo "    runs-on: ubuntu-latest" >> .github/workflows/deploy.yml
 solve: echo "    steps:" >> .github/workflows/deploy.yml
-solve: echo "      - uses: actions/deploy-pages@v4" >> .github/workflows/deploy.yml
+solve: echo "      - uses: actions/deploy-pages@v5" >> .github/workflows/deploy.yml
 solve: git commit -am "ci: fix the deploy trigger"
 ```

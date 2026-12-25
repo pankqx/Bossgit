@@ -18,6 +18,15 @@ flowchart TD
   Q3 -->|Linear history| RB[Rebase and merge]
 ```
 
+The lab has two branches that split from `main`. `search` is yours alone, so rebase it:
+
+```try
+git log --oneline --graph --all
+git switch search
+git rebase main
+git log --oneline --graph --all
+```
+
 ## The most common team setup
 
 1. **Update** your feature branch with `git rebase origin/main` (it is yours, so it is safe).

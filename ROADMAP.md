@@ -244,7 +244,7 @@ Lessons marked ✅ are written. The rest are planned: each one is listed in its 
 ### M26 · GitHub for organizations (GitHub)
 
 - ✅ Organizations, teams and roles
-- ✅ "Permissions: read, triage, write, maintain and admin"
+- ✅ "Permissions: read, triage, moderate, write, maintain and admin"
 - ✅ CODEOWNERS and required reviews
 - ✅ Rulesets and branch protection in depth
 - ✅ GitHub Projects for planning
@@ -300,7 +300,7 @@ Lessons marked ✅ are written. The rest are planned: each one is listed in its 
 
 ## Practice problems
 
-**41 problems: 14 easy, 20 medium, 7 hard.** Aim for 100. Ideas still to write:
+**41 problems: 18 easy, 17 medium, 6 hard.** Aim for 100. Ideas still to write:
 
 - [ ] Resolve a conflict in two files at once
 - [ ] Rebase a branch that has a merge commit in it

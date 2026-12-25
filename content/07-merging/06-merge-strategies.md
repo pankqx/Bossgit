@@ -10,10 +10,10 @@ When you run `git merge`, Git picks a **strategy**: the algorithm that combines 
 
 | Strategy | When it is used | What it does |
 |---|---|---|
-| **Fast-forward** | Your branch has not moved | Just moves the pointer. No new commit. |
+| **Fast-forward** | Your branch has not moved | Not really a strategy, just a shortcut: moves the pointer. No new commit. |
 | **ort** | Default since Git 2.34 (2021) | The normal three-way merge. Fast and handles renames well. |
 | **recursive** | Default before 2.34 | The older version of ort. |
-| **octopus** | Merging 3 or more branches at once | Used for many simple branches with no conflicts. |
+| **octopus** | Merging two or more other branches in one go | One merge commit with 3 or more parents. Only for simple merges with no conflicts. |
 | **ours** | `git merge -s ours old` | Records a merge but **keeps only your side**, ignoring theirs entirely. |
 | **subtree** | Merging a project into a subfolder | Rare, for subtree setups. |
 

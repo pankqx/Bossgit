@@ -62,6 +62,8 @@ setup: mkdir kspankaj && cd kspankaj && git init -q
 check: contains README.md # Hi, I'm
 check: tracked README.md
 check: clean
+hint: echo "# Hi, I'm Pankaj" > README.md, then add a line with >>
+hint: git add README.md, then commit
 solve: echo "# Hi, I'm Pankaj" > README.md
 solve: echo "I build web apps with React and Node." >> README.md
 solve: git add .

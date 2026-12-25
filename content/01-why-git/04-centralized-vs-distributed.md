@@ -1,6 +1,7 @@
 ---
 title: Centralized and distributed version control
 minutes: 6
+setup: mkdir notes && cd notes && git init -q
 ---
 
 Before Git, most teams used **centralized** tools like CVS and Subversion (SVN). There was one server with the history. Your computer only had the latest files. To see an old version, or to save a commit, you had to be online and talk to that server.
@@ -25,6 +26,15 @@ flowchart LR
 - **It is fast.** `git log` reads your disk, not a server far away.
 - **Every clone is a backup.** If GitHub went down forever, any teammate's laptop could rebuild the project.
 - **Branches are cheap.** Making a branch is writing one tiny file, so people make many.
+
+The lab has no internet at all, and Git does not mind:
+
+```try
+echo "written on a train" > trip.txt
+git add trip.txt
+git commit -m "Write on the train"
+git log --oneline
+```
 
 ```story
 In 2005 the Linux kernel team lost free access to BitKeeper, the tool they used. Linus Torvalds wrote the first version of Git in about ten days. His goals were speed, a distributed design, and strong protection against corrupted history. Twenty years later almost every software company on Earth uses it.

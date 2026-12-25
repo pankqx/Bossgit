@@ -6,7 +6,8 @@ import { readdirSync, readFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { Volume, createFsFromVolume } from 'memfs'
 
-const out = 'node_modules/.cache/bossgit-verify.mjs'
+// one bundle per run, so two runs at the same time do not overwrite each other
+const out = `node_modules/.cache/bossgit-verify-${process.pid}.mjs`
 await build({
   stdin: { contents: "export { Shell } from './src/engine/shell'; export { runChecks } from './src/engine/checker'", resolveDir: '.', loader: 'ts' },
   bundle: true, platform: 'node', format: 'esm', outfile: out, logLevel: 'error',
@@ -48,4 +49,6 @@ for (const it of items) {
   if (failed.length) { bad++; console.log('  ✗ ' + it.name + '\n      failed: ' + failed.map(r => r.check).join(' | ') + '\n' + log.replace(/\x1b\[[0-9;]*m/g, '').split('\n').slice(-12).map(l => '      ' + l).join('\n')) }
 }
 console.log(`${items.length - skipped - bad} missions pass, ${bad} broken, ${skipped} without an answer.`)
-process.exit(bad ? 1 : 0)
+try { (await import('node:fs')).rmSync(out) } catch {}
+// a mission with no answer cannot be proven solvable, so it fails the run too
+process.exit(bad || skipped ? 1 : 0)

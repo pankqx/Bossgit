@@ -1,6 +1,6 @@
 ---
 title: Abort! Abort!
-difficulty: Medium
+difficulty: Easy
 tags: merge, conflicts, undo
 ---
 

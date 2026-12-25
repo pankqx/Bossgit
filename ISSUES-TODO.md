@@ -1,42 +1,52 @@
-# 30 starter tasks
+# What to build next
 
-Small jobs for your first month, from tiny to a weekend. Do them in order: they start very easy so the daily habit forms before the topics get hard.
+The 30 starter tasks that used to live here are all done: every lesson they asked for is written. This is the current list, from the December 2026 review. Pick one, make a branch, do it, run `npm run check`, `npm run verify` and `npm test`, open a pull request.
 
-For each one: make a branch, do the task, run `npm run check`, commit, push, open a pull request, merge. That loop **is** the practice. After a month you will have done it 30 times.
+Sizes: **small** is about 30 minutes, **lesson** is about an hour, **weekend** is 2 to 3 hours, **big** is several days.
 
-You can turn this list into real GitHub issues so each pull request can say `Fixes #N`.
+## Lessons to add
 
-| # | Task | Size | Files |
-|---|---|---|---|
-| 1 | Read lesson M00 "What a terminal is" in the site. Fix one sentence you think could be clearer. | tiny | `content/00-terminal-basics/01-what-is-a-terminal.md` |
-| 2 | Add a `fact` box to "Why Git exists" lesson 1 with a fact you looked up yourself. | tiny | `content/01-why-git/01-final-final.md` |
-| 3 | Add 3 commands to the cheat sheet (ideas: `git log -n 3`, `git branch -v`, `git status -s`). | tiny | `src/content/cheatsheet.ts` |
-| 4 | Add 2 quiz questions to "Where am I? pwd, ls and cd". | small | `content/00-terminal-basics/02-where-am-i.md` |
-| 5 | Change the signal red colour slightly and see the whole site follow. Keep it if you like it. | tiny | `src/styles.css` |
-| 6 | Add your name and a link to your GitHub profile in the footer. | tiny | `src/components/Layout.tsx` |
-| 7 | Add 2 quiz questions to "git init makes a repository". | small | `content/03-first-repo/01-git-init.md` |
-| 8 | Write M02 lesson 3: "Config levels: system, global and local". | lesson | `content/02-setup/03-config-levels.md` |
-| 9 | Write M02 lesson 4: "Getting help from Git itself" (`git help`, `-h`). | lesson | `content/02-setup/04-getting-help.md` |
-| 10 | Write M01 lesson 4: "Centralized and distributed version control". Add a `flow` diagram. | lesson | `content/01-why-git/04-centralized-vs-distributed.md` |
-| 11 | Write M04 lesson 1: "git log and its most useful options". | lesson | `content/04-history/01-git-log.md` |
-| 12 | Write M04 lesson 2: "git show: one commit up close". | lesson | `content/04-history/02-git-show.md` |
-| 13 | Write M04 lesson 3: "git diff and git diff --staged". Add a mission. | lesson | `content/04-history/03-git-diff.md` |
-| 14 | Add a new scene to the playground, like "Many branches". | small | `src/pages/Playground.tsx` |
-| 15 | Write M04 lesson 4: "Reading a diff line by line". | lesson | `content/04-history/04-reading-a-diff.md` |
-| 16 | Write M04 lesson 5: ".gitignore: files Git should never see". | lesson | `content/04-history/05-gitignore.md` |
-| 17 | Write M04 lesson 6: "git blame" and the M04 boss fight "The Missing Line". | weekend | `content/04-history/06-git-blame.md` |
-| 18 | Add a new path to the Rescue guide: "I deleted a file by accident". | small | `src/content/rescue.ts` |
-| 19 | Tag your first release: `git tag -a v0.2.0 -m "Module 4"` and `git push --tags`. Then make a Release on GitHub. | small | none |
-| 20 | Write M05 lesson 1: "git restore: throw away a change". | lesson | `content/05-undo/01-git-restore.md` |
-| 21 | Write M05 lesson 2: "Unstage a file". | lesson | `content/05-undo/02-unstage.md` |
-| 22 | Write M05 lesson 3: "Fix the last commit with --amend". | lesson | `content/05-undo/03-amend.md` |
-| 23 | Write M05 lesson 4: "git revert: undo by adding a commit". | lesson | `content/05-undo/04-git-revert.md` |
-| 24 | Write M05 lesson 5: "git reset: soft, mixed and hard". This one is hard to explain well, so take two days. | weekend | `content/05-undo/05-git-reset.md` |
-| 25 | Write M05 lesson 6: "Which undo do I need?" as a big `flow` chart, plus the boss fight "The Wrong Commit". | weekend | `content/05-undo/06-which-undo.md` |
-| 26 | Add 5 cheat sheet entries for commands you learned this month. | small | `src/content/cheatsheet.ts` |
-| 27 | Add a "Badges" section to the progress page: first lesson, first mission, 7 day streak. | weekend | `src/pages/Me.tsx` |
-| 28 | Write M06 lesson 4: "Listing, renaming and deleting branches". | lesson | `content/06-branches/04-manage-branches.md` |
-| 29 | Write M06 lesson 5: "Detached HEAD, and how to get out", with the boss "The Detached Head Ghost". | weekend | `content/06-branches/05-detached-head.md` |
-| 30 | Tag release v0.3.0, write a short CHANGELOG.md of what you added this month. | small | `CHANGELOG.md` |
+| # | Task | Size |
+|---|---|---|
+| 1 | Terminal basics: a lesson on `rm`, `mv` and `cp` (the lab already supports them). | lesson |
+| 2 | First repository: `git rm` and `git mv`, and how deletes and renames look in `git status`. | lesson |
+| 3 | What happens when `git commit` opens an editor, and setting `core.editor`. | lesson |
+| 4 | `HEAD~` vs `HEAD^`, and `ORIG_HEAD` after a merge or reset. | lesson |
+| 5 | Setup: line endings and `core.autocrlf` for Windows users (link to M23 lesson 6). | small |
+| 6 | Undoing a merge with `git revert -m 1`. | lesson |
+| 7 | Git internals II: reftable, the new way Git stores refs (default in Git 3.0). | lesson |
+| 8 | `git notes`, `git replace` and bundles. | lesson |
+| 9 | `git verify-commit`, `verify-tag` and signed pushes. | lesson |
+| 10 | Actions: `paths:` filters, a Dependabot config file and `actionlint`. | lesson |
+| 11 | `gh auth status` and `gh auth switch` for people with two GitHub accounts. | small |
+| 12 | 1aiml-style project ideas for M30 "Where to go next". | small |
 
-Sizes: **tiny** is under 20 minutes, **small** is about 30 minutes, **lesson** is about an hour, **weekend** is 2 to 3 hours.
+## Practice problems
+
+| # | Task | Size |
+|---|---|---|
+| 13 | Write problems 042 to 060 (ideas are in ROADMAP.md). Aim for 100. | weekend each 5 |
+| 14 | A `git fsck --lost-found` recovery problem. | small |
+| 15 | A `--force-with-lease` and `--force-if-includes` problem. | small |
+
+## The lab (engine)
+
+| # | Task | Size |
+|---|---|---|
+| 16 | `git worktree`, `git sparse-checkout` and `git rerere` in the lab, so module 20 can have missions. | big |
+| 17 | `git bisect run` and `git log -L` in the lab. | weekend |
+| 18 | `git pull` on diverged branches should stop and ask for merge or rebase, like Git 2.27+. | small |
+| 19 | `git show --stat` and `git branch --list <pattern>`. | small |
+| 20 | `update-ref` should write a reflog entry. | small |
+| 21 | A pretend editor for `rebase -i` and `commit` with no `-m`. | big |
+
+## Product
+
+| # | Task | Size |
+|---|---|---|
+| 22 | Choose a licence for the code and for the lessons (they can differ). | small |
+| 23 | Optional accounts and sync, so progress follows you between devices. | big |
+| 24 | Ask a working Git expert to review one track a month. | ongoing |
+| 25 | Optional, privacy-friendly stats on where learners stop, with consent. | weekend |
+| 26 | A proper offline mode (service worker) so the course works with no network after the first visit. | weekend |
+| 27 | Translations, starting with Hindi. | big |

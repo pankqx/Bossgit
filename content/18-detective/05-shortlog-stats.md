@@ -22,7 +22,7 @@ git shortlog -sn -- src/payments/ # who knows this folder best?
 git log --stat v1.0..v1.1         # files changed per commit in a release
 git diff --shortstat v1.0 v1.1    # "120 files changed, 4012 insertions(+), 990 deletions(-)"
 git rev-list --count HEAD         # number of commits
-git log --format='%an' | sort | uniq -c | sort -rn   # same as shortlog -sn, with Unix tools
+git log --format='%aN' | sort | uniq -c | sort -rn   # same as shortlog -sn, with Unix tools (%aN respects .mailmap)
 ```
 
 ## .mailmap

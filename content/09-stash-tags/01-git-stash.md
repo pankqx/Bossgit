@@ -27,7 +27,7 @@ git status
 
 | Command | What it does |
 |---|---|
-| `git stash` or `git stash push -m "msg"` | Save changes with a name |
+| `git stash` or `git stash push -m "msg"` | Save changes (`-m` gives them a name) |
 | `git stash -u` | Also stash **untracked** files (new files are skipped by default!) |
 | `git stash list` | Show all stashes: `stash@{0}` is the newest |
 | `git stash show -p stash@{1}` | See what is inside one |

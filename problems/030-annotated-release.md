@@ -1,6 +1,6 @@
 ---
 title: A proper release tag
-difficulty: Medium
+difficulty: Easy
 tags: tags
 ---
 

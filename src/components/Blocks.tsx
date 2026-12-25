@@ -4,11 +4,12 @@ import type { Block, Mission, Question } from '../content/parse'
 import type { Lab } from '../engine/lab'
 import { runChecks, type CheckResult } from '../engine/checker'
 import { answerQuiz, finishMission, useProgress } from '../store/progress'
+import { safeHtml } from './safeHtml'
 
 marked.setOptions({ gfm: true, breaks: false })
 
 export function Md({ text, className = 'prose-bg' }: { text: string; className?: string }) {
-  const html = useMemo(() => marked.parse(text) as string, [text])
+  const html = useMemo(() => safeHtml(marked.parse(text) as string), [text])
   return <div className={className} dangerouslySetInnerHTML={{ __html: html }} />
 }
 
@@ -120,14 +121,14 @@ function QuizQuestion({ q, n, total }: { q: Question; n: number; total: number }
           return (
             <label key={i} className={`flex items-start gap-3 rounded-lg border border-line px-3.5 py-2.5 cursor-pointer transition hover:border-ink-2 ${state}`}>
               <input type="radio" name={name} className="mt-1 accent-[var(--signal)]" disabled={show} checked={picked === i} onChange={() => { setPicked(i); answerQuiz(q.id, i === q.answer) }} />
-              <span className="font-serif text-[1.05rem]" dangerouslySetInnerHTML={{ __html: marked.parseInline(o) as string }} />
+              <span className="font-serif text-[1.05rem]" dangerouslySetInnerHTML={{ __html: safeHtml(marked.parseInline(o) as string) }} />
               {show && right && <span className="ml-auto text-moss font-mono text-xs mt-1">correct</span>}
             </label>
           )
         })}
       </div>
       {show && q.why && (
-        <p className="mt-4 font-serif text-ink-2"><span className="font-display font-semibold text-ink">{picked === null || picked === q.answer ? 'Yes. ' : 'Not quite. '}</span><span dangerouslySetInnerHTML={{ __html: marked.parseInline(q.why) as string }} /></p>
+        <p className="mt-4 font-serif text-ink-2"><span className="font-display font-semibold text-ink">{picked === null || picked === q.answer ? 'Yes. ' : 'Not quite. '}</span><span dangerouslySetInnerHTML={{ __html: safeHtml(marked.parseInline(q.why) as string) }} /></p>
       )}
     </fieldset>
   )
@@ -213,7 +214,7 @@ function Flow({ code }: { code: string }) {
       try {
         const out = await mermaid.render(`flow-${id}`, code)
         if (alive) setSvg(out.svg)
-      } catch (e) { if (alive) setSvg(`<pre>${String(e)}</pre>`) }
+      } catch (e) { if (alive) setSvg(`<pre>${String(e).replace(/[&<>]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[ch]!)}</pre>`) }
     })
     return () => { alive = false }
   }, [code, id])

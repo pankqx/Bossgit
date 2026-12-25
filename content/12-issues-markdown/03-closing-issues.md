@@ -47,7 +47,7 @@ why: GitHub closes issues on merge into the default branch.
 
 ```mission
 title: Close the loop
-goal: Fix the bug by creating `cart.js`, and commit it with a message that will **close issue #7** when merged.
+goal: Fix the bug by creating `cart.js`, and commit it with a message that will **close issue #7** when merged, using the keyword `Fixes`.
 setup: mkdir shop && cd shop && git init -q && echo "shop" > README.md && git add . && git commit -q -m "Start"
 check: tracked cart.js
 check: message #7
