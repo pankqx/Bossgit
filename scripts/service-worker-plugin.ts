@@ -43,8 +43,9 @@ self.addEventListener('fetch', event => {
   const req = event.request
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return
   if (req.mode === 'navigate') {
-    // the page: network first, so updates show; the saved copy when offline
-    event.respondWith(fetch(req)
+    // the page: network first, asking the server whether it changed (no-cache),
+    // so a new version shows at once; the saved copy when offline
+    event.respondWith(fetch(req, { cache: 'no-cache' })
       .then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./', copy)); return res })
       .catch(() => caches.match('./').then(r => r || caches.match('./index.html'))))
     return
