@@ -6,7 +6,7 @@ This file lists everything still to build. Pick one item, make a branch, do it, 
 
 Lessons marked ✅ are written. The rest are planned: each one is listed in its module's `module.md` under **Planned lessons**. When you write one, remove it from that list.
 
-**197 lessons written, 0 planned.**
+**203 lessons written, 0 planned.**
 
 ### M00 · Terminal basics (Before Git)
 
@@ -37,6 +37,8 @@ Lessons marked ✅ are written. The rest are planned: each one is listed in its 
 - ✅ git add, up close
 - ✅ git commit and good messages
 - ✅ The daily loop
+- ✅ Deleting and renaming files with git rm and git mv
+- ✅ When git commit opens an editor
 
 ### M04 · Reading history (Foundations)
 
@@ -55,6 +57,7 @@ Lessons marked ✅ are written. The rest are planned: each one is listed in its 
 - ✅ "git revert: undo by adding a commit"
 - ✅ "git reset: soft, mixed and hard"
 - ✅ Which undo do I need?
+- ✅ HEAD~ and HEAD^, and ORIG_HEAD
 
 ### M06 · Branches (Branching)
 
@@ -73,6 +76,7 @@ Lessons marked ✅ are written. The rest are planned: each one is listed in its 
 - ✅ Resolving a conflict step by step
 - ✅ git merge --abort
 - ✅ Merge strategies in plain words
+- ✅ Undoing a merge with git revert -m 1
 
 ### M08 · Rebase (Branching)
 
@@ -199,6 +203,7 @@ Lessons marked ✅ are written. The rest are planned: each one is listed in its 
 - ✅ Dependabot
 - ✅ SECURITY.md and responsible disclosure
 - ✅ Supply chain basics
+- ✅ Checking signatures, and signed pushes
 
 ### M22 · Git at scale (Advanced)
 
@@ -240,6 +245,7 @@ Lessons marked ✅ are written. The rest are planned: each one is listed in its 
 - ✅ The commit-graph and multi-pack index
 - ✅ SHA-1, SHA-256 and the hash transition
 - ✅ Repairing a corrupted repository with fsck
+- ✅ Reftable, the new way Git stores refs
 
 ### M26 · GitHub for organizations (GitHub)
 
@@ -300,7 +306,7 @@ Lessons marked ✅ are written. The rest are planned: each one is listed in its 
 
 ## Practice problems
 
-**41 problems: 18 easy, 17 medium, 6 hard.** Aim for 100. Ideas still to write:
+**100 problems: 36 easy, 40 medium, 24 hard.** Aim for 100. Ideas still to write:
 
 - [ ] Resolve a conflict in two files at once
 - [ ] Rebase a branch that has a merge commit in it

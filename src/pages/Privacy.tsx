@@ -12,6 +12,7 @@ export default function Privacy() {
           <li><strong>Your progress</strong> (lessons, missions, quiz answers, Git gym cards, XP, streak and the name you type for your certificate) is saved in this browser's local storage under the key <code>bossgit-progress-v1</code>.</li>
           <li><strong>Your theme choice</strong> is saved under <code>bossgit-theme</code>.</li>
           <li><strong>The lab repositories</strong> are saved in this browser's IndexedDB, so the playground survives a reload.</li>
+          <li><strong>A copy of the site itself</strong> (its pages, scripts and fonts, not anything about you) is kept in this browser's cache after your first visit, so the course works with no internet connection.</li>
         </ul>
         <p>Fonts and every other file are served from the same place as the site. No third-party scripts are loaded.</p>
         <h2>Hosting</h2>

@@ -2250,6 +2250,11 @@ export class Shell {
     return this.restoreFiles(dir, p.pos, source)
   }
 
+  /** git keeps where HEAD was before a merge, reset or rebase in ORIG_HEAD */
+  private async setOrigHead(dir: string, oid: string) {
+    await this.pfs.writeFile(`${dir}/.git/ORIG_HEAD`, oid + '\n', 'utf8')
+  }
+
   private async gReset(dir: string, args: string[]) {
     const p = parseArgs(args)
     const mode = p.has('--hard') ? 'hard' : p.has('--soft') ? 'soft' : 'mixed'
@@ -2271,6 +2276,7 @@ export class Shell {
       s.conflicts = []; s.kinds = {}; s.stages = {}; this.rerereClear(s)
       await this.saveState(dir, s)
     }
+    await this.setOrigHead(dir, head!)
     await this.moveHead(dir, target)
     const files = await this.treeFiles(dir, target)
     if (mode === 'hard') await this.applyTree(dir, files, true)
@@ -2428,6 +2434,7 @@ export class Shell {
     if (await this.isAncestor(dir, theirs, ours!)) return 'Already up to date.\n'
     const O = await this.treeFiles(dir, ours!)
     const squash = p.has('--squash')
+    if (!squash) await this.setOrigHead(dir, ours!)
     if (!p.has('--no-ff') && (await this.isAncestor(dir, ours!, theirs))) {
       // fast-forward: only the files that differ between the two commits change
       const T = await this.treeFiles(dir, theirs)
@@ -2620,6 +2627,7 @@ export class Shell {
       else todo.push(oid)
     }
     if (todo.length < mine.length) out += hint('use --reapply-cherry-picks to include skipped commits') + '\n'
+    await this.setOrigHead(dir, head)
     s.op = { kind: 'rebase', msg: '', branch: branch!, orig: head, onto, todo, done: [] }
     await this.saveState(dir, s)
     await git.writeRef({ fs: this.fs, dir, ref: 'HEAD', value: onto, force: true })
@@ -2916,6 +2924,9 @@ export class Shell {
 
   private async gPush(dir: string, args: string[]) {
     const p = parseArgs(args)
+    // --force-with-lease only overwrites the remote branch if it is still where
+    // our remote-tracking branch says it is (what we last fetched)
+    const lease = p.has('--force-with-lease') && !p.has('-f', '--force')
     const force = p.has('-f', '--force', '--force-with-lease')
     const branch = await this.branch(dir)
     let [remote, refspec] = p.pos
@@ -2965,6 +2976,14 @@ export class Shell {
       let remoteOid: string | null = null
       try { remoteOid = await git.resolveRef({ fs: this.fs, gitdir: rdir, ref: `refs/heads/${dst}` }) } catch {}
       if (remoteOid === local) continue
+      if (remoteOid && lease) {
+        const seenOid = await git.resolveRef({ fs: this.fs, dir, ref: `refs/remotes/${remote}/${dst}` }).catch(() => null)
+        if (seenOid !== remoteOid) {
+          lines.push(C.red(` ! [rejected]        ${src} -> ${dst} (stale info)`))
+          rejected = rejected ?? ''
+          continue
+        }
+      }
       if (remoteOid && !force) {
         // "fetch first" when we have never seen the remote's commit, else "non-fast-forward"
         const known = await git.readObject({ fs: this.fs, dir, oid: remoteOid }).then(() => true).catch(() => false)
@@ -2990,7 +3009,7 @@ export class Shell {
     }
     if (!lines.length) return [...out.slice(0, -1), 'Everything up-to-date'].join('\n') + '\n'
     out.push(...lines)
-    if (rejected) out.push(C.red(`error: failed to push some refs to '${url}'`), hint(rejected + "\nSee the 'Note about fast-forwards' in 'git push --help' for details."))
+    if (rejected !== null) out.push(C.red(`error: failed to push some refs to '${url}'`), ...(rejected ? [hint(rejected + "\nSee the 'Note about fast-forwards' in 'git push --help' for details.")] : []))
     return out.join('\n') + '\n'
   }
 

@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import courseMeta from './scripts/course-meta-plugin'
+import serviceWorker from './scripts/service-worker-plugin'
 import type { Plugin } from 'vite'
 import { createHash } from 'node:crypto'
 
@@ -26,7 +27,7 @@ const securityPolicy = (): Plugin => ({
 // address keeps working even if the repository is renamed.
 export default defineConfig({
   base: './',
-  plugins: [react(), tailwindcss(), courseMeta(), securityPolicy()],
+  plugins: [react(), tailwindcss(), courseMeta(), securityPolicy(), serviceWorker()],
   define: { global: 'globalThis' },
   build: { chunkSizeWarningLimit: 1500 },
 })

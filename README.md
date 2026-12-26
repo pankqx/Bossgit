@@ -7,11 +7,11 @@ BossGit is a free course for people who have never used Git, all the way up to r
 **Live:** https://pankqx.github.io/Bossgit/
 
 - No account, no install, no server. Progress is saved in your browser, with export and import.
-- 31 modules and 197 lessons in 7 tracks: Before Git, Foundations, Branching, GitHub, Automation, Advanced, Mastery.
-- 142 checked challenges: 101 missions inside lessons and 41 practice problems (18 Easy, 17 Medium, 6 Hard), every one played for real by `npm run verify`.
+- 31 modules and 203 lessons in 7 tracks: Before Git, Foundations, Branching, GitHub, Automation, Advanced, Mastery.
+- 207 checked challenges: 107 missions inside lessons and 100 practice problems (36 Easy, 40 Medium, 24 Hard), every one played for real by `npm run verify`.
 - The Git gym: five minutes of spaced review a day. Questions and commands from lessons you finished come back just before you would forget them.
 - A capstone where you build your own Git and a mini GitHub (see `capstone/`).
-- The lab's Git engine is tested against real Git: 170 scenarios run in both and must end in the same state.
+- The lab's Git engine is tested against real Git: 172 scenarios run in both and must end in the same state.
 - Works with a keyboard, a screen reader (text view of the history, labelled terminal) and on phones (a command box with one-tap commands).
 - About 120 to 150 hours from zero to the end for an average computer science student: roughly 60 hours of lessons and labs, 30 of practice problems, and 30 to 50 for the capstone and boss rush. One hour a day is about 4 to 5 months.
 - Lessons are plain Markdown files. Anyone can add one.

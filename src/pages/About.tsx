@@ -6,6 +6,7 @@ const FAQ: [string, string][] = [
   ['Do I need to install Git first?', 'No. A real Git repository runs inside your browser tab, so you can start on any computer or phone. Module 2 shows you how to install Git on your own computer when you are ready.'],
   ['Is the terminal really Git?', 'The objects, commits, trees and refs are real Git objects made by isomorphic-git, and the commands are checked against real Git in automated tests on every change. A few things are simpler, like having no text editor: commands that would open one take a message with -m instead.'],
   ['How long does it take?', `About ${Math.round(totalMinutes / 60)} hours of lessons and labs, plus practice problems and the capstone. One lesson a day gets you through in four to five months.`],
+  ['Does it work offline?', 'Yes. After your first visit, your browser keeps a copy of the course, so lessons, problems and the lab work on a train or a plane with no internet. When you are online again, you get the newest version.'],
   ['What happens to my progress?', 'It stays in this browser. Use Export on the progress page to keep a backup or move to another device.'],
   ['I found a mistake. Where do I tell you?', 'Open an issue on GitHub, or fix it yourself: every lesson is a Markdown file and the guide shows how.'],
 ]
