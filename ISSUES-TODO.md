@@ -33,11 +33,11 @@ Sizes: **small** is about 30 minutes, **lesson** is about an hour, **weekend** i
 
 | # | Task | Size |
 |---|---|---|
-| 16 | `git worktree`, `git sparse-checkout` and `git rerere` in the lab, so module 20 can have missions. | big |
-| 17 | `git bisect run` and `git log -L` in the lab. | weekend |
+| 16 | ~~`git worktree`, `git sparse-checkout` and `git rerere` in the lab, so module 20 can have missions.~~ Done: all three work, and module 20 has missions. | big |
+| 17 | ~~`git bisect run` and `git log -L` in the lab.~~ Done, with a small `sh` for test scripts (exit codes, `grep`, `test`, `!`). | weekend |
 | 18 | `git pull` on diverged branches should stop and ask for merge or rebase, like Git 2.27+. | small |
-| 19 | `git show --stat` and `git branch --list <pattern>`. | small |
-| 20 | `update-ref` should write a reflog entry. | small |
+| 19 | ~~`git show --stat` and `git branch --list <pattern>`.~~ Done. | small |
+| 20 | ~~`update-ref` should write a reflog entry.~~ Done. | small |
 | 21 | A pretend editor for `rebase -i` and `commit` with no `-m`. | big |
 
 ## Product

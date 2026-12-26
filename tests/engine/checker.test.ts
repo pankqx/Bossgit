@@ -186,4 +186,25 @@ describe('mission checks', () => {
     expect(rs[0].label).toBe('A branch called main exists')
     expect(rs[1].label).toBe('At least 1 commit on this branch (you have 1)')
   })
+
+  it('worktree / noworktree', async () => {
+    const sh = await shell([...BASE, 'git worktree add -q ../hotfix', 'git worktree add -q -b spare ../spare'])
+    expect(await ok(sh, 'worktree ~/hotfix')).toBe(true)
+    expect(await ok(sh, 'worktree ../hotfix hotfix')).toBe(true)
+    expect(await ok(sh, 'worktree ~/hotfix main')).toBe(false)
+    expect(await ok(sh, 'worktree ~/nope')).toBe(false)
+    // the main folder is not a linked worktree
+    expect(await ok(sh, 'worktree ~/project')).toBe(false)
+    expect(await ok(sh, 'noworktree ~/nope')).toBe(true)
+    expect(await ok(sh, 'noworktree ~/spare')).toBe(false)
+    // a folder deleted by hand is still listed until git worktree prune
+    await sh.run('rm -rf ../spare')
+    expect(await ok(sh, 'worktree ~/spare')).toBe(false)
+    expect(await ok(sh, 'noworktree ~/spare')).toBe(false)
+    await sh.run('git worktree prune')
+    expect(await ok(sh, 'noworktree ~/spare')).toBe(true)
+    // checks work from inside the linked worktree too
+    await sh.run('cd ../hotfix')
+    expect(await ok(sh, 'worktree ~/hotfix hotfix')).toBe(true)
+  })
 })
