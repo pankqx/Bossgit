@@ -163,7 +163,8 @@ export class BossSide {
       index: async () => Object.fromEntries(await sh.indexFiles(dir)),
       conflicts: async () => (await sh.snapshot()).conflicts,
     }
-    if (!(await sh.isDir(gitdir))) return NO_REPO
+    // a linked worktree's .git is a file, so ask only whether it exists
+    if (!(await sh.exists(gitdir))) return NO_REPO
     const prev = sh.cwd
     if (!bare) sh.cwd = dir
     try { return await readState(backend, bare) } finally { sh.cwd = prev }

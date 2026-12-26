@@ -3,7 +3,9 @@
 // (rebase, cherry-pick, revert, stash, reflog, remotes on the same disk)
 // are built here on top of its building blocks.
 import git from 'isomorphic-git'
-import { merge3, unifiedHunks, diffLines, splitLines } from './diff'
+import { merge3, unifiedHunks, diffLines, splitLines, type DiffLine } from './diff'
+import { wrapFs } from './worktree-fs'
+import { normalizeConflicts, hasConflictMarkers } from './rerere'
 
 /* ------------------------------------------------------------------ */
 /* basics                                                              */
@@ -20,8 +22,17 @@ export const C = {
 }
 export const stripAnsi = (s: string) => s.replace(/\x1b\[[0-9;]*m/g, '')
 
-class UserError extends Error {}
-const fail = (msg: string): never => { throw new UserError(msg) }
+class UserError extends Error {
+  /** the exit status a real program would end with */
+  status: number
+  constructor(msg: string, status?: number) {
+    super(msg)
+    this.status = status ?? (/^fatal:/m.test(stripAnsi(msg)) && !/^error:/.test(stripAnsi(msg)) ? 128 : /^usage:/.test(msg) ? 129 : 1)
+  }
+}
+const fail = (msg: string, status?: number): never => { throw new UserError(msg, status) }
+/** `exit N` in a script: stops the script with that status */
+class ExitSignal { constructor(readonly code: number) {} }
 
 export const HOME = '/home/learner'
 const GLOBAL = '/.bossgit/global.json'
@@ -69,29 +80,51 @@ const plural = (n: number, word: string, many = word + 's') => `${n} ${n === 1 ?
 const hint = (text: string) => C.yellow(text.split('\n').map(l => 'hint: ' + l).join('\n'))
 
 type Tokens = string[]
-function tokenize(line: string): Tokens[] {
-  // split into commands on && and ; while keeping quoted text intact
-  const cmds: Tokens[] = [[]]
-  let cur = '', quote = '', has = false
-  const push = () => { if (has) cmds[cmds.length - 1].push(cur); cur = ''; has = false }
+/** one command of a line, and what joins it to the one before: '', '&&', '||' or ';' */
+type Step = { tokens: Tokens; sep: '' | '&&' | '||' | ';' }
+/** stands for an unquoted $? until the command runs (the exit status of the one before) */
+const LAST_STATUS = '\u0001?'
+function tokenize(line: string): Step[] {
+  // split into commands on &&, || and ; while keeping quoted text intact
+  const cmds: Step[] = [{ tokens: [], sep: '' }]
+  let cur = '', quote = '', has = false, quotedStart = false
+  // like a real shell, an unquoted ~ at the start of a word means the home folder
+  const push = () => {
+    if (has) cmds[cmds.length - 1].tokens.push(!quotedStart && (cur === '~' || cur.startsWith('~/')) ? HOME + cur.slice(1) : cur)
+    cur = ''; has = false; quotedStart = false
+  }
+  const next = (sep: Step['sep']) => { push(); cmds.push({ tokens: [], sep }) }
   for (let i = 0; i < line.length; i++) {
     const ch = line[i]
     if (quote) {
       if (ch === quote) quote = ''
-      else if (ch === '\\' && quote === '"' && i + 1 < line.length) cur += line[++i]
+      // like bash: in "double quotes" a backslash only escapes " \ $ and `
+      else if (ch === '\\' && quote === '"' && i + 1 < line.length && '"\\$`'.includes(line[i + 1])) cur += line[++i]
       else cur += ch
       continue
     }
-    if (ch === '"' || ch === "'") { quote = ch; has = true; continue }
+    if (ch === '"' || ch === "'") { if (!has) quotedStart = true; quote = ch; has = true; continue }
     if (ch === ' ' || ch === '\t') { push(); continue }
-    if (ch === '&' && line[i + 1] === '&') { push(); cmds.push([]); i++; continue }
-    if (ch === ';') { push(); cmds.push([]); continue }
-    if (ch === '>') { push(); if (line[i + 1] === '>') { cmds[cmds.length - 1].push('>>'); i++ } else cmds[cmds.length - 1].push('>'); continue }
+    if (ch === '#' && !has) break
+    if (ch === '&' && line[i + 1] === '&') { next('&&'); i++; continue }
+    if (ch === '|' && line[i + 1] === '|') { next('||'); i++; continue }
+    if (ch === '|') fail('bossgit: pipes (|) are not supported in this terminal. Run the commands one by one.')
+    if (ch === ';') { next(';'); continue }
+    // 2>/dev/null and 2>&1: BossGit prints everything in one stream, so these change nothing
+    if (ch === '>' && cur === '2' && has) {
+      cur = ''; has = false
+      if (line[i + 1] === '&') { i += 2; continue }
+      while (line[i + 1] === ' ') i++
+      while (i + 1 < line.length && line[i + 1] !== ' ' && line[i + 1] !== ';' && line[i + 1] !== '&' && line[i + 1] !== '|') i++
+      continue
+    }
+    if (ch === '>') { push(); if (line[i + 1] === '>') { cmds[cmds.length - 1].tokens.push('>>'); i++ } else cmds[cmds.length - 1].tokens.push('>'); continue }
+    if (ch === '$' && line[i + 1] === '?') { cur += LAST_STATUS; has = true; i++; continue }
     cur += ch; has = true
   }
   if (quote) fail('bossgit: missing closing quote')
   push()
-  return cmds.filter(c => c.length)
+  return cmds.filter(c => c.tokens.length)
 }
 
 // simple flag reader: returns positional args and a set of flags with values
@@ -153,7 +186,11 @@ type BossState = {
   kinds?: Record<string, ConflictKind>
   /** our and their version of each conflicted file (git keeps these as index stages 2 and 3) */
   stages?: Record<string, [string | null, string | null]>
-  bisect?: { orig: string; good: string[]; bad?: string }
+  bisect?: { orig: string; good: string[]; bad?: string; skip?: string[] }
+  /** rerere: conflicts whose preimage is recorded and that wait for a resolution (path -> conflict id) */
+  rr?: Record<string, string>
+  /** rerere: conflicts resolved with a recorded resolution in this operation (for rerere forget) */
+  rrDone?: Record<string, string>
 }
 
 type MergeResult = { files: Map<string, string>; conflicts: string[]; kinds: Record<string, ConflictKind>; stages?: Record<string, [string | null, string | null]>; log: string[] }
@@ -185,14 +222,14 @@ export class Shell {
   history: string[] = []
 
   constructor(fs: AnyFs) {
-    this.fs = fs
-    this.pfs = fs.promises
+    this.fs = wrapFs(fs)
+    this.pfs = this.fs.promises
   }
 
   /** swap in a fresh disk (used when a lab or mission resets) */
   useFs(fs: AnyFs) {
-    this.fs = fs
-    this.pfs = fs.promises
+    this.fs = wrapFs(fs)
+    this.pfs = this.fs.promises
     this.cwd = HOME
     this.history = []
   }
@@ -205,31 +242,86 @@ export class Shell {
     this.cwd = cwd
   }
 
+  /** the exit status of the last command, like $? in a real shell (0 means it worked) */
+  status = 0
+  /** a builtin like grep or test sets this to say how it ended */
+  private cmdStatus = 0
+
   /** Run one line. Returns terminal output (with colours). Never throws. */
   async run(line: string): Promise<string> {
     const trimmed = line.trim()
     if (!trimmed) return ''
     this.history.push(trimmed)
     let out = ''
-    try {
-      for (const tokens of tokenize(trimmed)) {
-        let redirect: { path: string; append: boolean } | null = null
-        const ri = tokens.findIndex(t => t === '>' || t === '>>')
-        if (ri >= 0) {
-          const target = tokens[ri + 1] ?? fail('bossgit: syntax error: expected a file name after >')
-          redirect = { path: this.abs(target), append: tokens[ri] === '>>' }
-          tokens.splice(ri, 2)
-        }
-        const result = await this.exec(tokens)
-        if (redirect) {
-          const prev = redirect.append ? await this.readText(redirect.path).catch(() => '') : ''
-          await this.writeText(redirect.path, prev + stripAnsi(result))
-        } else out += result
-      }
-    } catch (e: any) {
-      out += e instanceof UserError ? e.message + '\n' : C.red(`error: ${e?.message ?? e}`) + '\n'
+    try { out = await this.runLine(trimmed, 0) }
+    catch (e: any) {
+      if (e instanceof ExitSignal) this.status = e.code
+      else { out += e instanceof UserError ? e.message + '\n' : C.red(`error: ${e?.message ?? e}`) + '\n'; this.status = e instanceof UserError ? e.status : 1 }
     }
     this.emit()
+    return out
+  }
+
+  /** one line of commands joined by &&, || and ;, run like a shell does */
+  private async runLine(line: string, depth: number): Promise<string> {
+    let out = ''
+    for (const { tokens, sep } of tokenize(line)) {
+      if (sep === '&&' && this.status !== 0) continue
+      if (sep === '||' && this.status === 0) continue
+      const r = await this.runCommand(tokens, depth)
+      out += r.out
+    }
+    return out
+  }
+
+  /** run one command and set this.status; errors become output, like stderr in a terminal */
+  private async runCommand(input: string[], depth: number): Promise<{ out: string; status: number }> {
+    let tokens = input.map(t => t.split(LAST_STATUS).join(String(this.status)))
+    let negate = false
+    if (tokens[0] === '!') { negate = true; tokens = tokens.slice(1) }
+    let out = '', status = 0
+    try {
+      if (!tokens.length) fail('bossgit: syntax error: a command is missing')
+      let redirect: { path: string; append: boolean } | null = null
+      const ri = tokens.findIndex(t => t === '>' || t === '>>')
+      if (ri >= 0) {
+        const target = tokens[ri + 1] ?? fail('bossgit: syntax error: expected a file name after >')
+        redirect = { path: this.abs(target), append: tokens[ri] === '>>' }
+        tokens.splice(ri, 2)
+      }
+      this.cmdStatus = 0
+      const result = await this.exec(tokens, depth)
+      status = this.cmdStatus
+      // like git, a merge or pick that stopped on a conflict ends with status 1
+      if (tokens[0] === 'git' && /^(CONFLICT|error: could not (apply|revert))/m.test(stripAnsi(result))) status = 1
+      if (redirect && redirect.path !== '/dev/null') {
+        const prev = redirect.append ? await this.readText(redirect.path).catch(() => '') : ''
+        await this.writeText(redirect.path, prev + stripAnsi(result))
+      } else if (!redirect) out += result
+    } catch (e: any) {
+      if (e instanceof ExitSignal) throw e
+      out += e instanceof UserError ? e.message + '\n' : C.red(`error: ${e?.message ?? e}`) + '\n'
+      status = e instanceof UserError ? e.status : 1
+    }
+    if (negate) status = status === 0 ? 1 : 0
+    this.status = status
+    return { out, status }
+  }
+
+  /** run the lines of a shell script (sh file.sh, sh -c '...', ./file.sh) */
+  private async runScript(text: string, depth: number): Promise<string> {
+    if (depth > 8) fail('sh: scripts call each other too deeply', 2)
+    let out = ''
+    this.status = 0
+    for (const raw of text.split('\n')) {
+      const line = raw.trim()
+      if (!line || line.startsWith('#') || /^set( |$)/.test(line)) continue
+      if (/^(if|then|else|elif|fi|for|while|until|do|done|case|esac|function)\b/.test(line) || /^[A-Za-z_]+\(\)/.test(line))
+        fail(out + `sh: BossGit runs simple scripts only: one command per line, joined with && || ; and !, plus exit N.\n(no if, for, while or functions)`, 2)
+      try { out += await this.runLine(line, depth + 1) }
+      catch (e) { if (e instanceof ExitSignal) { this.status = e.code; break } throw e }
+    }
+    this.cmdStatus = this.status
     return out
   }
 
@@ -291,7 +383,7 @@ export class Shell {
 
   /* -------------------------------- dispatch ----------------------------- */
 
-  private async exec(tokens: string[]): Promise<string> {
+  private async exec(tokens: string[], depth = 0): Promise<string> {
     const [cmd, ...args] = tokens
     switch (cmd) {
       case 'pwd': return this.cwd + '\n'
@@ -322,6 +414,13 @@ export class Shell {
       case 'echo': {
         const p = args[0] === '-n' ? args.slice(1) : args
         return p.join(' ') + (args[0] === '-n' ? '' : '\n')
+      }
+      case 'printf': {
+        // printf 'format' args...: %s and %d take the next argument; \n and \t are a new line and a tab
+        if (!args.length) fail('printf: usage: printf format [arguments]', 2)
+        const rest = args.slice(1)
+        const fmt = args[0].replace(/\\(n|t|\\)/g, (_, c) => c === 'n' ? '\n' : c === 't' ? '\t' : '\\')
+        return fmt.replace(/%[sd%]/g, m => m === '%%' ? '%' : (rest.shift() ?? ''))
       }
       case 'cat': {
         if (!args.length) fail('cat: missing file operand')
@@ -365,8 +464,135 @@ export class Shell {
       case 'git': return this.git(args)
       case 'bossgit': return this.bossgit(args)
       case 'sudo': return C.dim('Nice try. You are already the boss here.') + '\n'
-      default: return fail(`${cmd}: command not found. Type ${C.cyan('help')} to see what you can use.`)
+      // a tiny shell for test scripts (git bisect run, hooks lessons): exit codes matter here
+      case 'true': case ':': return ''
+      case 'false': this.cmdStatus = 1; return ''
+      case 'exit': {
+        const code = args[0] === undefined ? this.status : Number(args[0])
+        if (!Number.isInteger(code)) fail(`exit: Illegal number: ${args[0]}`, 2)
+        throw new ExitSignal(((code % 256) + 256) % 256)
+      }
+      case 'test': case '[': {
+        let a = args
+        if (cmd === '[') { if (a[a.length - 1] !== ']') fail("[: missing ']'", 2); a = a.slice(0, -1) }
+        this.cmdStatus = (await this.testExpr(a)) ? 0 : 1
+        return ''
+      }
+      case 'grep': return this.grep(args)
+      case 'chmod': {
+        const files = args.filter(a => !/^[+-]|^\d+$/.test(a))
+        if (!files.length || files.length === args.length) fail('chmod: missing operand')
+        for (const f of files) if (!(await this.exists(this.abs(f)))) fail(`chmod: cannot access '${f}': No such file or directory`)
+        return ''
+      }
+      case 'sh': case 'bash': {
+        if (args[0] === '-c') return this.runScript(args[1] ?? fail(`${cmd}: -c: option requires an argument`, 2), depth)
+        if (!args[0]) fail(`BossGit cannot open a shell inside the shell. Give ${cmd} a script to run: ${cmd} test.sh`, 2)
+        const text = await this.readText(this.abs(args[0])).catch(() => fail(`${cmd}: 0: cannot open ${args[0]}: No such file`, 2))
+        return this.runScript(text, depth)
+      }
+      default: {
+        // ./test.sh or a path to a script: run it as a shell script
+        if (cmd.includes('/')) {
+          const full = this.abs(cmd)
+          if (!(await this.exists(full))) fail(`bash: ${cmd}: No such file or directory`, 127)
+          if (await this.isDir(full)) fail(`bash: ${cmd}: Is a directory`, 126)
+          return this.runScript(await this.readText(full), depth)
+        }
+        return fail(`${cmd}: command not found. Type ${C.cyan('help')} to see what you can use.`, 127)
+      }
     }
+  }
+
+  /** the expression of `test ...` or `[ ... ]` */
+  private async testExpr(a: string[]): Promise<boolean> {
+    if (a[0] === '!') return !(await this.testExpr(a.slice(1)))
+    if (!a.length) return false
+    if (a.length === 1) return a[0] !== ''
+    if (a.length === 2) {
+      const [op, v] = a
+      const full = this.abs(v)
+      switch (op) {
+        case '-e': return this.exists(full)
+        case '-f': return (await this.exists(full)) && !(await this.isDir(full))
+        case '-d': return this.isDir(full)
+        case '-s': return (await this.exists(full)) && !(await this.isDir(full)) && (await this.readText(full)).length > 0
+        case '-r': case '-w': case '-x': return this.exists(full)
+        case '-z': return v === ''
+        case '-n': return v !== ''
+      }
+      return fail(`test: ${op}: unexpected operator`, 2)
+    }
+    if (a.length === 3) {
+      const [x, op, y] = a
+      const n = (v: string) => /^-?\d+$/.test(v) ? Number(v) : fail(`test: Illegal number: ${v}`, 2)
+      switch (op) {
+        case '=': case '==': return x === y
+        case '!=': return x !== y
+        case '-eq': return n(x) === n(y)
+        case '-ne': return n(x) !== n(y)
+        case '-lt': return n(x) < n(y)
+        case '-le': return n(x) <= n(y)
+        case '-gt': return n(x) > n(y)
+        case '-ge': return n(x) >= n(y)
+      }
+    }
+    return fail('test: BossGit understands -f -e -d -s -z -n, = != and -eq -ne -lt -le -gt -ge', 2)
+  }
+
+  /** grep [-q -i -v -c -n -l -F -E -x -w] [-e] pattern file...  (status: 0 found, 1 not found, 2 trouble) */
+  private async grep(args: string[]) {
+    const flags = new Set<string>()
+    let pattern: string | undefined
+    const files: string[] = []
+    for (let i = 0; i < args.length; i++) {
+      const a = args[i]
+      if (a === '-e') { pattern = args[++i]; continue }
+      if (a === '--') { files.push(...args.slice(i + 1)); break }
+      if (/^-[a-zA-Z]+$/.test(a)) { for (const l of a.slice(1)) flags.add(l); continue }
+      if (a === '--quiet' || a === '--silent') { flags.add('q'); continue }
+      if (pattern === undefined) pattern = a
+      else files.push(a)
+    }
+    if (pattern === undefined) fail('usage: grep [-qivcnlFExw] PATTERN FILE...', 2)
+    if (!files.length) fail('grep: BossGit has no pipes or keyboard input, so name a file: grep "text" file.txt', 2)
+    let source = pattern!
+    if (flags.has('F')) source = source.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    else if (!flags.has('E')) {
+      // basic regular expressions: + ? | ( ) { } are plain characters unless they have a backslash
+      let t = ''
+      for (let i = 0; i < source.length; i++) {
+        const ch = source[i]
+        if (ch === '\\' && i + 1 < source.length && '+?|(){}'.includes(source[i + 1])) { t += source[++i]; continue }
+        if ('+?|(){}'.includes(ch)) { t += '\\' + ch; continue }
+        if (ch === '\\' && i + 1 < source.length) { t += ch + source[++i]; continue }
+        t += ch
+      }
+      source = t
+    }
+    if (flags.has('w')) source = `(?<![A-Za-z0-9_])(?:${source})(?![A-Za-z0-9_])`
+    if (flags.has('x')) source = `^(?:${source})$`
+    let re: RegExp
+    try { re = new RegExp(source, flags.has('i') ? 'i' : '') } catch { return fail(`grep: Invalid regular expression`, 2) }
+    let out = '', found = false, trouble = false
+    for (const f of files) {
+      const full = this.abs(f)
+      if (await this.isDir(full)) { out += `grep: ${f}: Is a directory\n`; trouble = true; continue }
+      const text = await this.readText(full).catch(() => null)
+      if (text === null) { out += `grep: ${f}: No such file or directory\n`; trouble = true; continue }
+      const lines = text.split('\n')
+      if (lines[lines.length - 1] === '') lines.pop()
+      const hits = lines.map((l, i) => ({ l, n: i + 1 })).filter(x => re.test(x.l) !== flags.has('v'))
+      if (hits.length) found = true
+      if (flags.has('q')) continue
+      const pre = files.length > 1 ? f + ':' : ''
+      if (flags.has('l')) { if (hits.length) out += f + '\n'; continue }
+      if (flags.has('c')) { out += pre + hits.length + '\n'; continue }
+      for (const h of hits) out += pre + (flags.has('n') ? h.n + ':' : '') + h.l + '\n'
+    }
+    this.cmdStatus = flags.has('q') && found ? 0 : trouble ? 2 : found ? 0 : 1
+    if (flags.has('q') && found) return ''
+    return out
   }
 
   private async ls(args: string[]) {
@@ -406,11 +632,39 @@ export class Shell {
     let d = from
     while (true) {
       if (await this.isDir(d + '/.git')) return d
+      // a linked worktree has a .git file that points to its real git folder
+      const link = await this.linkTarget(d)
+      if (link) return (await this.isDir(link)) ? d : null
       if (d === '/') return null
       d = dirname(d)
     }
   }
+  /** where a .git file points ("gitdir: ..."), if the folder has one */
+  private async linkTarget(d: string) {
+    if (!(await this.exists(d + '/.git')) || (await this.isDir(d + '/.git'))) return null
+    return (await this.readText(d + '/.git').catch(() => '')).match(/^gitdir: (.+)$/m)?.[1].trim() ?? null
+  }
+  /** the git folder of a working folder: dir/.git, or where a linked worktree's .git file points */
+  async gitDir(dir: string): Promise<string> {
+    if (await this.isDir(dir + '/.git')) return dir + '/.git'
+    const m = (await this.readText(dir + '/.git').catch(() => '')).match(/^gitdir: (.+)$/m)
+    return m ? m[1].trim() : dir + '/.git'
+  }
+  /** the shared git folder (objects, refs, config) behind any worktree */
+  async commonDir(dir: string): Promise<string> {
+    const g = await this.gitDir(dir)
+    const m = g.match(/^(.*\/\.git)\/worktrees\/[^/]+$/)
+    return m ? m[1] : g
+  }
   private async repo(): Promise<string> {
+    const found = await this.findRepo()
+    if (found) return found
+    // a worktree whose git folder was pruned away: git names the missing folder
+    for (let d = this.cwd; ; d = dirname(d)) {
+      const link = await this.linkTarget(d)
+      if (link) fail(`fatal: not a git repository: ${link}`)
+      if (d === '/' || (await this.isDir(d + '/.git'))) break
+    }
     return (await this.findRepo()) ?? fail('fatal: not a git repository (or any of the parent directories): .git\n' + C.dim('Tip: run git init first, or cd into your project folder.'))
   }
   private rel(dir: string, p: string) {
@@ -421,10 +675,26 @@ export class Shell {
   }
 
   private async state(dir: string): Promise<BossState> {
-    try { return { reflog: [], stash: [], conflicts: [], ...JSON.parse(await this.readText(dir + '/.git/bossgit.json')) } }
-    catch { return { reflog: [], stash: [], conflicts: [] } }
+    const read = async (path: string) => { try { return JSON.parse(await this.readText(path)) } catch { return {} } }
+    const s: BossState = { reflog: [], stash: [], conflicts: [], ...(await read(dir + '/.git/bossgit.json')) }
+    // like refs/stash, the stash is shared by every worktree of a repository
+    const shared = await this.sharedStateFile(dir)
+    if (shared) s.stash = (await read(shared)).stash ?? []
+    return s
   }
-  private async saveState(dir: string, s: BossState) { await this.writeText(dir + '/.git/bossgit.json', JSON.stringify(s)) }
+  private async saveState(dir: string, s: BossState) {
+    const shared = await this.sharedStateFile(dir)
+    if (shared) {
+      const main = await this.readText(shared).then(t => JSON.parse(t)).catch(() => ({ reflog: [], stash: [], conflicts: [] }))
+      await this.writeText(shared, JSON.stringify({ ...main, stash: s.stash }))
+      await this.writeText(dir + '/.git/bossgit.json', JSON.stringify({ ...s, stash: [] }))
+    } else await this.writeText(dir + '/.git/bossgit.json', JSON.stringify(s))
+  }
+  /** in a linked worktree: the main worktree's state file, which holds the shared stash */
+  private async sharedStateFile(dir: string) {
+    if (await this.isDir(dir + '/.git') || !(await this.exists(dir + '/.git'))) return null
+    return (await this.commonDir(dir)) + '/bossgit.json'
+  }
   private async logHead(dir: string, msg: string) {
     const oid = await this.headOid(dir)
     if (!oid) return
@@ -438,8 +708,41 @@ export class Shell {
     try { return JSON.parse(await this.readText(GLOBAL)) } catch { return {} }
   }
   private async getConfig(dir: string | null, key: string): Promise<string | undefined> {
-    if (dir) { const v = await git.getConfig({ fs: this.fs, dir, path: key }).catch(() => undefined); if (v !== undefined && v !== null) return String(v) }
+    if (dir) {
+      // settings for one worktree only (git keeps sparse checkout there) win over the shared ones
+      const own = await this.worktreeConfig(dir)
+      const k = Object.keys(own).find(x => x.toLowerCase() === key.toLowerCase())
+      if (k) return own[k]
+      const v = await git.getConfig({ fs: this.fs, dir, path: key }).catch(() => undefined); if (v !== undefined && v !== null) return String(v)
+    }
     return (await this.globalConfig())[key]
+  }
+  /** .git/config.worktree as key -> value (section.key, as written) */
+  private async worktreeConfig(dir: string): Promise<Record<string, string>> {
+    const text = await this.readText(dir + '/.git/config.worktree').catch(() => '')
+    const out: Record<string, string> = {}
+    let section = ''
+    for (const raw of text.split('\n')) {
+      const l = raw.trim()
+      const sec = l.match(/^\[(\S+)(?: "(.*)")?\]$/)
+      if (sec) { section = sec[2] ? `${sec[1]}.${sec[2]}` : sec[1]; continue }
+      const kv = l.match(/^(\S+)\s*=\s*(.*)$/)
+      if (kv) out[`${section}.${kv[1]}`] = kv[2]
+    }
+    return out
+  }
+  /** set keys in .git/config.worktree, like `git config --worktree` (and turn the file on, like git) */
+  private async setWorktreeConfig(dir: string, values: Record<string, string>) {
+    const all = { ...(await this.worktreeConfig(dir)), ...values }
+    const sections = new Map<string, string[]>()
+    for (const [k, v] of Object.entries(all)) {
+      const i = k.lastIndexOf('.')
+      const sec = k.slice(0, i)
+      if (!sections.has(sec)) sections.set(sec, [])
+      sections.get(sec)!.push(`\t${k.slice(i + 1)} = ${v}`)
+    }
+    await this.writeText(dir + '/.git/config.worktree', [...sections].map(([sec, lines]) => `[${sec}]\n${lines.join('\n')}\n`).join(''))
+    await git.setConfig({ fs: this.fs, dir, path: 'extensions.worktreeConfig', value: 'true' })
   }
   private async author(dir: string) {
     const name = await this.getConfig(dir, 'user.name')
@@ -483,6 +786,9 @@ export class Shell {
     if (rl) {
       const s = await this.state(dir)
       oid = s.reflog[Number(rl[1])]?.oid ?? fail(`fatal: log for 'HEAD' only has ${s.reflog.length} entries`)
+    } else if ((base === 'refs/bisect/bad' || base === 'bisect/bad') && (await this.state(dir)).bisect?.bad) {
+      // during a bisect, git keeps the newest known bad commit in refs/bisect/bad
+      oid = (await this.state(dir)).bisect!.bad
     } else {
       for (const ref of [base, `refs/tags/${base}`, `refs/heads/${base}`, `refs/remotes/${base}`]) {
         try { oid = await git.resolveRef({ fs: this.fs, dir, ref }); break } catch {}
@@ -565,7 +871,11 @@ export class Shell {
     return out
   }
   private async matrix(dir: string) {
-    return git.statusMatrix({ fs: this.fs, dir })
+    const rows = await git.statusMatrix({ fs: this.fs, dir })
+    // a file a sparse checkout left out is not "deleted": it counts as it is in the index
+    const skipped = await this.sparseSkipped(dir)
+    if (!skipped.size) return rows
+    return rows.map(r => skipped.has(r[0]) && r[3] !== 0 ? [r[0], r[1], r[3] === 1 ? 1 : 2, r[3] === 1 ? 1 : 2] as typeof r : r)
   }
   private async isAncestor(dir: string, ancestor: string, of: string) {
     if (ancestor === of) return true
@@ -581,6 +891,7 @@ export class Shell {
     const index = await this.indexFiles(dir)
     for (const f of new Set([...index.keys(), ...target.keys()])) {
       if (target.has(f)) {
+        if (updateWork && (await this.sparseLeftOut(dir, f))) { await this.stageText(dir, f, target.get(f)!); continue }
         if (updateWork) await this.writeText(dir + '/' + f, target.get(f)!)
         const headOid = await this.headOid(dir)
         if (updateWork) await git.add({ fs: this.fs, dir, filepath: f })
@@ -607,7 +918,7 @@ export class Shell {
     const out = await this.gitCommand(args)
     // -q / --quiet: keep only problems (errors are thrown, so they still show)
     const [sub, ...rest] = args
-    if (QUIET.has(sub) && (rest.includes('-q') || rest.includes('--quiet')))
+    if (QUIET.has(sub) && rest.some(a => a === '--quiet' || /^-[a-zA-Z]*q[a-zA-Z]*$/.test(a)))
       return out.split('\n').filter(l => /^(error|fatal|warning|CONFLICT)/.test(stripAnsi(l))).map(l => l + '\n').join('')
     return out
   }
@@ -655,7 +966,8 @@ export class Shell {
       case 'rev-parse': {
         const p = parseArgs(rest)
         if (p.has('--show-toplevel')) return dir + '\n'
-        if (p.has('--git-dir')) return '.git\n'
+        if (p.has('--git-dir')) { const g = await this.gitDir(dir); return (g === dir + '/.git' && this.cwd === dir ? '.git' : g) + '\n' }
+        if (p.has('--git-common-dir')) { const g = await this.commonDir(dir); return (g === dir + '/.git' && this.cwd === dir ? '.git' : g) + '\n' }
         if (p.has('--is-inside-work-tree')) return 'true\n'
         let out = ''
         for (const name of p.pos.length ? p.pos : ['HEAD']) {
@@ -672,6 +984,7 @@ export class Shell {
       case 'ls-files': {
         const p = parseArgs(rest)
         if (p.has('-o', '--others')) return (await this.statusData(dir, true)).untracked.map(f => f + '\n').join('')
+        if (p.has('-t')) { const skipped = await this.sparseSkipped(dir); return (await git.listFiles({ fs: this.fs, dir })).map(f => `${skipped.has(f) ? 'S' : 'H'} ${f}\n`).join('') }
         if (!p.has('-s', '--stage')) return (await git.listFiles({ fs: this.fs, dir })).map(f => f + '\n').join('')
         const out: string[] = []
         await git.walk({ fs: this.fs, dir, trees: [git.STAGE()], map: async (fp, [e]) => {
@@ -706,9 +1019,22 @@ export class Shell {
         return (await git.writeCommit({ fs: this.fs, dir, commit: { tree: await this.resolveTree(dir, tree), parent: parents, author: who, committer: who, message: (p.get('-m') ?? fail('commit-tree: add a message with -m')) + '\n' } })) + '\n'
       }
       case 'update-ref': {
-        const [ref, rev] = rest.filter(a => !a.startsWith('-'))
-        if (!ref || !rev) fail('usage: git update-ref <ref> <commit>')
-        await git.writeRef({ fs: this.fs, dir, ref, value: await this.resolve(dir, rev), force: true })
+        const p = parseArgs(rest, ['-m'])
+        const [ref, rev] = p.pos
+        if (p.has('-d')) {
+          if (!ref) fail('usage: git update-ref -d <ref>')
+          await git.deleteRef({ fs: this.fs, dir, ref }).catch(() => fail(`error: cannot lock ref '${ref}': unable to resolve reference '${ref}'`))
+          return ''
+        }
+        if (!ref || !rev) fail('usage: git update-ref [-m <reason>] <ref> <commit>')
+        const oid = await this.resolve(dir, rev)
+        const full = ref === 'HEAD' || ref.startsWith('refs/') ? ref : `refs/heads/${ref}`
+        const cur = await this.branch(dir)
+        const movesHead = ref === 'HEAD' || (!(await this.isDetached(dir)) && full === `refs/heads/${cur}`)
+        if (ref === 'HEAD') await this.moveHead(dir, oid)
+        else await git.writeRef({ fs: this.fs, dir, ref, value: oid, force: true })
+        // like git, a ref that HEAD points at gets a reflog entry (the message is -m, or empty)
+        if (movesHead) await this.logHead(dir, p.get('-m') ?? '')
         return ''
       }
       case 'ls-tree': {
@@ -739,6 +1065,9 @@ export class Shell {
         return `refs/heads/${b}\n`
       }
       case 'bisect': return this.gBisect(dir, rest)
+      case 'worktree': return this.gWorktree(dir, rest)
+      case 'sparse-checkout': return this.gSparse(dir, rest)
+      case 'rerere': return this.gRerere(dir, rest)
       default: return fail(`git: '${sub}' is not a git command BossGit knows yet. See 'git help'.`)
     }
   }
@@ -761,7 +1090,7 @@ export class Shell {
       const g = await this.globalConfig()
       const lines = Object.entries(g).filter(([k]) => !k.startsWith('__')).map(([k, v]) => `${k}=${v}`)
       if (dir && !isGlobal) {
-        const cfg = await this.readText(dir + '/.git/config').catch(() => '')
+        const cfg = (await this.readText(dir + '/.git/config').catch(() => '')) + '\n' + (await this.readText(dir + '/.git/config.worktree').catch(() => ''))
         let section = ''
         for (const raw of cfg.split('\n')) {
           const l = raw.trim()
@@ -891,6 +1220,10 @@ export class Shell {
     const fromCommit = !op || (op.kind !== 'merge' && op.kind !== 'cherry-pick')
     if (op) out += (await this.opStatus(dir, op, conflicted)) + '\n\n'
     else if (s.bisect) out += `You are currently bisecting, started from branch '${s.bisect.orig}'.\n  (use "git bisect reset" to get back to the original branch)\n\n`
+    if (await this.sparseDirs(dir)) {
+      const total = (await git.listFiles({ fs: this.fs, dir })).length
+      if (total) out += `You are in a sparse checkout with ${100 - Math.floor(100 * (await this.sparseSkipped(dir)).size / total)}% of tracked files present.\n\n`
+    }
     if (!head) out += `\n${forCommit ? 'Initial commit' : 'No commits yet'}\n\n`
 
     const LABEL: Record<string, string> = { A: 'new file:   ', M: 'modified:   ', D: 'deleted:    ', R: 'renamed:    ' }
@@ -982,6 +1315,7 @@ export class Shell {
     if (!specs.length) fail('Nothing specified, nothing added.\n' + hint("Maybe you wanted to say 'git add .'?"))
     const rows = await this.matrix(dir)
     const s = await this.state(dir)
+    const skipped = await this.sparseSkipped(dir)
     for (const spec of specs) {
       const rel = this.rel(dir, spec)
       const hits = rows.filter(([f]) => rel === '.' || f === rel || f.startsWith(rel + '/'))
@@ -995,7 +1329,8 @@ export class Shell {
         }
         fail(`fatal: pathspec '${spec}' did not match any files`)
       }
-      for (const [f, , w] of hits) {
+      for (const [f, h, w, st] of hits) {
+        if (skipped.has(f) || (h === 1 && w === 1 && st === 1)) { this.resolved(s, f); continue }
         if (w === 0) await git.remove({ fs: this.fs, dir, filepath: f })
         else await git.add({ fs: this.fs, dir, filepath: f })
         this.resolved(s, f)
@@ -1090,8 +1425,8 @@ export class Shell {
     const s = await this.state(dir)
     if (s.conflicts.length) this.unmergedError('Committing', s.conflicts, 'Exiting because of an unresolved conflict.')
     if (p.has('-a', '--all')) {
-      for (const [f, h, w] of await this.matrix(dir)) {
-        if (h === 0) continue
+      for (const [f, h, w, st] of await this.matrix(dir)) {
+        if (h === 0 || (h === 1 && w === 1 && st === 1)) continue
         if (w === 0) await git.remove({ fs: this.fs, dir, filepath: f })
         else await git.add({ fs: this.fs, dir, filepath: f })
       }
@@ -1111,6 +1446,8 @@ export class Shell {
     let parent: string[] = head ? [head] : []
     if (old) parent = old.parent
     if (s.op?.kind === 'merge' && s.op.theirs) parent = [head!, s.op.theirs]
+    // rerere: remember how the conflicts were resolved
+    const recorded = await this.rerereResolve(dir, s)
     const me = await this.author(dir)
     // like git: --amend and a concluded cherry-pick keep the original author and date
     let author = me
@@ -1122,7 +1459,7 @@ export class Shell {
     const subject = subjectOf(message!)
     if (kind === 'rebase') await this.logHead(dir, `commit: ${subject}`)
     else await this.logHead(dir, `commit${amend ? ' (amend)' : kind === 'merge' ? ' (merge)' : kind === 'cherry-pick' ? ' (cherry-pick)' : !head ? ' (initial)' : ''}: ${subject}`)
-    return this.commitSummary(dir, oid, !head)
+    return recorded + await this.commitSummary(dir, oid, !head)
   }
 
   /** "[main abc1234] message" plus the short diffstat, as git prints after a commit */
@@ -1302,6 +1639,11 @@ export class Shell {
   }
 
   private async gLog(dir: string, args: string[]) {
+    const lAt = args.findIndex(a => a.startsWith('-L'))
+    if (lAt >= 0) {
+      const spec = args[lAt] === '-L' ? args[lAt + 1] ?? fail("error: switch `L' requires a value") : args[lAt].slice(2)
+      return this.lineLog(dir, spec, parseArgs(args.filter((_, k) => k !== lAt && !(args[lAt] === '-L' && k === lAt + 1))))
+    }
     const p = parseArgs(args, ['-n', '--author', '--grep', '-S', '-G'])
     const dd = args.indexOf('--')
     const paths = dd >= 0 ? args.slice(dd + 1) : []
@@ -1367,6 +1709,71 @@ export class Shell {
       return parts.join('\n')
     }
     return this.formatLog(dir, list.slice(0, limit), p)
+  }
+
+  /**
+   * git log -L <start>,<end>:<file>: the commits that changed those lines,
+   * newest first, each with a diff of just that range. The range is followed
+   * back through each commit, so lines that only moved keep being tracked.
+   */
+  private async lineLog(dir: string, spec: string, p: ReturnType<typeof parseArgs>) {
+    const m = spec.match(/^(\d+)(?:,(\+?)(\d*))?:(.+)$/)
+    if (!m) fail(`fatal: -L argument not 'start,end:file' or ':funcname:file': ${spec}`)
+    const file = this.rel(dir, m![4])
+    let commit: string | null = (await this.headOid(dir)) ?? fail(`fatal: your current branch '${await this.branch(dir)}' does not have any commits yet`)
+    const text = (await this.treeFiles(dir, commit)).get(file)
+    if (text === undefined) fail(`fatal: There is no path ${file} in the commit`)
+    const total = splitLines(text!).length
+    let start = Number(m![1])
+    let end = !m![3] ? total : m![2] ? start + Number(m![3]) - 1 : Number(m![3])
+    if (start < 1) start = 1
+    if (start > total) fail(`fatal: file ${file} has only ${plural(total, 'line')}`)
+    if (end < start) [start, end] = [end, start]
+    end = Math.min(end, total)
+    const parts: string[] = []
+    const oneline = p.has('--oneline')
+    // the range is lines [lo, hi] (0-based) of the file in `commit`
+    let lo = start - 1, hi = end - 1
+    while (commit) {
+      const c = await this.readCommit(dir, commit)
+      const parent = c.parent[0] ?? null
+      const curText = (await this.treeFiles(dir, commit)).get(file) ?? ''
+      const cur = splitLines(curText)
+      const prevText = (await this.treeFiles(dir, parent)).get(file)
+      const prev = splitLines(prevText ?? '')
+      const ops = diffLines(prev, cur)
+      // where each op sits in the old (i) and new (j) file
+      const at: { op: DiffLine; i: number; j: number }[] = []
+      let i = 0, j = 0
+      for (const op of ops) { at.push({ op, i, j }); if (op.op !== '+') i++; if (op.op !== '-') j++ }
+      const inRange = (x: { op: DiffLine; j: number }) => x.op.op !== '-' && x.j >= lo && x.j <= hi
+      const first = at.findIndex(inRange), last = at.length - 1 - [...at].reverse().findIndex(inRange)
+      // removed lines count when they sit inside the range, or right before a changed line of it
+      const keep = at.map((x, k) => {
+        if (x.op.op !== '-') return inRange(x)
+        if (k > first && k < last) return true
+        let n = k
+        while (n < at.length && at[n].op.op === '-') n++
+        return n < at.length && at[n].op.op === '+' && inRange(at[n])
+      })
+      const shown = at.filter((_, k) => keep[k])
+      const changed = shown.some(x => x.op.op !== ' ')
+      const oldLines = shown.filter(x => x.op.op !== '+')
+      if (changed) {
+        const oldStart = oldLines.length ? oldLines[0].i + 1 : 0
+        const head = await this.formatLog(dir, [{ oid: commit, commit: c }], p)
+        const blobId = async (t: string) => short((await git.hashBlob({ object: new TextEncoder().encode(t) })).oid)
+        const index = prevText === undefined ? [C.bold('new file mode 100644'), C.bold(`index 0000000..${await blobId(curText)}`)] : [C.bold(`index ${await blobId(prevText)}..${await blobId(curText)} 100644`)]
+        const diff = [C.bold(`diff --git a/${file} b/${file}`), ...index, C.bold(prevText === undefined ? '--- /dev/null' : `--- a/${file}`), C.bold(`+++ b/${file}`),
+          C.cyan(`@@ -${oldStart},${oldLines.length} +${lo + 1},${hi - lo + 1} @@`),
+          ...shown.map(x => x.op.op === '+' ? C.green('+' + x.op.text) : x.op.op === '-' ? C.red('-' + x.op.text) : ' ' + x.op.text)].join('\n') + '\n'
+        parts.push(head + (oneline ? '' : '\n') + diff)
+      }
+      if (!oldLines.length || prevText === undefined) break
+      lo = oldLines[0].i; hi = oldLines[oldLines.length - 1].i
+      commit = parent
+    }
+    return parts.join(oneline ? '' : '\n')
   }
 
   private async formatLog(dir: string, list: { oid: string; commit: any }[], p: ReturnType<typeof parseArgs>) {
@@ -1521,6 +1928,8 @@ export class Shell {
     }
     if (revs.length === 2) return this.mapDiff(await this.treeFiles(dir, await this.resolve(dir, revs[0])), await this.treeFiles(dir, await this.resolve(dir, revs[1])), files)
     const work = await this.workFiles(dir)
+    // files a sparse checkout left out count as unchanged
+    for (const f of await this.sparseSkipped(dir)) if (index.has(f)) work.set(f, index.get(f)!)
     if (revs.length === 1) {
       const base = await this.treeFiles(dir, await this.resolve(dir, revs[0]))
       const w = new Map([...work].filter(([f]) => index.has(f) || base.has(f)))
@@ -1541,6 +1950,8 @@ export class Shell {
       let out = ''
       for (const name of p.pos) {
         if (name === cur && !detached) fail(`error: cannot delete branch '${name}' used by worktree at '${dir}'`)
+        const other = await this.branchUsedBy(dir, name)
+        if (other) fail(out + `error: cannot delete branch '${name}' used by worktree at '${other}'`)
         const oid = await this.resolve(dir, `refs/heads/${name}`).catch(() => fail(out + `error: branch '${name}' not found`))
         const head = await this.headOid(dir)
         if (p.has('-d', '--delete') && !p.has('-D') && head && !(await this.isAncestor(dir, oid, head)))
@@ -1560,30 +1971,41 @@ export class Shell {
       if (!/^[A-Za-z0-9._\/-]+$/.test(b!) || b!.endsWith('/') || b!.includes('..')) fail(`fatal: '${b}' is not a valid branch name\nhint: See 'git help check-ref-format'`)
       if (!names.includes(a!)) { await this.writeText(`${dir}/.git/HEAD`, `ref: refs/heads/${b}\n`); return '' }
       if (names.includes(b!)) await git.deleteBranch({ fs: this.fs, dir, ref: b! })
+      const other = (await this.worktrees(dir)).find(w => w.path !== dir && w.branch === a)
       await git.renameBranch({ fs: this.fs, dir, oldref: a!, ref: b!, checkout: a === cur })
+      // a branch checked out in another worktree keeps being checked out there under its new name
+      if (other) await this.writeText(other.gitdir + '/HEAD', `ref: refs/heads/${b}\n`)
       return ''
     }
-    if (p.pos.length && !p.has('--list')) {
+    const listing = p.has('--list', '-l')
+    if (p.pos.length && !listing) {
       const [name, start] = p.pos
       if (!(await this.headOid(dir)) && !start) fail(`fatal: not a valid object name: '${cur}'`)
       if (!/^[A-Za-z0-9._\/-]+$/.test(name) || name.endsWith('/') || name.includes('..')) fail(`fatal: '${name}' is not a valid branch name\nhint: See 'git help check-ref-format'`)
       if (name === cur && !detached && p.has('-f', '--force')) fail(`fatal: cannot force update the current branch.`)
       if (!p.has('-f', '--force') && (await git.listBranches({ fs: this.fs, dir })).includes(name)) fail(`fatal: a branch named '${name}' already exists`)
+      const other = p.has('-f', '--force') ? await this.branchUsedBy(dir, name) : undefined
+      if (other) fail(`fatal: cannot force update the branch '${name}' used by worktree at '${other}'`)
       const oid = await this.resolve(dir, start ?? 'HEAD').catch(() => fail(`fatal: not a valid object name: '${start}'`))
       await git.writeRef({ fs: this.fs, dir, ref: `refs/heads/${name}`, value: oid, force: true })
       return ''
     }
     const out: string[] = []
     const verbose = p.has('-v', '-vv')
-    if (detached) {
+    // git branch --list 'fix/*': only the branches that match one of the patterns
+    const globs = listing ? p.pos.map(g => new RegExp('^' + g.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.') + '$')) : []
+    const wanted = (name: string) => !globs.length || globs.some(re => re.test(name))
+    if (detached && !globs.length) {
       const op = (await this.state(dir)).op
       const head = await this.headOid(dir)
       const label = op?.kind === 'rebase' ? `(no branch, rebasing ${op.branch})` : (await this.detachedLabel(dir, head)).replace(/^HEAD/, '(HEAD') + ')'
       out.push(`* ${C.green(label)}`)
     }
     if (!p.has('-r')) {
-      const names = (await git.listBranches({ fs: this.fs, dir })).sort()
+      const names = (await git.listBranches({ fs: this.fs, dir })).sort().filter(wanted)
       const w = Math.max(0, ...names.map(n => n.length))
+      // branches checked out in other worktrees get a +, like git
+      const elsewhere = new Set((await this.worktrees(dir)).filter(x => x.path !== dir && x.branch).map(x => x.branch!))
       for (const br of names) {
         const oid = await this.resolve(dir, `refs/heads/${br}`).catch(() => '')
         let msg = ''
@@ -1591,12 +2013,13 @@ export class Shell {
           const up = p.has('-vv') ? await this.upstream(dir, br) : undefined
           msg = `${' '.repeat(w - br.length)} ${C.yellow(short(oid))} ${up ? `[${C.blue(up)}] ` : ''}${subjectOf((await this.readCommit(dir, oid)).message)}`
         }
-        out.push(br === cur && !detached ? `* ${C.green(br)}${msg}` : `  ${br}${msg}`)
+        out.push(br === cur && !detached ? `* ${C.green(br)}${msg}` : elsewhere.has(br) ? `+ ${C.cyan(br)}${msg}` : `  ${br}${msg}`)
       }
     }
     if (p.has('-a', '-r')) {
       for (const r of await git.listRemotes({ fs: this.fs, dir }))
         for (const br of (await git.listBranches({ fs: this.fs, dir, remote: r.remote })).sort()) {
+          if (!wanted(`${r.remote}/${br}`)) continue
           if (br !== 'HEAD') { out.push(`  ${C.red(`remotes/${r.remote}/${br}`)}`); continue }
           // the remote's default branch: refs/remotes/origin/HEAD -> origin/main
           const target = (await this.readText(`${dir}/.git/refs/remotes/${r.remote}/HEAD`).catch(() => '')).match(/^ref: refs\/remotes\/(.*)$/m)?.[1]
@@ -1676,6 +2099,8 @@ export class Shell {
     const from = await this.headName(dir)
     if (create) {
       if (exists && !force) fail(`fatal: a branch named '${name}' already exists`)
+      const other = exists ? await this.branchUsedBy(dir, name) : undefined
+      if (other) fail(`fatal: cannot force update the branch '${name}' used by worktree at '${other}'`)
       if (!/^[A-Za-z0-9._\/-]+$/.test(name) || name.endsWith('/') || name.includes('..') || name.startsWith('-')) fail(`fatal: '${name}' is not a valid branch name\nhint: See 'git help check-ref-format'`)
       const head = await this.headOid(dir)
       if (!head && !start) {
@@ -1715,6 +2140,7 @@ export class Shell {
       fail(`fatal: invalid reference: ${name}`)
     }
     if (name === (await this.branch(dir)) && !(await this.isDetached(dir))) return `Already on '${name}'\n`
+    await this.refuseUsedBranch(dir, name)
     const target = await this.resolve(dir, `refs/heads/${name}`)
     await this.requireCleanForSwitch(dir, target)
     const note = await this.leavingNote(dir, target)
@@ -1827,6 +2253,11 @@ export class Shell {
     return this.restoreFiles(dir, p.pos, source)
   }
 
+  /** git keeps where HEAD was before a merge, reset or rebase in ORIG_HEAD */
+  private async setOrigHead(dir: string, oid: string) {
+    await this.pfs.writeFile(`${dir}/.git/ORIG_HEAD`, oid + '\n', 'utf8')
+  }
+
   private async gReset(dir: string, args: string[]) {
     const p = parseArgs(args)
     const mode = p.has('--hard') ? 'hard' : p.has('--soft') ? 'soft' : 'mixed'
@@ -1845,9 +2276,10 @@ export class Shell {
     // reset ends a stopped merge, cherry-pick or revert (a rebase stays, like git)
     if (mode !== 'soft' || s.op?.kind === 'merge') {
       if (s.op && s.op.kind !== 'rebase') s.op = undefined
-      s.conflicts = []; s.kinds = {}; s.stages = {}
+      s.conflicts = []; s.kinds = {}; s.stages = {}; this.rerereClear(s)
       await this.saveState(dir, s)
     }
+    await this.setOrigHead(dir, head!)
     await this.moveHead(dir, target)
     const files = await this.treeFiles(dir, target)
     if (mode === 'hard') await this.applyTree(dir, files, true)
@@ -1938,6 +2370,8 @@ export class Shell {
         await this.rmrf(dir + '/' + f)
         continue
       }
+      // outside a sparse checkout only the index changes (a conflict is written out, like git does)
+      if (!result.conflicts.includes(f) && (await this.sparseLeftOut(dir, f))) { await this.stageText(dir, f, result.files.get(f)!); continue }
       await this.writeText(dir + '/' + f, result.files.get(f)!)
       if (!result.conflicts.includes(f)) await git.add({ fs: this.fs, dir, filepath: f })
     }
@@ -1950,7 +2384,7 @@ export class Shell {
     const H = await this.treeFiles(dir, head)
     for (const f of files) {
       if (H.has(f)) {
-        await this.writeText(dir + '/' + f, H.get(f)!)
+        if (!(await this.sparseLeftOut(dir, f))) await this.writeText(dir + '/' + f, H.get(f)!)
         await git.resetIndex({ fs: this.fs, dir, filepath: f, ref: head! }).catch(() => {})
       } else {
         await git.remove({ fs: this.fs, dir, filepath: f }).catch(() => {})
@@ -1985,7 +2419,7 @@ export class Shell {
     if (p.has('--abort')) {
       if (s.op?.kind !== 'merge') fail('fatal: There is no merge to abort (MERGE_HEAD missing).')
       const files = this.opFiles(s)
-      s.op = undefined; s.conflicts = []; s.kinds = {}; s.stages = {}; await this.saveState(dir, s)
+      s.op = undefined; s.conflicts = []; s.kinds = {}; s.stages = {}; this.rerereClear(s); await this.saveState(dir, s)
       await this.resetFiles(dir, files)
       return ''
     }
@@ -2003,6 +2437,7 @@ export class Shell {
     if (await this.isAncestor(dir, theirs, ours!)) return 'Already up to date.\n'
     const O = await this.treeFiles(dir, ours!)
     const squash = p.has('--squash')
+    if (!squash) await this.setOrigHead(dir, ours!)
     if (!p.has('--no-ff') && (await this.isAncestor(dir, ours!, theirs))) {
       // fast-forward: only the files that differ between the two commits change
       const T = await this.treeFiles(dir, theirs)
@@ -2026,14 +2461,15 @@ export class Shell {
     const msg = p.get('-m') ?? await this.mergeMessage(dir, name!)
     const log = result.log.map(l => l.startsWith('CONFLICT') ? C.red(l) : l).join('\n') + (result.log.length ? '\n' : '')
     if (squash) {
-      s.conflicts = result.conflicts; s.kinds = result.kinds; s.stages = result.stages; await this.saveState(dir, s)
-      return log + 'Squash commit -- not updating HEAD\n' + (result.conflicts.length ? 'Automatic merge failed; fix conflicts and then commit the result.\n' : 'Automatic merge went well; stopped before committing as requested\n')
+      s.conflicts = result.conflicts; s.kinds = result.kinds; s.stages = result.stages; this.rerereClear(s); await this.saveState(dir, s)
+      return log + 'Squash commit -- not updating HEAD\n' + (result.conflicts.length ? (await this.rerereRecord(dir)) + 'Automatic merge failed; fix conflicts and then commit the result.\n' : 'Automatic merge went well; stopped before committing as requested\n')
     }
     s.op = { kind: 'merge', msg, theirs, touched }
     s.conflicts = result.conflicts
     s.kinds = result.kinds; s.stages = result.stages
+    this.rerereClear(s)
     await this.saveState(dir, s)
-    if (result.conflicts.length) return log + 'Automatic merge failed; fix conflicts and then commit the result.\n'
+    if (result.conflicts.length) return log + (await this.rerereRecord(dir)) + 'Automatic merge failed; fix conflicts and then commit the result.\n'
     const me = await this.author(dir)
     await this.doCommit(dir, { message: msg, author: me, committer: me, parent: [ours!, theirs] })
     s.op = undefined; await this.saveState(dir, s)
@@ -2066,7 +2502,7 @@ export class Shell {
       fail(`error: no cherry-pick or revert in progress\nfatal: ${kind} failed`)
     if (p.has('--abort', '--quit')) {
       const files = this.opFiles(s)
-      s.op = undefined; s.conflicts = []; s.kinds = {}; s.stages = {}; await this.saveState(dir, s)
+      s.op = undefined; s.conflicts = []; s.kinds = {}; s.stages = {}; this.rerereClear(s); await this.saveState(dir, s)
       if (p.has('--abort')) await this.resetFiles(dir, files)
       return ''
     }
@@ -2108,9 +2544,10 @@ export class Shell {
       if (result.conflicts.length) {
         s.op = { kind, msg, current: oid, todo, touched }
         s.conflicts = result.conflicts; s.kinds = result.kinds; s.stages = result.stages
+        this.rerereClear(s)
         await this.saveState(dir, s)
         return out + `error: could not ${kind === 'revert' ? 'revert' : 'apply'} ${short(oid)}... ${subject}\n` +
-          hint(`After resolving the conflicts, mark them with\n"git add/rm <pathspec>", then run\n"git ${kind} --continue".\nYou can instead skip this commit with "git ${kind} --skip".\nTo abort and get back to the state before "git ${kind}",\nrun "git ${kind} --abort".`) + '\n'
+          hint(`After resolving the conflicts, mark them with\n"git add/rm <pathspec>", then run\n"git ${kind} --continue".\nYou can instead skip this commit with "git ${kind} --skip".\nTo abort and get back to the state before "git ${kind}",\nrun "git ${kind} --abort".`) + '\n' + (await this.rerereRecord(dir))
       }
       if (!touched.length) { out += `The previous ${kind} is now empty, skipping ${short(oid)}.\n`; continue }
       const me = await this.author(dir)
@@ -2139,7 +2576,7 @@ export class Shell {
     if (p.has('--abort', '--continue', '--skip', '--quit') && s.op?.kind !== 'rebase') fail('fatal: no rebase in progress')
     if (p.has('--abort')) {
       const { branch, orig } = s.op!
-      s.op = undefined; s.conflicts = []; s.kinds = {}; s.stages = {}; await this.saveState(dir, s)
+      s.op = undefined; s.conflicts = []; s.kinds = {}; s.stages = {}; this.rerereClear(s); await this.saveState(dir, s)
       await git.writeRef({ fs: this.fs, dir, ref: `refs/heads/${branch}`, value: orig!, force: true })
       await this.writeText(`${dir}/.git/HEAD`, `ref: refs/heads/${branch}\n`)
       await this.applyTree(dir, await this.treeFiles(dir, orig!))
@@ -2153,6 +2590,7 @@ export class Shell {
         s.conflicts = []; s.kinds = {}; s.stages = {}; await this.saveState(dir, s)
       } else {
         if (s.conflicts.length) fail(s.conflicts.map(c => `${c}: needs merge`).join('\n') + '\nYou must edit all merge conflicts and then\nmark them as resolved using git add')
+        out += await this.rerereResolve(dir, s)
         if ((await this.stagedFiles(dir)).length) {
           const me = await this.author(dir)
           const author = s.op!.current ? (await this.readCommit(dir, s.op!.current)).author : me
@@ -2192,6 +2630,7 @@ export class Shell {
       else todo.push(oid)
     }
     if (todo.length < mine.length) out += hint('use --reapply-cherry-picks to include skipped commits') + '\n'
+    await this.setOrigHead(dir, head)
     s.op = { kind: 'rebase', msg: '', branch: branch!, orig: head, onto, todo, done: [] }
     await this.saveState(dir, s)
     await git.writeRef({ fs: this.fs, dir, ref: 'HEAD', value: onto, force: true })
@@ -2215,11 +2654,12 @@ export class Shell {
       op.msg = c.message.trimEnd(); op.current = oid; op.touched = touched
       if (result.conflicts.length) {
         s.conflicts = result.conflicts; s.kinds = result.kinds; s.stages = result.stages
+        this.rerereClear(s)
         await this.saveState(dir, s)
         return result.log.map(l => (l.startsWith('CONFLICT') ? C.red(l) : l) + '\n').join('') +
           `error: could not apply ${short(oid)}... ${subject}\n` +
           hint(`Resolve all conflicts manually, mark them as resolved with\n"git add/rm <conflicted_files>", then run "git rebase --continue".\nYou can instead skip this commit: run "git rebase --skip".\nTo abort and get back to the state before "git rebase", run "git rebase --abort".`) +
-          `\nCould not apply ${short(oid)}... # ${subject}\n`
+          '\n' + (await this.rerereRecord(dir)) + `Could not apply ${short(oid)}... # ${subject}\n`
       }
       // a commit that changes nothing any more is dropped, like git does
       if (touched.length) {
@@ -2233,7 +2673,7 @@ export class Shell {
     const head = (await this.headOid(dir))!
     await git.writeRef({ fs: this.fs, dir, ref: `refs/heads/${op.branch}`, value: head, force: true })
     await this.writeText(`${dir}/.git/HEAD`, `ref: refs/heads/${op.branch}\n`)
-    s.op = undefined; s.conflicts = []; s.kinds = {}; s.stages = {}
+    s.op = undefined; s.conflicts = []; s.kinds = {}; s.stages = {}; this.rerereClear(s)
     s.reflog = (await this.state(dir)).reflog
     await this.saveState(dir, s)
     await this.logHead(dir, `rebase (finish): returning to refs/heads/${op.branch}`)
@@ -2487,6 +2927,9 @@ export class Shell {
 
   private async gPush(dir: string, args: string[]) {
     const p = parseArgs(args)
+    // --force-with-lease only overwrites the remote branch if it is still where
+    // our remote-tracking branch says it is (what we last fetched)
+    const lease = p.has('--force-with-lease') && !p.has('-f', '--force')
     const force = p.has('-f', '--force', '--force-with-lease')
     const branch = await this.branch(dir)
     let [remote, refspec] = p.pos
@@ -2536,6 +2979,14 @@ export class Shell {
       let remoteOid: string | null = null
       try { remoteOid = await git.resolveRef({ fs: this.fs, gitdir: rdir, ref: `refs/heads/${dst}` }) } catch {}
       if (remoteOid === local) continue
+      if (remoteOid && lease) {
+        const seenOid = await git.resolveRef({ fs: this.fs, dir, ref: `refs/remotes/${remote}/${dst}` }).catch(() => null)
+        if (seenOid !== remoteOid) {
+          lines.push(C.red(` ! [rejected]        ${src} -> ${dst} (stale info)`))
+          rejected = rejected ?? ''
+          continue
+        }
+      }
       if (remoteOid && !force) {
         // "fetch first" when we have never seen the remote's commit, else "non-fast-forward"
         const known = await git.readObject({ fs: this.fs, dir, oid: remoteOid }).then(() => true).catch(() => false)
@@ -2561,7 +3012,7 @@ export class Shell {
     }
     if (!lines.length) return [...out.slice(0, -1), 'Everything up-to-date'].join('\n') + '\n'
     out.push(...lines)
-    if (rejected) out.push(C.red(`error: failed to push some refs to '${url}'`), hint(rejected + "\nSee the 'Note about fast-forwards' in 'git push --help' for details."))
+    if (rejected !== null) out.push(C.red(`error: failed to push some refs to '${url}'`), ...(rejected ? [hint(rejected + "\nSee the 'Note about fast-forwards' in 'git push --help' for details.")] : []))
     return out.join('\n') + '\n'
   }
 
@@ -2708,13 +3159,401 @@ export class Shell {
     return out.join('\n') + (out.length ? '\n' : '')
   }
 
+  /* -------------------------------- rerere ------------------------------- */
+  // With rerere.enabled, git remembers how you resolved a conflict
+  // (.git/rr-cache/<id>/preimage and postimage) and resolves the same
+  // conflict for you the next time a merge, rebase or cherry-pick hits it.
+
+  private async rerereEnabled(dir: string) {
+    const v = (await this.getConfig(dir, 'rerere.enabled'))?.toLowerCase()
+    if (v !== undefined) return v === 'true' || v === 'yes' || v === 'on' || v === '1'
+    return this.isDir(dir + '/.git/rr-cache')
+  }
+
+  /** after a command stopped on conflicts: reuse a recorded resolution, or record the preimage */
+  private async rerereRecord(dir: string): Promise<string> {
+    if (!(await this.rerereEnabled(dir))) return ''
+    const s = await this.state(dir)
+    const auto = (await this.getConfig(dir, 'rerere.autoUpdate'))?.toLowerCase() === 'true'
+    s.rr = s.rr ?? {}; s.rrDone = s.rrDone ?? {}
+    let out = ''
+    for (const f of [...s.conflicts].sort()) {
+      if ((s.kinds?.[f] ?? 'UU') !== 'UU' && s.kinds?.[f] !== 'AA') continue
+      const text = await this.readText(dir + '/' + f).catch(() => null)
+      const n = text === null ? null : normalizeConflicts(text)
+      if (!n) continue
+      const cache = `${dir}/.git/rr-cache/${n.id}`
+      const post = await this.readText(cache + '/postimage').catch(() => null)
+      if (post !== null) {
+        const pre = await this.readText(cache + '/preimage').catch(() => n.normalized)
+        const m = merge3(pre, post, n.normalized, '', '')
+        if (m.conflict) continue
+        await this.writeText(dir + '/' + f, m.text)
+        s.rrDone[f] = n.id
+        delete s.rr[f]
+        if (auto) { await git.add({ fs: this.fs, dir, filepath: f }); this.resolved(s, f); out += `Staged '${f}' using previous resolution.\n` }
+        else out += `Resolved '${f}' using previous resolution.\n`
+        continue
+      }
+      await this.writeText(cache + '/preimage', n.normalized)
+      s.rr[f] = n.id
+      out += `Recorded preimage for '${f}'\n`
+    }
+    await this.saveState(dir, s)
+    return out
+  }
+
+  /** before a commit concludes a conflict: remember how each recorded conflict was resolved */
+  private async rerereResolve(dir: string, s: BossState): Promise<string> {
+    if (!s.rr || !Object.keys(s.rr).length || !(await this.rerereEnabled(dir))) return ''
+    let out = ''
+    for (const f of Object.keys(s.rr).sort()) {
+      const text = await this.readText(dir + '/' + f).catch(() => null)
+      if (text === null) { delete s.rr[f]; continue }
+      if (hasConflictMarkers(text)) continue
+      await this.writeText(`${dir}/.git/rr-cache/${s.rr[f]}/postimage`, text)
+      delete s.rr[f]
+      out += `Recorded resolution for '${f}'.\n`
+    }
+    await this.saveState(dir, s)
+    return out
+  }
+
+  /** a stopped operation ended (abort, skip, reset): its conflicts no longer wait for a resolution */
+  private rerereClear(s: BossState) { s.rr = {}; s.rrDone = {} }
+
+  private async gRerere(dir: string, args: string[]) {
+    const [sub, ...rest] = args
+    const s = await this.state(dir)
+    const waiting = Object.keys(s.rr ?? {}).sort()
+    if (!sub) return this.rerereResolve(dir, s)
+    if (sub === 'status' || sub === 'remaining') return [...new Set([...waiting, ...(sub === 'remaining' ? s.conflicts : [])])].sort().map(f => f + '\n').join('')
+    if (sub === 'diff') {
+      let out = ''
+      for (const f of waiting) {
+        const pre = await this.readText(`${dir}/.git/rr-cache/${s.rr![f]}/preimage`).catch(() => '')
+        const now = await this.readText(dir + '/' + f).catch(() => '')
+        if (pre === now) continue
+        out += C.bold(`--- a/${f}`) + '\n' + C.bold(`+++ b/${f}`) + '\n'
+        for (const l of unifiedHunks(pre, now)) out += (l.startsWith('@@') ? C.cyan(l) : l[0] === '+' ? C.green(l) : l[0] === '-' ? C.red(l) : l) + '\n'
+      }
+      return out
+    }
+    if (sub === 'forget') {
+      if (!rest.length) fail('usage: git rerere forget <pathspec>...')
+      let out = ''
+      s.rr = s.rr ?? {}; s.rrDone = s.rrDone ?? {}
+      for (const spec of rest) {
+        const f = this.rel(dir, spec)
+        const id = s.rr[f] ?? s.rrDone[f]
+        if (!id || !(await this.exists(`${dir}/.git/rr-cache/${id}/postimage`))) { out += `error: no remembered resolution for '${f}'\n`; continue }
+        await this.pfs.unlink(`${dir}/.git/rr-cache/${id}/postimage`)
+        s.rr[f] = id; delete s.rrDone[f]
+        out += `Updated preimage for '${f}'\nForgot resolution for '${f}'\n`
+      }
+      await this.saveState(dir, s)
+      return out
+    }
+    if (sub === 'clear') {
+      for (const f of waiting) await this.rmrf(`${dir}/.git/rr-cache/${s.rr![f]}`)
+      this.rerereClear(s); await this.saveState(dir, s)
+      return ''
+    }
+    if (sub === 'gc') return ''
+    return fail(`usage: git rerere [clear | forget <pathspec>... | diff | status | remaining | gc]`, 129)
+  }
+
+  /* -------------------------------- sparse checkout ---------------------- */
+  // Cone mode, like git's default: the files in the top folder, plus every
+  // folder that was listed (and the files directly inside its parents),
+  // stay in the working folder. The rest stays in the index and in every
+  // commit; it is just not written to disk.
+
+  /** the folders a sparse checkout keeps, or null when sparse checkout is off */
+  private async sparseDirs(dir: string): Promise<string[] | null> {
+    if ((await this.getConfig(dir, 'core.sparseCheckout'))?.toLowerCase() !== 'true') return null
+    return this.sparseFileDirs(dir)
+  }
+  /** the folders written in .git/info/sparse-checkout (cone mode) */
+  private async sparseFileDirs(dir: string): Promise<string[]> {
+    const lines = (await this.readText(dir + '/.git/info/sparse-checkout').catch(() => '')).split('\n').map(l => l.trim())
+    // a folder kept whole is a "/x/" line without a matching "!/x/*/" line
+    return lines.filter(l => /^\/.+\/$/.test(l) && !lines.includes('!' + l + '*/')).map(l => l.slice(1, -1)).sort()
+  }
+  private inCone(path: string, dirs: string[]) {
+    const parent = path.includes('/') ? path.slice(0, path.lastIndexOf('/')) : ''
+    return !parent || dirs.some(d => parent === d || parent.startsWith(d + '/') || d.startsWith(parent + '/'))
+  }
+  /** tracked files that a sparse checkout leaves out of the working folder */
+  private async sparseSkipped(dir: string): Promise<Set<string>> {
+    const dirs = await this.sparseDirs(dir)
+    const out = new Set<string>()
+    if (!dirs) return out
+    for (const f of await git.listFiles({ fs: this.fs, dir })) if (!this.inCone(f, dirs) && !(await this.exists(dir + '/' + f))) out.add(f)
+    return out
+  }
+  /** is this path left out by the sparse checkout and not on disk? then only the index gets it */
+  private async sparseLeftOut(dir: string, f: string) {
+    const dirs = await this.sparseDirs(dir)
+    return !!dirs && !this.inCone(f, dirs) && !(await this.exists(dir + '/' + f))
+  }
+  /** put a file's text in the index without writing it to the working folder */
+  private async stageText(dir: string, f: string, text: string) {
+    const oid = await git.writeBlob({ fs: this.fs, dir, blob: new TextEncoder().encode(text) })
+    await git.updateIndex({ fs: this.fs, dir, filepath: f, oid, add: true })
+  }
+  /** make the working folder match the sparse patterns (null: everything) */
+  private async applySparse(dir: string, dirs: string[] | null) {
+    const index = await this.indexFiles(dir)
+    const rows = new Map((await git.statusMatrix({ fs: this.fs, dir })).map(r => [r[0], r]))
+    const kept: string[] = []
+    for (const [f, text] of index) {
+      const inside = !dirs || this.inCone(f, dirs)
+      const full = dir + '/' + f
+      const there = await this.exists(full)
+      if (inside && !there) await this.writeText(full, text)
+      if (!inside && there) {
+        const r = rows.get(f)
+        // like git, a file with changes that are not committed stays where it is
+        if (r && r[2] === r[3] && (r[1] === r[3] || r[3] === 2)) await this.rmrf(full)
+        else kept.push(f)
+      }
+    }
+    await this.pruneEmptyDirs(dir)
+    return kept.length ? C.yellow(`warning: The following paths are not up to date and were left despite sparse patterns:\n${kept.map(f => '\t' + f).join('\n')}`) + '\n' : ''
+  }
+
+  private async gSparse(dir: string, args: string[]) {
+    const [sub, ...rest] = args
+    const usage = 'usage: git sparse-checkout (init | list | set | add | reapply | disable) [<options>]'
+    if (!sub) fail('error: need a subcommand\n' + usage, 129)
+    if (rest.includes('--no-cone')) fail(C.yellow('BossGit supports cone mode only (the default since Git 2.37):') + ' list folders, like\n  git sparse-checkout set src docs')
+    const current = await this.sparseDirs(dir)
+    // folder names as git keeps them: no ./ in front, no / at the end
+    const folders = async (names: string[]) => {
+      const tracked = new Set(await git.listFiles({ fs: this.fs, dir }))
+      const out: string[] = []
+      for (const n of names) {
+        const rel = this.rel(dir, n)
+        if (rel === '.') continue
+        if (tracked.has(rel)) fail(`fatal: '${n}' is not a directory; to treat it as a directory anyway, rerun with --skip-checks`)
+        out.push(rel)
+      }
+      return out
+    }
+    const write = async (dirs: string[]) => {
+      // drop folders that are inside another listed folder
+      const list = [...new Set(dirs)].sort().filter((d, _, all) => !all.some(o => o !== d && d.startsWith(o + '/')))
+      const parents = new Set<string>()
+      for (const d of list) { const parts = d.split('/'); for (let i = 1; i < parts.length; i++) parents.add(parts.slice(0, i).join('/')) }
+      const lines = ['/*', '!/*/', ...[...parents].sort().flatMap(p => [`/${p}/`, `!/${p}/*/`]), ...list.map(d => `/${d}/`)]
+      await this.writeText(dir + '/.git/info/sparse-checkout', lines.join('\n') + '\n')
+      await this.setWorktreeConfig(dir, { 'core.sparseCheckout': 'true', 'core.sparseCheckoutCone': 'true', 'index.sparse': 'false' })
+      return this.applySparse(dir, list)
+    }
+    const p = parseArgs(rest)
+    switch (sub) {
+      case 'init': return write(current ?? (await this.sparseFileDirs(dir)))
+      case 'set': return write(await folders(p.pos))
+      case 'add':
+        if (!current) fail('fatal: no sparse-checkout to add to')
+        return write([...current!, ...(await folders(p.pos))])
+      case 'reapply':
+        if (!current) fail('fatal: must be in a sparse-checkout to reapply sparsity patterns')
+        return this.applySparse(dir, current)
+      case 'list':
+        if (!current) fail('fatal: this worktree is not sparse')
+        return current!.map(d => d + '\n').join('')
+      case 'disable':
+        await this.setWorktreeConfig(dir, { 'core.sparseCheckout': 'false', 'core.sparseCheckoutCone': 'false', 'index.sparse': 'false' })
+        return this.applySparse(dir, null)
+    }
+    return fail(`error: unknown subcommand: \`${sub}'\n${usage}`, 129)
+  }
+
+  /* -------------------------------- worktrees ---------------------------- */
+  // A linked worktree is a second working folder for the same repository.
+  // Its .git is a file pointing to <main>/.git/worktrees/<name>, where it
+  // keeps its own HEAD and index; worktree-fs.ts sends everything else
+  // (objects, refs, config) to the shared .git.
+
+  /** every worktree of this repository: the main one first, then the linked ones by name */
+  async worktrees(dir: string) {
+    const common = await this.commonDir(dir)
+    type Wt = { path: string; gitdir: string; name?: string; head: string | null; branch?: string; prunable: boolean; locked: boolean }
+    const readHead = async (gitdir: string) => {
+      const text = (await this.readText(gitdir + '/HEAD').catch(() => '')).trim()
+      const m = text.match(/^ref: refs\/heads\/(.+)$/)
+      if (!m) return { head: /^[0-9a-f]{40}$/.test(text) ? text : null }
+      const head = await git.resolveRef({ fs: this.fs, gitdir: common, ref: `refs/heads/${m[1]}` }).catch(() => null)
+      return { head, branch: m[1] }
+    }
+    const list: Wt[] = [{ path: dirname(common), gitdir: common, ...(await readHead(common)), prunable: false, locked: false }]
+    const names = await this.pfs.readdir(common + '/worktrees').catch(() => [] as string[])
+    for (const name of [...names].sort()) {
+      const g = `${common}/worktrees/${name}`
+      const dotgit = (await this.readText(g + '/gitdir').catch(() => '')).trim()
+      if (!dotgit) continue
+      list.push({ path: dirname(dotgit), gitdir: g, name, ...(await readHead(g)), prunable: !(await this.exists(dotgit)), locked: await this.exists(g + '/locked') })
+    }
+    return list
+  }
+
+  /** the other worktree that has this branch checked out (or is rebasing it), if any */
+  private async branchUsedBy(dir: string, branch: string) {
+    for (const wt of await this.worktrees(dir)) {
+      if (wt.path === dir || wt.prunable) continue
+      if (wt.branch === branch) return wt.path
+      const op = JSON.parse(await this.readText(wt.gitdir + '/bossgit.json').catch(() => '{}')).op
+      if (op?.kind === 'rebase' && op.branch === branch) return wt.path
+    }
+    return undefined
+  }
+  private async refuseUsedBranch(dir: string, branch: string) {
+    const other = await this.branchUsedBy(dir, branch)
+    if (other) fail(`fatal: '${branch}' is already used by worktree at '${other}'`)
+  }
+
+  private async gWorktree(dir: string, args: string[]) {
+    const [sub, ...rest] = args
+    const usage = 'usage: git worktree add [-f] [--detach] [(-b | -B) <new-branch>] <path> [<commit-ish>]\n   or: git worktree list [--porcelain]\n   or: git worktree lock [--reason <string>] <worktree>\n   or: git worktree move <worktree> <new-path>\n   or: git worktree prune [-n] [-v]\n   or: git worktree remove [-f] <worktree>\n   or: git worktree unlock <worktree>'
+    const common = await this.commonDir(dir)
+    const find = async (arg: string) => {
+      const target = this.abs(arg)
+      const all = await this.worktrees(dir)
+      const wt = all.find(w => w.path === target) ?? all.find(w => w.name && w.name === arg)
+      if (!wt) fail(`fatal: '${arg}' is not a working tree`)
+      return { wt: wt!, main: wt === all[0] }
+    }
+    if (sub === 'add') {
+      const p = parseArgs(rest, ['-b', '-B', '--reason'])
+      const [path, commitish] = p.pos
+      if (!path) fail(usage)
+      const target = this.abs(path)
+      const branches = await git.listBranches({ fs: this.fs, dir })
+      const newBranch = p.get('-b', '-B')
+      let branch: string | undefined, oid: string, prep: string
+      if (newBranch) {
+        prep = `Preparing worktree (new branch '${newBranch}')\n`
+        if (branches.includes(newBranch) && !p.has('-B')) fail(prep + `fatal: a branch named '${newBranch}' already exists`)
+        if (!/^[A-Za-z0-9._\/-]+$/.test(newBranch) || newBranch.endsWith('/') || newBranch.includes('..')) fail(`fatal: '${newBranch}' is not a valid branch name`)
+        oid = await this.resolve(dir, commitish ?? 'HEAD').catch(() => fail(`fatal: invalid reference: ${commitish ?? 'HEAD'}`))
+        branch = newBranch
+      } else if (commitish && !p.has('--detach', '-d') && branches.includes(commitish)) {
+        branch = commitish
+        prep = `Preparing worktree (checking out '${branch}')\n`
+        oid = await this.resolve(dir, `refs/heads/${branch}`)
+      } else if (commitish || p.has('--detach', '-d')) {
+        oid = await this.resolve(dir, commitish ?? 'HEAD').catch(() => fail(`fatal: invalid reference: ${commitish ?? 'HEAD'}`))
+        prep = `Preparing worktree (detached HEAD ${short(oid)})\n`
+      } else {
+        // no branch named: use (or create) a branch named after the folder, like git
+        branch = basename(target)
+        if (branches.includes(branch)) { prep = `Preparing worktree (checking out '${branch}')\n`; oid = await this.resolve(dir, `refs/heads/${branch}`) }
+        else { prep = `Preparing worktree (new branch '${branch}')\n`; oid = await this.resolve(dir, 'HEAD').catch(() => fail('fatal: invalid reference: HEAD')) }
+      }
+      if (await this.exists(target) && (!(await this.isDir(target)) || (await this.pfs.readdir(target)).length)) fail(prep + `fatal: '${path}' already exists`)
+      if (branch && branches.includes(branch) && !p.has('-f', '--force')) {
+        const other = (await this.worktrees(dir)).find(w => w.branch === branch && !w.prunable)
+        if (other) fail(prep + `fatal: '${branch}' is already used by worktree at '${other.path}'`)
+      }
+      // the worktree's private folder: .git/worktrees/<name>, numbered if the name is taken
+      const base = basename(target).replace(/[^A-Za-z0-9._-]/g, '-') || 'worktree'
+      let name = base
+      for (let i = 1; await this.exists(`${common}/worktrees/${name}`); i++) name = base + i
+      const g = `${common}/worktrees/${name}`
+      await this.mkdirp(target)
+      await this.writeText(g + '/gitdir', target + '/.git\n')
+      await this.writeText(g + '/commondir', '../..\n')
+      if (branch && (newBranch || !branches.includes(branch))) await git.writeRef({ fs: this.fs, gitdir: common, ref: `refs/heads/${branch}`, value: oid!, force: true })
+      await this.writeText(g + '/HEAD', branch ? `ref: refs/heads/${branch}\n` : oid! + '\n')
+      await this.writeText(target + '/.git', `gitdir: ${g}\n`)
+      if (p.has('--lock')) await this.writeText(g + '/locked', (p.get('--reason') ?? '') + '\n')
+      // check out the files and fill the new worktree's own index
+      for (const [f, text] of await this.treeFiles(dir, oid!)) {
+        await this.writeText(target + '/' + f, text)
+        await git.add({ fs: this.fs, dir: target, filepath: f })
+      }
+      await this.saveState(target, { reflog: [{ oid: oid!, msg: 'reset: moving to HEAD' }, { oid: oid!, msg: '' }], stash: [], conflicts: [] })
+      return prep + `HEAD is now at ${short(oid!)} ${subjectOf((await this.readCommit(dir, oid!)).message)}\n`
+    }
+    if (sub === 'list') {
+      const all = await this.worktrees(dir)
+      if (rest.includes('--porcelain')) return all.map(w => [`worktree ${w.path}`, `HEAD ${w.head ?? '0'.repeat(40)}`, w.branch ? `branch refs/heads/${w.branch}` : 'detached', ...(w.locked ? ['locked'] : []), ...(w.prunable ? ['prunable gitdir file points to non-existent location'] : [])].join('\n') + '\n\n').join('')
+      const width = Math.max(...all.map(w => w.path.length))
+      return all.map(w => `${w.path.padEnd(width)} ${w.head ? C.yellow(short(w.head)) : '0000000'} ${w.branch ? `[${C.green(w.branch)}]` : '(detached HEAD)'}${w.locked ? ' locked' : ''}${w.prunable ? ' prunable' : ''}`).join('\n') + '\n'
+    }
+    if (sub === 'remove') {
+      const p = parseArgs(rest)
+      const arg = p.pos[0] ?? fail(usage)
+      const { wt, main } = await find(arg!)
+      if (main) fail(`fatal: '${arg}' is a main working tree`)
+      const forced = rest.filter(a => a === '-f' || a === '--force').length
+      if (wt.locked && forced < 2) fail(`fatal: cannot remove a locked working tree;\nuse 'remove -f -f' to override or unlock first`)
+      if (!forced && (await this.exists(wt.path))) {
+        const { entries, untracked, unmerged } = await this.statusData(wt.path)
+        if (entries.length || untracked.length || unmerged.length) fail(`fatal: '${arg}' contains modified or untracked files, use --force to delete it`)
+      }
+      await this.rmrf(wt.path)
+      await this.rmrf(wt.gitdir)
+      await this.dropEmptyWorktreesDir(common)
+      if (this.cwd === wt.path || this.cwd.startsWith(wt.path + '/')) this.cwd = dirname(wt.path)
+      return ''
+    }
+    if (sub === 'prune') {
+      const p = parseArgs(rest)
+      let out = ''
+      for (const wt of await this.worktrees(dir)) {
+        if (!wt.name || !wt.prunable || wt.locked) continue
+        if (p.has('-v', '--verbose', '-n', '--dry-run')) out += `Removing worktrees/${wt.name}: gitdir file points to non-existent location\n`
+        if (!p.has('-n', '--dry-run')) await this.rmrf(wt.gitdir)
+      }
+      await this.dropEmptyWorktreesDir(common)
+      return out
+    }
+    if (sub === 'lock' || sub === 'unlock') {
+      const p = parseArgs(rest, ['--reason'])
+      const arg = p.pos[0] ?? fail(usage)
+      const { wt, main } = await find(arg!)
+      if (main) fail('fatal: The main working tree cannot be locked or unlocked')
+      if (sub === 'lock') {
+        if (wt.locked) fail(`fatal: '${arg}' is already locked`)
+        await this.writeText(wt.gitdir + '/locked', (p.get('--reason') ?? '') + '\n')
+      } else {
+        if (!wt.locked) fail(`fatal: '${arg}' is not locked`)
+        await this.pfs.unlink(wt.gitdir + '/locked')
+      }
+      return ''
+    }
+    if (sub === 'move') {
+      const [from, to] = parseArgs(rest).pos
+      if (!from || !to) fail(usage)
+      const { wt, main } = await find(from)
+      if (main) fail(`fatal: '${from}' is a main working tree`)
+      if (wt.locked) fail(`fatal: cannot move a locked working tree;\nuse 'move -f -f' to override or unlock first`)
+      let target = this.abs(to)
+      if (await this.isDir(target)) target = target + '/' + basename(wt.path)
+      if (await this.exists(target)) fail(`fatal: '${to}' already exists`)
+      await this.copyTree(wt.path, target, false)
+      await this.rmrf(wt.path)
+      await this.writeText(wt.gitdir + '/gitdir', target + '/.git\n')
+      if (this.cwd === wt.path || this.cwd.startsWith(wt.path + '/')) this.cwd = target + this.cwd.slice(wt.path.length)
+      return ''
+    }
+    return fail(sub ? `error: unknown subcommand: \`${sub}'\n${usage}` : usage)
+  }
+  private async dropEmptyWorktreesDir(common: string) {
+    const left = await this.pfs.readdir(common + '/worktrees').catch(() => null)
+    if (left && !left.length) await this.pfs.rmdir(common + '/worktrees')
+  }
+
   private async gBisect(dir: string, args: string[]) {
     const [sub, ...revs] = args
     const s = await this.state(dir)
     const save = () => this.saveState(dir, s)
     if (sub === 'start') {
       if (!s.bisect) s.bisect = { orig: (await this.isDetached(dir)) ? (await this.headOid(dir))! : (await this.branch(dir))!, good: [] }
-      s.bisect.good = []; s.bisect.bad = undefined
+      s.bisect.good = []; s.bisect.bad = undefined; s.bisect.skip = []
       await save()
       const given = revs.filter(a => !a.startsWith('-'))
       if (!given.length) return "status: waiting for both 'good' and 'bad' commits\n"
@@ -2730,12 +3569,42 @@ export class Shell {
       return (await git.listBranches({ fs: this.fs, dir })).includes(b.orig) ? this.switchTo(dir, b.orig, false) : this.gSwitch(dir, ['--detach', b.orig])
     }
     const b = s.bisect ?? fail('You need to start by "git bisect start"')
-    if (sub === 'log') return ['git bisect start', b!.bad && `# bad: [${b!.bad}]\ngit bisect bad ${b!.bad}`, ...b!.good.map(g => `# good: [${g}]\ngit bisect good ${g}`)].filter(Boolean).join('\n') + '\n'
-    if (sub !== 'good' && sub !== 'bad' && sub !== 'new' && sub !== 'old') fail('usage: git bisect [start | good | bad | reset | log]')
-    const oid = await this.resolve(dir, revs[0] ?? 'HEAD')
-    if (sub === 'bad' || sub === 'new') b!.bad = oid; else b!.good.push(oid)
+    if (sub === 'log') return ['git bisect start', b!.bad && `# bad: [${b!.bad}]\ngit bisect bad ${b!.bad}`, ...b!.good.map(g => `# good: [${g}]\ngit bisect good ${g}`), ...(b!.skip ?? []).map(g => `# skip: [${g}]\ngit bisect skip ${g}`)].filter(Boolean).join('\n') + '\n'
+    if (sub === 'run') return this.bisectRun(dir, revs)
+    if (sub !== 'good' && sub !== 'bad' && sub !== 'new' && sub !== 'old' && sub !== 'skip') fail('usage: git bisect [start | good | bad | skip | run | reset | log]')
+    for (const rev of revs.length ? revs : ['HEAD']) {
+      const oid = await this.resolve(dir, rev)
+      if (sub === 'bad' || sub === 'new') b!.bad = oid
+      else if (sub === 'skip') b!.skip = [...new Set([...(b!.skip ?? []), oid])]
+      else b!.good.push(oid)
+    }
     await save()
     return this.bisectNext(dir, s)
+  }
+
+  /**
+   * git bisect run <cmd...>: test each commit with a command. Exit status 0
+   * means good, 125 means skip, 1 to 127 means bad, and 128 or more stops.
+   */
+  private async bisectRun(dir: string, cmd: string[]) {
+    if (!cmd.length) fail('bisect run failed: no command provided.')
+    const shown = cmd.map(a => `'${a.replace(/'/g, "'\\''")}'`).join(' ')
+    const first = await this.bisectNext(dir, await this.state(dir))
+    if (first.startsWith('status: ')) { this.cmdStatus = 1; return first }
+    if (/is the first '?bad'? commit/.test(stripAnsi(first))) return first + 'bisect found first bad commit\n'
+    let out = ''
+    for (let i = 0; i < 100; i++) {
+      out += `running ${shown}\n`
+      const r = await this.runCommand([...cmd], 1)
+      out += r.out
+      if (r.status < 0 || r.status >= 128) { this.cmdStatus = 127; return out + `error: bisect run failed: exit code ${r.status} from ${shown} is < 0 or >= 128\n` }
+      const step = await this.gBisect(dir, [r.status === 0 ? 'good' : r.status === 125 ? 'skip' : 'bad'])
+      out += step
+      const plain = stripAnsi(step)
+      if (/is the first '?bad'? commit/.test(plain)) return out + 'bisect found first bad commit\n'
+      if (/We cannot bisect more!/.test(plain)) { this.cmdStatus = 1; return out + 'error: bisect run cannot continue any more\n' }
+    }
+    return out
   }
 
   /** pick the next commit to test, the way git does: the one that splits the suspects most evenly */
@@ -2754,14 +3623,21 @@ export class Shell {
     }
     const inSet = new Set(suspects.map(x => x.oid))
     const all = suspects.length
+    const skipped = new Set(b.skip ?? [])
+    const testable = suspects.filter(x => x.oid !== b.bad && !skipped.has(x.oid))
+    if (!testable.length) {
+      // only skipped commits are left between good and bad: git cannot tell which one broke it
+      return "There are only 'skip'ped commits left to test.\nThe first bad commit could be any of:\n" + suspects.map(x => x.oid + '\n').join('') + 'We cannot bisect more!\n'
+    }
     // weight = how many suspects a commit reaches (itself included). Like git, take the
-    // oldest commit that is about half way; otherwise the one that splits best.
+    // oldest commit that is about half way, but never one at the very bottom of the
+    // suspects (git counts those first and does not check them); otherwise the one that splits best.
     const weights = new Map<string, number>()
     for (const x of suspects) weights.set(x.oid, (await this.commitsFrom(dir, [x.oid])).filter(y => inSet.has(y.oid)).length)
-    let best = [...suspects].reverse().find(x => Math.abs(2 * weights.get(x.oid)! - all) <= 1)
+    let best = [...testable].reverse().find(x => x.commit.parent.some(p => inSet.has(p)) && Math.abs(2 * weights.get(x.oid)! - all) <= 1)
     if (!best) {
       let bestDist = -1
-      for (const x of suspects) { const w = weights.get(x.oid)!, d = Math.min(w, all - w); if (d > bestDist) { best = x; bestDist = d } }
+      for (const x of testable) { const w = weights.get(x.oid)!, d = Math.min(w, all - w); if (d > bestDist) { best = x; bestDist = d } }
     }
     const bestReach = weights.get(best!.oid)!
     await this.gSwitch(dir, ['--detach', best!.oid])
@@ -2886,11 +3762,12 @@ export class Shell {
 }
 
 /** commands whose normal output -q hides */
-const QUIET = new Set(['init', 'commit', 'merge', 'switch', 'checkout', 'stash', 'pull', 'push', 'fetch', 'clone', 'rebase', 'reset', 'cherry-pick', 'revert', 'rm', 'branch', 'tag'])
+const QUIET = new Set(['worktree', 'init', 'commit', 'merge', 'switch', 'checkout', 'stash', 'pull', 'push', 'fetch', 'clone', 'rebase', 'reset', 'cherry-pick', 'revert', 'rm', 'branch', 'tag'])
 
 const HELP = `${C.bold('BossGit terminal')}
 Files:   pwd  ls [-a]  cd <dir>  mkdir <dir>  touch <file>  cat <file>
          echo "text" > file   echo "more" >> file   rm [-r]  mv  cp  tree [-a]
+Scripts: sh test.sh  ./test.sh  grep -q  test -f (or [ -f x ])  exit N  !  &&  ||  echo $?
 Git:     type ${C.cyan('git help')} for every Git command BossGit understands.
 Keys:    ↑ ↓ history,  Tab completes names,  Ctrl+L clears,  Ctrl+C cancels the line.
 `
@@ -2911,7 +3788,7 @@ ${C.bold('examine the history and state')}
    diff       Show changes (--staged for staged changes)
    blame      Show who last changed each line
    reflog     Show every place HEAD has been
-   bisect     Find the commit that broke something (start, good, bad, reset)
+   bisect     Find the commit that broke something (start, good, bad, skip, run, reset)
    ls-files   List the files Git is tracking
    clean      Delete untracked files (-n to preview, -f to do it)
 ${C.bold('grow, mark and tweak your history')}
@@ -2925,6 +3802,9 @@ ${C.bold('grow, mark and tweak your history')}
    revert     Make a new commit that undoes an old one
    cherry-pick  Copy a commit onto the current branch
    stash      Put changes aside (push, list, pop, apply, drop)
+   worktree   More working folders for one repository (add, list, remove, prune)
+   sparse-checkout  Keep only some folders on disk (set, add, list, disable)
+   rerere     Reuse recorded conflict fixes (needs rerere.enabled; status, diff, forget)
    tag        Create, list or delete tags (-a -m for annotated)
 ${C.bold('collaborate')}
    remote     Manage remotes (add, -v, remove, rename)

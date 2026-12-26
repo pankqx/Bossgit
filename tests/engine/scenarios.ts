@@ -201,3 +201,55 @@ scenarios.push(
   { name: 'switch -c with a start point', script: [...START, 'echo "2" >> a.txt', 'git commit -q -am "Two"', '= git switch -c old HEAD~1', '= git log --oneline', '= cat a.txt'] },
   { name: 'reset to a tag and to ORIG-like reflog', script: [...START, 'git tag start', 'echo "2" >> a.txt', 'git commit -q -am "Two"', 'echo "3" >> a.txt', 'git commit -q -am "Three"', '= git reset --hard start', '= git reflog -3', '= git reset --hard HEAD@{1}', '= git log --oneline'] },
 )
+
+// Fourth wave: the power tools of module 20 (worktrees, sparse checkout,
+// rerere) and the detective tools of module 18 (bisect run, log -L).
+const WT = [...START, 'git worktree add -q ../hotfix']
+scenarios.push(
+  { name: 'worktree add, list and commit in the linked folder', repos: ['project', 'hotfix'], script: [...START, '~ git worktree add ../hotfix', '= git worktree list', '= cat ../hotfix/a.txt', 'cd ../hotfix', '= git status', 'echo "fix" > fix.txt', 'git add fix.txt', '= git status --short', 'git commit -q -m "Fix"', '@state', '= git log --oneline', 'cd ../project', '= git status', '= git branch', '= git log --oneline --all'] },
+  { name: 'worktree add -b from a start point, and a detached one', repos: ['project', 'urgent', 'look'], script: [...START, 'echo "2" >> a.txt', 'git commit -q -am "Two"', '~ git worktree add -b fix/urgent ../urgent HEAD~1', '~ git worktree add --detach ../look', '= git worktree list', '= git branch'] },
+  { name: 'worktree add checks out an existing branch', repos: ['project', 'feature'], script: [...SPLIT, '~ git worktree add ../feature', '= cat ../feature/f.txt', '~ git worktree add ../other feature', '~ git worktree add ../hotfix', '~ git worktree add ../hotfix', '~ git worktree add -b feature ../x'] },
+  { name: 'a branch checked out in another worktree is locked', repos: ['project', 'hotfix'], script: [...WT, '~ git switch hotfix', '~ git checkout hotfix', '~ git branch -d hotfix', '~ git branch -D hotfix', '~ git branch -f hotfix HEAD', 'cd ../hotfix', '~ git switch main', '= git switch -c other', '= git branch', '@state'] },
+  { name: 'worktree remove refuses changes, prune cleans a deleted folder', repos: ['project', 'hotfix', 'spare'], script: [...WT, 'git worktree add -q ../spare', 'echo "wip" >> ../hotfix/a.txt', '~ git worktree remove ../hotfix', '~ git worktree remove ../project', 'git worktree remove --force ../hotfix', 'rm -rf ../spare', '= git worktree list', '= git worktree prune -v', '= git worktree list', '= git branch'] },
+  { name: 'worktrees share branches and commits', repos: ['project', 'hotfix'], script: [...WT, 'cd ../hotfix', 'echo "hot" > hot.txt', 'git add hot.txt', 'git commit -q -m "Hot fix"', 'cd ../project', 'git merge -q hotfix', '= git log --oneline', 'git branch -m hotfix done', 'cd ../hotfix', '= git status', 'echo "2" >> a.txt', '= git commit -q -am "More"', 'cd ../project', '= git log --oneline done'] },
+)
+
+// six commits; "Bug" (the fourth) adds the word bug to a.txt
+const BUGGY = [...START, 'echo "2" >> a.txt', 'git commit -q -am "Two"', 'echo "3" >> a.txt', 'git commit -q -am "Three"', 'echo "bug" >> a.txt', 'git commit -q -am "Bug"', 'echo "5" >> a.txt', 'git commit -q -am "Five"', 'echo "6" >> a.txt', 'git commit -q -am "Six"']
+scenarios.push(
+  { name: 'bisect run with a test script', script: [...BUGGY, "printf '#!/bin/sh\\n! grep -q bug a.txt\\n' > ../test.sh", '~ git bisect start HEAD HEAD~5', '~ git bisect run sh ../test.sh', '@state', '= git status', 'git tag culprit refs/bisect/bad', 'git bisect reset', '@state'] },
+  { name: 'bisect run with a one-line command', script: [...BUGGY, 'git bisect start', 'git bisect bad', 'git bisect good HEAD~5', '~ git bisect run sh -c "! grep -q bug a.txt"', '@state', 'git bisect reset'] },
+  { name: 'bisect run stops on exit code 128 or more', script: [...BUGGY, 'git bisect start HEAD HEAD~5', '~ git bisect run sh -c "exit 129"', '@state', '~ git bisect reset'] },
+  { name: 'bisect run before start, and with an executable script', script: [...BUGGY, "printf 'grep -q bug a.txt && exit 1\\nexit 0\\n' > ../check.sh", 'chmod +x ../check.sh', 'git bisect start HEAD HEAD~5', '~ git bisect run ../check.sh', '@state'] },
+  { name: 'shell exit codes for test scripts', script: [...START, '= grep -q one a.txt; echo $?', '= grep -q two a.txt; echo $?', '= ! grep -q two a.txt; echo $?', '= test -f a.txt && echo yes', '= [ -f b.txt ] || echo no', '= grep one a.txt', '= grep -c e a.txt', '= sh -c "exit 3"; echo $?', '= false || echo saved', '= true && echo fine', '= echo "a\\tb" "c\\"d"', "= printf 'x\\ny %s\\n' z"] },
+)
+
+// a small monorepo: files in the top folder, src (with a sub folder), docs and tests
+const MONO = ['git init -q project', 'cd project', 'mkdir -p src/lib docs tests', 'echo "r" > readme.md', 'echo "s" > src/s.txt', 'echo "l" > src/lib/l.txt', 'echo "d" > docs/d.txt', 'echo "t" > tests/t.txt', 'git add .', 'git commit -q -m "First"']
+scenarios.push(
+  { name: 'sparse-checkout set, add, list and disable', script: [...MONO, '~ git sparse-checkout list', '~ git sparse-checkout add docs', 'git sparse-checkout set src', '@state', '= git sparse-checkout list', '= cat .git/info/sparse-checkout', '= git status', '= git config core.sparseCheckout', 'git sparse-checkout add docs', '@state', '= git sparse-checkout list', '= git ls-files -t', 'git sparse-checkout set src/lib', '@state', '= cat .git/info/sparse-checkout', '= git sparse-checkout list', 'git sparse-checkout disable', '@state', '= git status', '= git config core.sparseCheckout'] },
+  { name: 'sparse-checkout init --cone keeps only the top folder', script: [...MONO, 'git sparse-checkout init --cone', '@state', '= cat .git/info/sparse-checkout', '= git status', '~ git sparse-checkout set readme.md', 'git sparse-checkout set ./docs/', '= git sparse-checkout list', '@state'] },
+  { name: 'work inside a sparse checkout: commit, switch and merge', script: [...MONO, 'git switch -q -c tests-work', 'echo "t2" >> tests/t.txt', 'git commit -q -am "More tests"', 'git switch -q main', 'git sparse-checkout set src', 'git switch -q -c feature', 'echo "s2" >> src/s.txt', 'echo "n" > src/new.txt', 'git add .', '= git status --short', 'git commit -q -m "Src work"', '@state', 'git switch -q main', '@state', 'git merge -q --no-edit tests-work', '@state', 'git merge -q --no-edit feature', '@state', '= git status', '= git diff', '= git log --oneline --graph'] },
+  { name: 'sparse checkout with reset --hard and rebase', script: [...MONO, 'git switch -q -c side', 'echo "t2" >> tests/t.txt', 'git commit -q -am "Tests"', 'git switch -q main', 'echo "s2" >> src/s.txt', 'git commit -q -am "Src"', 'git sparse-checkout set src', 'git switch -q side', '@state', 'git rebase -q main', '@state', 'git reset -q --hard HEAD~1', '@state', 'git sparse-checkout reapply', '@state'] },
+)
+
+// FORK with rerere on, and one merge conflict already resolved and committed (so it is recorded)
+const RERERE = [...FORK, 'git config rerere.enabled true', 'git merge feature', 'echo "both" > a.txt', 'git add a.txt', 'git commit -q', 'git reset -q --hard HEAD~1']
+scenarios.push(
+  { name: 'rerere records a resolution and reuses it in the next merge', script: [...FORK, 'git config rerere.enabled true', '= git merge feature', '= git rerere status', '= git rerere diff', 'echo "both" > a.txt', '= git rerere diff', 'git add a.txt', '= git commit', 'git reset -q --hard HEAD~1', '= git merge feature', '= cat a.txt', '@state', '= git status --short', '= git rerere status', 'git add a.txt', 'git commit -q', '@state'] },
+  { name: 'rerere reuses a resolution in rebase and cherry-pick', script: [...RERERE, 'git cherry-pick feature', '= cat a.txt', '@state', 'git cherry-pick --abort', 'git switch -q feature', '~ git rebase main', '= cat a.txt', '@state', 'git add a.txt', 'git rebase --continue', '@state'] },
+  { name: 'rerere off by default, autoUpdate stages, forget', script: [...FORK, 'git merge feature', '= git rerere status', 'git merge --abort', 'git config rerere.enabled true', 'git config rerere.autoUpdate true', 'git merge feature', 'echo "both" > a.txt', 'git add a.txt', 'git commit -q', 'git reset -q --hard HEAD~1', '= git merge feature', '@state', '= git status --short', '= git rerere forget a.txt', '= git rerere status', '= git commit', '@state'] },
+)
+
+// small ones: show --stat, branch --list, update-ref and its reflog, log -L
+const LINES = ['git init -q project', 'cd project', "printf 'a\\nb\\nc\\nd\\ne\\n' > f.txt", 'echo "x" > o.txt', 'git add .', 'git commit -q -m "One"', "printf 'a\\nB\\nc\\nd\\ne\\n' > f.txt", 'git commit -q -am "Two"', 'echo "y" >> o.txt', 'git commit -q -am "Other"', "printf 'a\\nB\\nc\\nD\\ne\\nf\\n' > f.txt", 'git commit -q -am "Three"', "printf 'z\\na\\nB\\nC\\nD\\ne\\nf\\n' > f.txt", 'git commit -q -am "Four"']
+scenarios.push(
+  { name: 'show --stat and branch --list with a pattern', script: [...SPLIT, '= git show --stat', '= git show --stat feature', 'git branch fix/a', 'git branch fix/b', '= git branch --list "fix/*"', '= git branch --list "m*" "f*"', '= git branch -l "nope*"', '= git branch --list'] },
+  { name: 'update-ref moves a branch and writes the reflog', script: [...START, 'echo "2" >> a.txt', 'git commit -q -am "Two"', 'git update-ref refs/heads/main HEAD~1', '@state', 'git update-ref -m "move back" refs/heads/main HEAD@{1}', '@state', '= git log --oneline', 'git update-ref refs/heads/side HEAD~1', '= git branch', 'git update-ref -d refs/heads/side', '= git branch'], finally: ['git reflog -3'] },
+  { name: 'ORIG_HEAD after reset, merge and rebase', script: [...SPLIT, 'git reset -q --hard HEAD~1', '= git rev-parse ORIG_HEAD', 'git reset -q --hard ORIG_HEAD', '= git log --oneline', 'git merge -q --no-edit feature', '= git log --oneline -1 ORIG_HEAD', 'git reset -q --hard ORIG_HEAD', '@state', 'git switch -q feature', 'git rebase -q main', '= git log --oneline -1 ORIG_HEAD'] },
+  { name: 'force-with-lease refuses to overwrite work it has not seen', repos: ['project', 'other'], script: [...REMOTE, 'cd ..', 'git clone -q https://github.com/me/proj other', 'cd other', 'echo "sam" > sam.txt', 'git add sam.txt', 'git commit -q -m "Sam"', 'git push -q', 'cd ../project', 'git commit -q --amend -m "Rewritten"', '~ git push --force-with-lease', '@state', 'git fetch -q', 'git push -q --force-with-lease', '@state'] },
+  { name: 'log -L follows a range of lines back', script: [...LINES, '= git log -L 3,4:f.txt', '= git log --oneline -L 1,2:f.txt', '= git log --oneline -L 2,2:f.txt', '= git log --oneline -L 2,+2:f.txt', '= git log --oneline -L 6:f.txt', '~ git log -L 9,10:f.txt'] },
+)
+scenarios.push(
+  { name: 'the stash is shared by all worktrees', repos: ['project', 'hotfix'], script: [...WT, 'echo "wip" >> a.txt', 'git stash -q', 'cd ../hotfix', '= git stash list', 'git stash pop -q', '@state', '= git status --short', 'cd ../project', '= git stash list'] },
+)
