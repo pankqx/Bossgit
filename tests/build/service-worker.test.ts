@@ -34,6 +34,8 @@ describe('offline mode', () => {
     expect(src).toContain("const CACHE = 'bossgit-abc123'")
     expect(JSON.parse(src.match(/const FILES = (.*)/)![1])).toEqual(files)
     for (const ev of ['install', 'activate', 'fetch']) expect(src).toContain(`addEventListener('${ev}'`)
+    // the page is checked with the server every time, so updates show at once
+    expect(src).toContain("fetch(req, { cache: 'no-cache' })")
     // it must be valid JavaScript
     expect(() => new Function(src)).not.toThrow()
   })
