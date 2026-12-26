@@ -1767,7 +1767,7 @@ export class Shell {
         const diff = [C.bold(`diff --git a/${file} b/${file}`), ...index, C.bold(prevText === undefined ? '--- /dev/null' : `--- a/${file}`), C.bold(`+++ b/${file}`),
           C.cyan(`@@ -${oldStart},${oldLines.length} +${lo + 1},${hi - lo + 1} @@`),
           ...shown.map(x => x.op.op === '+' ? C.green('+' + x.op.text) : x.op.op === '-' ? C.red('-' + x.op.text) : ' ' + x.op.text)].join('\n') + '\n'
-        parts.push(head + '\n' + diff)
+        parts.push(head + (oneline ? '' : '\n') + diff)
       }
       if (!oldLines.length || prevText === undefined) break
       lo = oldLines[0].i; hi = oldLines[oldLines.length - 1].i
