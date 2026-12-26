@@ -1737,7 +1737,8 @@ export class Shell {
     while (commit) {
       const c = await this.readCommit(dir, commit)
       const parent = c.parent[0] ?? null
-      const cur = splitLines((await this.treeFiles(dir, commit)).get(file) ?? '')
+      const curText = (await this.treeFiles(dir, commit)).get(file) ?? ''
+      const cur = splitLines(curText)
       const prevText = (await this.treeFiles(dir, parent)).get(file)
       const prev = splitLines(prevText ?? '')
       const ops = diffLines(prev, cur)
@@ -1761,7 +1762,9 @@ export class Shell {
       if (changed) {
         const oldStart = oldLines.length ? oldLines[0].i + 1 : 0
         const head = await this.formatLog(dir, [{ oid: commit, commit: c }], p)
-        const diff = [C.bold(`diff --git a/${file} b/${file}`), C.bold(prevText === undefined ? '--- /dev/null' : `--- a/${file}`), C.bold(`+++ b/${file}`),
+        const blobId = async (t: string) => short((await git.hashBlob({ object: new TextEncoder().encode(t) })).oid)
+        const index = prevText === undefined ? [C.bold('new file mode 100644'), C.bold(`index 0000000..${await blobId(curText)}`)] : [C.bold(`index ${await blobId(prevText)}..${await blobId(curText)} 100644`)]
+        const diff = [C.bold(`diff --git a/${file} b/${file}`), ...index, C.bold(prevText === undefined ? '--- /dev/null' : `--- a/${file}`), C.bold(`+++ b/${file}`),
           C.cyan(`@@ -${oldStart},${oldLines.length} +${lo + 1},${hi - lo + 1} @@`),
           ...shown.map(x => x.op.op === '+' ? C.green('+' + x.op.text) : x.op.op === '-' ? C.red('-' + x.op.text) : ' ' + x.op.text)].join('\n') + '\n'
         parts.push(head + '\n' + diff)
@@ -3478,7 +3481,7 @@ export class Shell {
       const all = await this.worktrees(dir)
       if (rest.includes('--porcelain')) return all.map(w => [`worktree ${w.path}`, `HEAD ${w.head ?? '0'.repeat(40)}`, w.branch ? `branch refs/heads/${w.branch}` : 'detached', ...(w.locked ? ['locked'] : []), ...(w.prunable ? ['prunable gitdir file points to non-existent location'] : [])].join('\n') + '\n\n').join('')
       const width = Math.max(...all.map(w => w.path.length))
-      return all.map(w => `${w.path.padEnd(width + 1)} ${w.head ? C.yellow(short(w.head)) : '0000000'} ${w.branch ? `[${C.green(w.branch)}]` : '(detached HEAD)'}${w.locked ? ' locked' : ''}${w.prunable ? ' prunable' : ''}`).join('\n') + '\n'
+      return all.map(w => `${w.path.padEnd(width)} ${w.head ? C.yellow(short(w.head)) : '0000000'} ${w.branch ? `[${C.green(w.branch)}]` : '(detached HEAD)'}${w.locked ? ' locked' : ''}${w.prunable ? ' prunable' : ''}`).join('\n') + '\n'
     }
     if (sub === 'remove') {
       const p = parseArgs(rest)
