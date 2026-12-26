@@ -87,10 +87,26 @@ export default function GitGraph({ snap, compact = false, asText = false }: { sn
     </ol>
   )
   if (asText) return list
+  // long branch names (or several on one commit) must not be cut off at the edges
+  const room = useMemo(() => {
+    let left = 0, right = 0, top = 0
+    for (const nd of nodes) {
+      const tags = labels.get(nd.oid) ?? []
+      tags.forEach((t, i) => {
+        const half = labelWidth(t.text, t.kind) / 2
+        left = Math.max(left, half - nd.x + 4)
+        right = Math.max(right, nd.x + half + 4 - width)
+        top = Math.max(top, 20 + i * 19 + 10 - nd.y)
+      })
+    }
+    return { left: Math.ceil(left), right: Math.ceil(right), top: Math.ceil(top) }
+  }, [nodes, labels, width])
+
   return (
     <div ref={scroller} className="overflow-x-auto overflow-y-hidden" style={{ maxHeight: compact ? 220 : 360 }}>
       {list}
-      <svg width={width} height={height} aria-hidden="true" className="block">
+      <svg width={width + room.left + room.right} height={height + room.top} aria-hidden="true" className="block">
+        <g transform={`translate(${room.left},${room.top})`}>
         <g fill="none" strokeWidth={2.5} strokeLinecap="round">
           <AnimatePresence>
             {edges.map(e => (
@@ -113,13 +129,16 @@ export default function GitGraph({ snap, compact = false, asText = false }: { sn
             )
           })}
         </AnimatePresence>
+        </g>
       </svg>
     </div>
   )
 }
 
+const labelWidth = (text: string, kind: string) => text.length * 6.6 + (kind === 'head' ? 22 : 14)
+
 function Label({ x, y, text, kind }: { x: number; y: number; text: string; kind: 'branch' | 'head' | 'remote' | 'tag' }) {
-  const w = text.length * 6.6 + (kind === 'head' ? 22 : 14)
+  const w = labelWidth(text, kind)
   const fill = kind === 'head' ? 'var(--signal)' : kind === 'branch' ? 'var(--ink)' : 'var(--paper)'
   const stroke = kind === 'remote' ? 'var(--slate)' : kind === 'tag' ? 'var(--ochre)' : 'none'
   const color = kind === 'head' || kind === 'branch' ? 'var(--paper)' : kind === 'remote' ? 'var(--slate)' : 'var(--ochre)'

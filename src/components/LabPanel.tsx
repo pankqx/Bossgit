@@ -71,12 +71,15 @@ export default function LabPanel({ lab, onReset, height = 300, welcome, suggesti
       </div>
       {snap?.repo && <Areas snap={snap} />}
       <div className="relative">
-        <Terminal lab={lab} height={height} welcome={welcome} />
         {onReset && (
-          <button onClick={onReset} className="absolute top-2 right-3 z-10 text-[11px] font-mono px-2 py-1 rounded-md text-[#b5aca1] hover:text-white hover:bg-white/10 transition">
-            reset lab
-          </button>
+          // its own row above the terminal, so it never covers a long command
+          <div className="flex justify-end rounded-t-xl -mb-3 pb-3" style={{ background: '#0e1a2e' }}>
+            <button onClick={onReset} className="m-1 text-[11px] font-mono px-2 py-1 rounded-md text-[#b5aca1] hover:text-white hover:bg-white/10 transition">
+              reset lab
+            </button>
+          </div>
         )}
+        <Terminal lab={lab} height={height} welcome={welcome} />
       </div>
       <CommandBar lab={lab} suggestions={suggestions} />
     </div>
