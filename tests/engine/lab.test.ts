@@ -30,4 +30,21 @@ describe('lesson labs', () => {
     expect(lab.shell.cwd).toBe('/home/learner/app')
     expect(await lab.shell.run('ls')).not.toContain('junk.txt')
   })
+
+  it('worktrees, sparse checkout and scripts work on the browser disk (LightningFS) too', async () => {
+    const { Lab } = await import('../../src/engine/lab')
+    const lab = new Lab('lesson', ['mkdir shop && cd shop && git init -q && mkdir docs && echo "hi" > a.txt && echo "d" > docs/d.txt && git add . && git commit -q -m "Start"'])
+    await lab.ready
+    const sh = lab.shell
+    expect(await sh.run('git worktree add ../review')).toContain('HEAD is now at')
+    await sh.run('cd ../review && echo "fix" > fix.txt && git add fix.txt && git commit -q -m "Fix"')
+    expect(await sh.run('git status')).toContain('On branch review')
+    await sh.run('cd ../shop')
+    expect(await sh.run('git log --oneline review')).toContain('Fix')
+    expect(await sh.run('git switch review')).toContain("is already used by worktree at '/home/learner/review'")
+    await sh.run('git sparse-checkout set nothing')
+    expect(await sh.exists('/home/learner/shop/docs')).toBe(false)
+    expect(await sh.run('git status --short')).toBe('')
+    expect(await sh.run('grep -q hi a.txt && echo found')).toBe('found\n')
+  })
 })

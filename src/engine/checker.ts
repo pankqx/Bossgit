@@ -119,6 +119,17 @@ export async function runChecks(shell: Shell, checks: string[]): Promise<CheckRe
           const [a, b] = rest
           ok = (await shell.resolve(dir!, a)) === (await shell.resolve(dir!, b)); label = `${a} and ${b} point at the same commit`; break
         }
+        case 'worktree': case 'noworktree': {
+          // worktree <path> [<branch>]: the repository has a linked worktree there (on that branch)
+          const [path, branch] = rest
+          const target = shell.abs(path)
+          const wt = dir ? (await shell.worktrees(dir)).slice(1).find(w => w.path === target) : undefined
+          if (kind === 'worktree') {
+            ok = !!wt && !wt.prunable && (!branch || wt.branch === branch)
+            label = branch ? `A worktree at ${path} has ${branch} checked out` : `A worktree at ${path} exists`
+          } else { ok = !wt; label = `Git no longer lists a worktree at ${path}` }
+          break
+        }
         case 'run': {
           // run <command> => <text the output must contain>
           const [cmd, expect] = arg.split('=>').map(s => s.trim())

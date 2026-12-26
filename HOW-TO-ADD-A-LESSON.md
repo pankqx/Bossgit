@@ -150,6 +150,8 @@ Each `check:` line is one thing that must be true. File paths are relative to th
 | `run COMMAND => TEXT` | running COMMAND prints TEXT |
 | `branchlacks BRANCH FILE` | FILE is **not** in the newest commit of BRANCH (BRANCH can also be `HEAD~1`) |
 | `neverin FILE` | FILE is not in any commit of the current history |
+| `worktree PATH [BRANCH]` | the repository has a linked worktree at PATH (with BRANCH checked out) |
+| `noworktree PATH` | Git no longer lists a worktree at PATH (it was removed or pruned) |
 
 ## The answer: `solve:` lines
 

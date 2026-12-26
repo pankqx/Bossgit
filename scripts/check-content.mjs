@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 
 const root = 'content'
-const CHECKS = ['repo', 'norepo', 'cwd', 'branch', 'nobranch', 'head', 'detached', 'attached', 'commits', 'exactcommits', 'clean', 'staged', 'notstaged', 'modified', 'untracked', 'tracked', 'nottracked', 'branchhas', 'file', 'nofile', 'dir', 'contains', 'lacks', 'message', 'tag', 'merged', 'parents', 'linear', 'nooperation', 'stash', 'remote', 'pushed', 'config', 'same', 'run', 'branchlacks', 'neverin']
+const CHECKS = ['repo', 'norepo', 'cwd', 'branch', 'nobranch', 'head', 'detached', 'attached', 'commits', 'exactcommits', 'clean', 'staged', 'notstaged', 'modified', 'untracked', 'tracked', 'nottracked', 'branchhas', 'file', 'nofile', 'dir', 'contains', 'lacks', 'message', 'tag', 'merged', 'parents', 'linear', 'nooperation', 'stash', 'remote', 'pushed', 'config', 'same', 'run', 'branchlacks', 'neverin', 'worktree', 'noworktree']
 const problems = []
 let lessons = 0
 
