@@ -68,14 +68,38 @@ export function wrapFs(fs: AnyFs): AnyFs {
     if (p.endsWith('/.git')) links.clear()
   }
 
+  // "Racy git": isomorphic-git decides a file is unchanged when its size and
+  // its modified time, to the second, match the index. Setup lines and
+  // pasted scripts write many files in the same second, so a change of the
+  // same size (port=3000 to port=8080) could be missed. Every write of a
+  // working file gets its own second here, so a change is always seen.
+  const stamps = new Map<string, number>()
+  let clock = 0
+  const working = (p: string) => !p.includes('/.git/') && !p.endsWith('/.git')
+  const stamp = (p: string) => { clock = Math.max(Date.now(), clock + 1000); stamps.set(p, clock) }
+  const stamped = (p: string, st: any) => {
+    const t = stamps.get(p)
+    if (t === undefined || !st) return st
+    const o = Object.create(st)
+    for (const k of ['mtimeMs', 'ctimeMs']) o[k] = t
+    for (const k of ['mtime', 'ctime']) o[k] = new Date(t)
+    return o
+  }
+
   const promises: Record<string, any> = {
     readFile: async (p: string, ...a: any[]) => (raw.readFile as any)(await map(p), ...a),
-    writeFile: async (p: string, ...a: any[]) => { forget(p); return (raw.writeFile as any)(await map(p), ...a) },
+    writeFile: async (p: string, ...a: any[]) => {
+      forget(p)
+      const mp = await map(p)
+      const r = await (raw.writeFile as any)(mp, ...a)
+      if (typeof mp === 'string' && working(mp)) stamp(mp)
+      return r
+    },
     mkdir: async (p: string, ...a: any[]) => { forget(p); return (raw.mkdir as any)(await map(p), ...a) },
     rmdir: async (p: string, ...a: any[]) => { forget(p); return (raw.rmdir as any)(await map(p), ...a) },
-    unlink: async (p: string, ...a: any[]) => { forget(p); return (raw.unlink as any)(await map(p), ...a) },
-    stat: async (p: string, ...a: any[]) => (raw.stat as any)(await map(p), ...a),
-    lstat: async (p: string, ...a: any[]) => (raw.lstat as any)(await map(p), ...a),
+    unlink: async (p: string, ...a: any[]) => { forget(p); const mp = await map(p); stamps.delete(mp); return (raw.unlink as any)(mp, ...a) },
+    stat: async (p: string, ...a: any[]) => { const mp = await map(p); return stamped(mp, await (raw.stat as any)(mp, ...a)) },
+    lstat: async (p: string, ...a: any[]) => { const mp = await map(p); return stamped(mp, await (raw.lstat as any)(mp, ...a)) },
     readdir: async (p: string, ...a: any[]) => (raw.readdir as any)(await map(p), ...a),
     readlink: async (p: string, ...a: any[]) => (raw as any).readlink(await map(p), ...a),
     symlink: async (target: string, p: string, ...a: any[]) => { forget(p); return (raw as any).symlink(target, await map(p), ...a) },
