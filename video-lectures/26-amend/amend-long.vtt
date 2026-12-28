@@ -1,0 +1,270 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.221
+You just committed, and then you see it.
+
+2
+00:00:02.601 --> 00:00:04.122
+A typo in the message.
+
+3
+00:00:04.502 --> 00:00:06.214
+Or a file you forgot to add.
+
+4
+00:00:06.594 --> 00:00:08.738
+You don't need a second commit to fix it.
+
+5
+00:00:09.118 --> 00:00:10.640
+You can fix the last one.
+
+6
+00:00:11.790 --> 00:00:16.184
+Welcome to BossGit, where you learn Git from zero to advanced, for free.
+
+7
+00:00:16.564 --> 00:00:18.349
+All the links are in the description.
+
+8
+00:00:19.599 --> 00:00:23.324
+Every lesson on BossGit comes with a real Git lab, right
+
+9
+00:00:23.324 --> 00:00:26.783
+beside it, so you can try each command as you learn.
+
+10
+00:00:28.133 --> 00:00:31.666
+In this video: Fix the last commit with --amend.
+
+11
+00:00:32.046 --> 00:00:33.564
+Here is what you will learn.
+
+12
+00:00:34.414 --> 00:00:36.064
+How to fix a commit message.
+
+13
+00:00:36.444 --> 00:00:38.034
+How to add a forgotten file.
+
+14
+00:00:38.414 --> 00:00:39.785
+What amend really does.
+
+15
+00:00:40.165 --> 00:00:41.615
+And when you must not amend.
+
+16
+00:00:43.065 --> 00:00:44.319
+Here is your history.
+
+17
+00:00:44.699 --> 00:00:46.207
+You just made commit C.
+
+18
+00:00:46.587 --> 00:00:47.821
+But look at the message.
+
+19
+00:00:48.201 --> 00:00:49.671
+Login is spelled wrong.
+
+20
+00:00:50.521 --> 00:00:54.273
+Run git commit with the amend flag, and give the right message.
+
+21
+00:00:55.123 --> 00:00:56.516
+The message is fixed.
+
+22
+00:00:56.896 --> 00:00:59.631
+And no extra commit was added to your history.
+
+23
+00:01:00.481 --> 00:01:01.815
+Now the second case.
+
+24
+00:01:02.195 --> 00:01:04.484
+You committed, but forgot to add a file.
+
+25
+00:01:04.864 --> 00:01:07.583
+The test file is still sitting in your working folder.
+
+26
+00:01:08.433 --> 00:01:09.587
+Stage the file.
+
+27
+00:01:09.967 --> 00:01:13.530
+Then amend, with the no edit flag, to keep the same message.
+
+28
+00:01:14.380 --> 00:01:19.011
+The file is now inside the last commit, as if it had been there from the start.
+
+29
+00:01:19.861 --> 00:01:21.273
+Amend fixed your commit.
+
+30
+00:01:21.653 --> 00:01:23.146
+But commits never change.
+
+31
+00:01:23.526 --> 00:01:24.936
+So what really happened?
+
+32
+00:01:30.786 --> 00:01:32.677
+But here is what really happens.
+
+33
+00:01:33.057 --> 00:01:34.714
+Commits can never be changed.
+
+34
+00:01:35.094 --> 00:01:37.041
+Amend does not edit commit C.
+
+35
+00:01:37.421 --> 00:01:40.480
+It makes a brand new commit, and moves your branch to it.
+
+36
+00:01:44.330 --> 00:01:45.748
+Look at the commit IDs.
+
+37
+00:01:46.128 --> 00:01:48.324
+The old one and the new one are different.
+
+38
+00:01:48.704 --> 00:01:50.939
+The old commit is still there for a while.
+
+39
+00:01:51.319 --> 00:01:54.349
+git reflog can find it, if you ever need it back.
+
+40
+00:01:55.199 --> 00:01:57.114
+That is why there is one big rule.
+
+41
+00:01:57.964 --> 00:02:00.443
+Only amend commits you have not pushed yet.
+
+42
+00:02:00.823 --> 00:02:04.134
+If a teammate already pulled your commit, and you replace
+
+43
+00:02:04.134 --> 00:02:06.690
+it, your history and theirs no longer match.
+
+44
+00:02:07.070 --> 00:02:09.986
+Then you need a force push, and that can hurt their work.
+
+45
+00:02:13.836 --> 00:02:18.082
+If the commit is already on GitHub, just make a new commit with the fix.
+
+46
+00:02:18.462 --> 00:02:19.771
+That is always safe.
+
+47
+00:02:20.621 --> 00:02:21.649
+Let's recap.
+
+48
+00:02:22.499 --> 00:02:25.549
+git commit dash dash amend fixes the last commit.
+
+49
+00:02:25.929 --> 00:02:30.857
+Use dash m for a new message, or git add and no edit for a forgotten file.
+
+50
+00:02:31.237 --> 00:02:33.815
+Amend makes a new commit, with a new ID.
+
+51
+00:02:34.195 --> 00:02:36.388
+So only amend what you have not pushed.
+
+52
+00:02:38.239 --> 00:02:39.087
+Quick check.
+
+53
+00:02:39.467 --> 00:02:43.540
+You pushed a commit an hour ago, and now you see a typo in its message.
+
+54
+00:02:43.920 --> 00:02:44.989
+Should you amend it?
+
+55
+00:02:50.839 --> 00:02:51.738
+Better not.
+
+56
+00:02:52.118 --> 00:02:53.316
+It is already shared.
+
+57
+00:02:53.696 --> 00:02:56.491
+Amending would replace it and need a force push.
+
+58
+00:02:56.871 --> 00:02:59.729
+Leave the message, or fix things in a new commit.
+
+59
+00:03:01.579 --> 00:03:02.944
+Now try it yourself.
+
+60
+00:03:03.324 --> 00:03:07.620
+Open the lesson called Fix the last commit with --amend, in the
+
+61
+00:03:07.620 --> 00:03:10.962
+BossGit course, and type the commands in the lab.
+
+62
+00:03:11.342 --> 00:03:13.421
+Typing them yourself is how it sticks.
+
+63
+00:03:14.871 --> 00:03:18.279
+Then test yourself on forty one real Git problems, and
+
+64
+00:03:18.279 --> 00:03:20.929
+climb the ranks from Newcomer to Git Boss.
+
+65
+00:03:22.279 --> 00:03:23.560
+Thanks for watching!
+
+66
+00:03:23.940 --> 00:03:27.694
+Learn Git from zero to advanced, for free, on BossGit.
+
+67
+00:03:28.074 --> 00:03:29.862
+The link is in the description.
+

@@ -1,0 +1,62 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:03.030
+Stop committing node modules and passwords.
+
+2
+00:00:04.180 --> 00:00:05.568
+This is BossGit.
+
+3
+00:00:05.948 --> 00:00:08.742
+Learn Git from zero to advanced, for free.
+
+4
+00:00:09.792 --> 00:00:11.515
+A dot gitignore file lists
+
+5
+00:00:11.515 --> 00:00:13.239
+what Git should never see.
+
+6
+00:00:13.619 --> 00:00:15.434
+Folders end with a slash.
+
+7
+00:00:15.815 --> 00:00:17.509
+A star matches anything.
+
+8
+00:00:18.359 --> 00:00:20.134
+But it only works for files
+
+9
+00:00:20.134 --> 00:00:21.712
+Git is not tracking yet.
+
+10
+00:00:22.562 --> 00:00:25.595
+For a file you already committed, run git
+
+11
+00:00:25.595 --> 00:00:28.036
+rm dash dash cached, then commit.
+
+12
+00:00:29.686 --> 00:00:31.021
+Thanks for watching!
+
+13
+00:00:31.401 --> 00:00:33.048
+Learn Git from zero to
+
+14
+00:00:33.048 --> 00:00:35.368
+advanced, for free, on BossGit.
+
+15
+00:00:35.748 --> 00:00:37.709
+The link is in the description.
+

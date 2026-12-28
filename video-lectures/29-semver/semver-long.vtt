@@ -1,0 +1,274 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:08.875
+Why do apps jump from version 2.4.1 to 2.5.0, and then suddenly to 3.0.0?
+
+2
+00:00:09.255 --> 00:00:12.998
+Those three numbers are a promise to everyone who uses your code.
+
+3
+00:00:13.377 --> 00:00:14.951
+Here is what each one means.
+
+4
+00:00:16.101 --> 00:00:20.495
+Welcome to BossGit, where you learn Git from zero to advanced, for free.
+
+5
+00:00:20.875 --> 00:00:22.660
+All the links are in the description.
+
+6
+00:00:23.910 --> 00:00:27.635
+Every lesson on BossGit comes with a real Git lab, right
+
+7
+00:00:27.635 --> 00:00:31.094
+beside it, so you can try each command as you learn.
+
+8
+00:00:32.444 --> 00:00:34.704
+In this video: Semantic versioning.
+
+9
+00:00:35.084 --> 00:00:36.602
+Here is what you will learn.
+
+10
+00:00:37.452 --> 00:00:38.908
+What the three numbers mean.
+
+11
+00:00:39.288 --> 00:00:40.986
+Which number to bump, and when.
+
+12
+00:00:41.366 --> 00:00:43.151
+And how tags carry the version.
+
+13
+00:00:44.601 --> 00:00:46.265
+A version has three numbers.
+
+14
+00:00:46.645 --> 00:00:48.428
+Major, minor and patch.
+
+15
+00:00:48.808 --> 00:00:50.150
+Like two, four, one.
+
+16
+00:00:51.300 --> 00:00:52.948
+Patch is for bug fixes.
+
+17
+00:00:53.328 --> 00:00:55.120
+Nothing new, nothing breaks.
+
+18
+00:00:55.500 --> 00:00:57.414
+Users can update without thinking.
+
+19
+00:00:58.564 --> 00:01:01.998
+Minor is for new features that don't break anything old.
+
+20
+00:01:02.378 --> 00:01:05.179
+When you bump minor, patch goes back to zero.
+
+21
+00:01:06.329 --> 00:01:08.580
+Major is for breaking changes.
+
+22
+00:01:08.960 --> 00:01:13.013
+Something old stops working, so users may need to change their code.
+
+23
+00:01:13.393 --> 00:01:16.448
+When you bump major, the other two go back to zero.
+
+24
+00:01:17.598 --> 00:01:20.110
+So the number tells users how careful to be.
+
+25
+00:01:20.490 --> 00:01:21.283
+A patch?
+
+26
+00:01:21.663 --> 00:01:22.593
+Update now.
+
+27
+00:01:22.973 --> 00:01:23.806
+A major?
+
+28
+00:01:24.186 --> 00:01:25.549
+Read the notes first.
+
+29
+00:01:29.399 --> 00:01:30.822
+You fixed a small bug.
+
+30
+00:01:31.202 --> 00:01:33.173
+Which of the three numbers should go up?
+
+31
+00:01:39.023 --> 00:01:41.341
+Let's watch it happen on a real history.
+
+32
+00:01:42.191 --> 00:01:43.230
+You fix a bug.
+
+33
+00:01:43.610 --> 00:01:44.644
+That is a patch.
+
+34
+00:01:45.024 --> 00:01:46.743
+One point zero point one.
+
+35
+00:01:47.593 --> 00:01:48.928
+You add dark mode.
+
+36
+00:01:49.308 --> 00:01:51.663
+A new feature, and nothing old breaks.
+
+37
+00:01:52.043 --> 00:01:53.031
+That is a minor.
+
+38
+00:01:53.411 --> 00:01:55.021
+One point one point zero.
+
+39
+00:01:55.871 --> 00:01:58.743
+Then you rename a function that other people call.
+
+40
+00:01:59.123 --> 00:02:00.281
+Their code breaks.
+
+41
+00:02:00.661 --> 00:02:01.799
+That is a major.
+
+42
+00:02:02.179 --> 00:02:03.931
+Two point zero point zero.
+
+43
+00:02:04.781 --> 00:02:06.026
+Two more things to know.
+
+44
+00:02:06.876 --> 00:02:11.911
+Versions that start with zero, like zero point three, mean the project is young.
+
+45
+00:02:12.291 --> 00:02:13.885
+Anything can still change.
+
+46
+00:02:17.735 --> 00:02:21.044
+And many tools read your commit messages, like fix and
+
+47
+00:02:21.044 --> 00:02:23.495
+feat, and pick the next version for you.
+
+48
+00:02:24.345 --> 00:02:25.373
+Let's recap.
+
+49
+00:02:26.223 --> 00:02:27.872
+Patch is for bug fixes.
+
+50
+00:02:28.252 --> 00:02:30.893
+Minor is for new features that break nothing.
+
+51
+00:02:31.273 --> 00:02:33.524
+Major is for breaking changes.
+
+52
+00:02:33.904 --> 00:02:36.910
+A bigger number resets the smaller ones to zero.
+
+53
+00:02:37.290 --> 00:02:40.175
+And you mark each version with an annotated tag.
+
+54
+00:02:42.025 --> 00:02:42.874
+Quick check.
+
+55
+00:02:43.254 --> 00:02:45.496
+Your app is at 3.2.5.
+
+56
+00:02:45.876 --> 00:02:48.352
+You add a new button, and nothing old breaks.
+
+57
+00:02:48.732 --> 00:02:50.134
+What is the next version?
+
+58
+00:02:55.984 --> 00:02:57.616
+3.3.0.
+
+59
+00:02:57.996 --> 00:03:01.644
+A new feature is a minor bump, and patch goes back to zero.
+
+60
+00:03:03.494 --> 00:03:04.859
+Now try it yourself.
+
+61
+00:03:05.239 --> 00:03:08.245
+Open the lesson called Semantic versioning, in the
+
+62
+00:03:08.245 --> 00:03:11.191
+BossGit course, and type the commands in the lab.
+
+63
+00:03:11.571 --> 00:03:13.650
+Typing them yourself is how it sticks.
+
+64
+00:03:15.100 --> 00:03:18.508
+Then test yourself on forty one real Git problems, and
+
+65
+00:03:18.508 --> 00:03:21.159
+climb the ranks from Newcomer to Git Boss.
+
+66
+00:03:22.509 --> 00:03:23.789
+Thanks for watching!
+
+67
+00:03:24.169 --> 00:03:27.924
+Learn Git from zero to advanced, for free, on BossGit.
+
+68
+00:03:28.304 --> 00:03:30.091
+The link is in the description.
+

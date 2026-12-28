@@ -1,0 +1,254 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:01.646
+Your app is ready to ship.
+
+2
+00:00:02.026 --> 00:00:04.976
+How will you find this exact version again, in a
+
+3
+00:00:04.976 --> 00:00:07.188
+month, after a hundred more commits?
+
+4
+00:00:07.568 --> 00:00:08.738
+You give it a tag.
+
+5
+00:00:09.888 --> 00:00:14.283
+Welcome to BossGit, where you learn Git from zero to advanced, for free.
+
+6
+00:00:14.663 --> 00:00:16.447
+All the links are in the description.
+
+7
+00:00:17.697 --> 00:00:21.423
+Every lesson on BossGit comes with a real Git lab, right
+
+8
+00:00:21.423 --> 00:00:24.882
+beside it, so you can try each command as you learn.
+
+9
+00:00:26.232 --> 00:00:28.728
+In this video: Git tags, explained.
+
+10
+00:00:29.108 --> 00:00:30.626
+Here is what you will learn.
+
+11
+00:00:31.476 --> 00:00:32.509
+What a tag is.
+
+12
+00:00:32.889 --> 00:00:35.119
+Lightweight versus annotated tags.
+
+13
+00:00:35.499 --> 00:00:37.397
+And why tags need their own push.
+
+14
+00:00:38.846 --> 00:00:41.356
+A tag is a name that points at one commit.
+
+15
+00:00:41.736 --> 00:00:42.712
+Like a branch.
+
+16
+00:00:43.092 --> 00:00:44.638
+But with one big difference.
+
+17
+00:00:45.018 --> 00:00:46.391
+A tag never moves.
+
+18
+00:00:47.241 --> 00:00:50.147
+Let's tag commit C as version one point zero.
+
+19
+00:00:50.997 --> 00:00:52.220
+Now keep working.
+
+20
+00:00:52.600 --> 00:00:53.892
+Make two more commits.
+
+21
+00:00:54.272 --> 00:00:54.964
+Watch.
+
+22
+00:00:55.344 --> 00:00:57.984
+The main branch moves forward with every commit.
+
+23
+00:00:58.364 --> 00:01:00.613
+The tag stays exactly where you put it.
+
+24
+00:01:01.463 --> 00:01:04.023
+That is why tags are perfect for releases.
+
+25
+00:01:04.403 --> 00:01:08.003
+v1.0 will always mean this exact commit.
+
+26
+00:01:11.853 --> 00:01:13.368
+There are two kinds of tags.
+
+27
+00:01:14.218 --> 00:01:16.704
+The one we just made is a lightweight tag.
+
+28
+00:01:17.084 --> 00:01:18.332
+It is only a name.
+
+29
+00:01:18.712 --> 00:01:19.705
+Nothing else.
+
+30
+00:01:20.555 --> 00:01:23.755
+An annotated tag is a real object in Git.
+
+31
+00:01:24.135 --> 00:01:26.631
+It stores who made it, when, and a message.
+
+32
+00:01:27.011 --> 00:01:30.510
+Make one with the dash a flag, and dash m for the message.
+
+33
+00:01:31.360 --> 00:01:33.099
+git show prints its details.
+
+34
+00:01:33.479 --> 00:01:36.167
+For real releases, use annotated tags.
+
+35
+00:01:36.547 --> 00:01:38.495
+They carry the story of the release.
+
+36
+00:01:42.345 --> 00:01:43.775
+You made a tag and pushed.
+
+37
+00:01:44.155 --> 00:01:45.849
+Is the tag on GitHub now?
+
+38
+00:01:51.699 --> 00:01:52.912
+Now the surprise.
+
+39
+00:01:53.292 --> 00:01:56.496
+You run git push, and the tags do not go to GitHub.
+
+40
+00:01:57.346 --> 00:01:59.842
+git push sends branches, not tags.
+
+41
+00:02:00.222 --> 00:02:04.153
+Push one tag by its name, or all your tags with the tags flag.
+
+42
+00:02:05.003 --> 00:02:08.213
+On GitHub, a tag becomes the base for a release,
+
+43
+00:02:08.213 --> 00:02:10.955
+with notes and files people can download.
+
+44
+00:02:14.805 --> 00:02:15.833
+Let's recap.
+
+45
+00:02:16.683 --> 00:02:19.584
+A tag is a name on a commit that never moves.
+
+46
+00:02:19.964 --> 00:02:21.856
+Lightweight tags are just names.
+
+47
+00:02:22.236 --> 00:02:27.548
+Annotated tags store an author, a date and a message, so use them for releases.
+
+48
+00:02:27.928 --> 00:02:31.636
+And push tags on purpose, by name or with dash dash tags.
+
+49
+00:02:33.486 --> 00:02:34.335
+Quick check.
+
+50
+00:02:34.715 --> 00:02:37.595
+You tagged v2.0 and ran git push.
+
+51
+00:02:37.975 --> 00:02:39.745
+Your teammate can't see the tag.
+
+52
+00:02:40.125 --> 00:02:40.735
+Why?
+
+53
+00:02:46.585 --> 00:02:49.095
+git push does not send tags by default.
+
+54
+00:02:49.475 --> 00:02:54.233
+Run git push origin v2.0, or git push dash dash tags.
+
+55
+00:02:56.083 --> 00:02:57.448
+Now try it yourself.
+
+56
+00:02:57.828 --> 00:03:01.649
+Open the lesson called Lightweight and annotated tags, in the
+
+57
+00:03:01.649 --> 00:03:04.719
+BossGit course, and type the commands in the lab.
+
+58
+00:03:05.099 --> 00:03:07.178
+Typing them yourself is how it sticks.
+
+59
+00:03:08.628 --> 00:03:12.036
+Then test yourself on forty one real Git problems, and
+
+60
+00:03:12.036 --> 00:03:14.686
+climb the ranks from Newcomer to Git Boss.
+
+61
+00:03:16.036 --> 00:03:17.317
+Thanks for watching!
+
+62
+00:03:17.697 --> 00:03:21.451
+Learn Git from zero to advanced, for free, on BossGit.
+
+63
+00:03:21.831 --> 00:03:23.619
+The link is in the description.
+

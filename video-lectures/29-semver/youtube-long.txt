@@ -1,0 +1,16 @@
+Semantic versioning | Git explained simply
+
+Why do apps jump from version 2.4.1 to 2.5.0, and then suddenly to 3.0.0? Those three numbers are a promise to everyone who uses your code. Here is what each one means.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "Semantic versioning".
+
+Chapters
+0:00 Intro
+0:44 1 · Three numbers
+1:39 2 · Bumping versions
+2:05 3 · Good to know
+2:24 Recap
+2:42 Quick check
+
+#git #github #learngit #programming

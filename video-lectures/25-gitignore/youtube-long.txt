@@ -1,0 +1,16 @@
+.gitignore, explained | Git explained simply
+
+You run git status, and Git lists thousands of files you never wrote. Libraries, logs, build files, maybe even your passwords. One small file fixes all of it. dot gitignore.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson ".gitignore: files Git should never see".
+
+Chapters
+0:00 Intro
+0:45 1 · What to ignore
+1:11 2 · Writing patterns
+2:05 3 · The trap
+2:46 Recap
+3:04 Quick check
+
+#git #github #learngit #programming

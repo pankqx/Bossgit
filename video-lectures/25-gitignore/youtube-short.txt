@@ -1,0 +1,7 @@
+.gitignore, explained #shorts
+
+Stop committing node modules and passwords.
+
+Learn Git from zero to advanced, for free: https://bossgit.com
+
+#git #github #coding #shorts

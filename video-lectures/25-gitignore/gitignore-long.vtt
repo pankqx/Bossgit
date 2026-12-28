@@ -1,0 +1,258 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:04.331
+You run git status, and Git lists thousands of files you never wrote.
+
+2
+00:00:04.711 --> 00:00:08.585
+Libraries, logs, build files, maybe even your passwords.
+
+3
+00:00:08.965 --> 00:00:10.959
+One small file fixes all of it.
+
+4
+00:00:11.339 --> 00:00:12.475
+dot gitignore.
+
+5
+00:00:13.625 --> 00:00:18.019
+Welcome to BossGit, where you learn Git from zero to advanced, for free.
+
+6
+00:00:18.399 --> 00:00:20.184
+All the links are in the description.
+
+7
+00:00:21.434 --> 00:00:25.159
+Every lesson on BossGit comes with a real Git lab, right
+
+8
+00:00:25.159 --> 00:00:28.618
+beside it, so you can try each command as you learn.
+
+9
+00:00:29.968 --> 00:00:32.454
+In this video: .gitignore, explained.
+
+10
+00:00:32.834 --> 00:00:34.352
+Here is what you will learn.
+
+11
+00:00:35.202 --> 00:00:37.097
+Which files should never be committed.
+
+12
+00:00:37.477 --> 00:00:39.570
+How to write dot gitignore patterns.
+
+13
+00:00:39.950 --> 00:00:43.342
+And why ignoring a file you already committed does nothing.
+
+14
+00:00:44.792 --> 00:00:48.417
+Some files belong in your project folder, but not in Git.
+
+15
+00:00:48.797 --> 00:00:53.320
+Things a tool can rebuild, like the node modules folder, or build output.
+
+16
+00:00:54.170 --> 00:00:56.638
+Log files, and files from your editor.
+
+17
+00:00:57.018 --> 00:00:58.588
+And above all, secrets.
+
+18
+00:00:58.968 --> 00:01:02.678
+A dot env file full of passwords must never reach GitHub.
+
+19
+00:01:03.528 --> 00:01:06.758
+Without help, git status shows all of them, every time.
+
+20
+00:01:07.138 --> 00:01:09.903
+And one careless git add dot would commit them all.
+
+21
+00:01:10.753 --> 00:01:15.254
+So you make a file called dot gitignore, in the top folder of your project.
+
+22
+00:01:15.634 --> 00:01:17.063
+One pattern per line.
+
+23
+00:01:17.913 --> 00:01:22.159
+A name with a slash at the end matches a folder, and everything in it.
+
+24
+00:01:22.539 --> 00:01:25.312
+node modules slash ignores the whole folder.
+
+25
+00:01:26.162 --> 00:01:27.706
+A star matches anything.
+
+26
+00:01:28.086 --> 00:01:31.957
+Star dot log ignores every file that ends in dot log.
+
+27
+00:01:32.807 --> 00:01:36.255
+A plain name, like dot env, matches that file anywhere.
+
+28
+00:01:36.635 --> 00:01:39.864
+And lines that start with a hash are comments, for humans.
+
+29
+00:01:40.714 --> 00:01:42.255
+Run git status again.
+
+30
+00:01:42.635 --> 00:01:45.471
+Now only the file you really changed is listed.
+
+31
+00:01:45.851 --> 00:01:47.870
+The rest is invisible to Git.
+
+32
+00:01:48.720 --> 00:01:51.580
+And commit the dot gitignore file itself, so
+
+33
+00:01:51.580 --> 00:01:54.181
+your whole team ignores the same things.
+
+34
+00:01:55.031 --> 00:01:58.722
+You added the file to dot gitignore, but Git still tracks it.
+
+35
+00:01:59.102 --> 00:01:59.711
+Why?
+
+36
+00:02:05.561 --> 00:02:06.535
+Now the trap.
+
+37
+00:02:06.915 --> 00:02:10.883
+dot gitignore only works for files Git is not tracking yet.
+
+38
+00:02:11.733 --> 00:02:16.176
+If you already committed dot env, adding it to dot gitignore does nothing.
+
+39
+00:02:16.556 --> 00:02:19.686
+Git keeps tracking it, because it is already in history.
+
+40
+00:02:23.536 --> 00:02:27.048
+To stop tracking it, but keep the file on your disk, remove
+
+41
+00:02:27.048 --> 00:02:29.786
+it from Git with the cached flag, then commit.
+
+42
+00:02:30.636 --> 00:02:31.556
+One warning.
+
+43
+00:02:31.936 --> 00:02:36.181
+If that file held a real password, it is still inside old commits.
+
+44
+00:02:36.561 --> 00:02:37.828
+Change the password.
+
+45
+00:02:38.208 --> 00:02:41.939
+And see the BossGit lesson on removing a secret from history.
+
+46
+00:02:45.789 --> 00:02:46.817
+Let's recap.
+
+47
+00:02:47.667 --> 00:02:50.974
+Ignore what tools can rebuild, logs, and secrets.
+
+48
+00:02:51.354 --> 00:02:55.940
+Write one pattern per line, with a slash for folders and a star for anything.
+
+49
+00:02:56.320 --> 00:02:59.178
+dot gitignore only affects untracked files.
+
+50
+00:02:59.558 --> 00:03:02.788
+For a tracked file, use git rm dash dash cached.
+
+51
+00:03:04.638 --> 00:03:05.487
+Quick check.
+
+52
+00:03:05.867 --> 00:03:12.047
+You add secrets.txt to dot gitignore, but git status still shows it as modified.
+
+53
+00:03:12.427 --> 00:03:13.037
+Why?
+
+54
+00:03:18.887 --> 00:03:23.611
+Because secrets.txt was already committed, so Git still tracks it.
+
+55
+00:03:23.991 --> 00:03:28.285
+Run git rm dash dash cached secrets.txt, then commit.
+
+56
+00:03:30.135 --> 00:03:31.500
+Now try it yourself.
+
+57
+00:03:31.880 --> 00:03:35.888
+Open the lesson called .gitignore: files Git should never see, in
+
+58
+00:03:35.888 --> 00:03:39.155
+the BossGit course, and type the commands in the lab.
+
+59
+00:03:39.535 --> 00:03:41.614
+Typing them yourself is how it sticks.
+
+60
+00:03:43.064 --> 00:03:46.472
+Then test yourself on forty one real Git problems, and
+
+61
+00:03:46.472 --> 00:03:49.123
+climb the ranks from Newcomer to Git Boss.
+
+62
+00:03:50.473 --> 00:03:51.753
+Thanks for watching!
+
+63
+00:03:52.133 --> 00:03:55.888
+Learn Git from zero to advanced, for free, on BossGit.
+
+64
+00:03:56.268 --> 00:03:58.055
+The link is in the description.
+

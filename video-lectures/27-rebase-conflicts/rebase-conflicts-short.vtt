@@ -1,0 +1,58 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.169
+Rebase stopped with a conflict?
+
+2
+00:00:03.319 --> 00:00:04.707
+This is BossGit.
+
+3
+00:00:05.087 --> 00:00:07.881
+Learn Git from zero to advanced, for free.
+
+4
+00:00:08.931 --> 00:00:11.380
+Fix the file and delete the markers.
+
+5
+00:00:12.230 --> 00:00:13.327
+Run git add.
+
+6
+00:00:13.707 --> 00:00:16.252
+Then git rebase dash dash continue.
+
+7
+00:00:16.632 --> 00:00:17.861
+Not git commit.
+
+8
+00:00:18.711 --> 00:00:19.515
+Lost?
+
+9
+00:00:19.895 --> 00:00:21.668
+git rebase dash dash abort
+
+10
+00:00:21.668 --> 00:00:23.578
+takes you back to the start.
+
+11
+00:00:25.227 --> 00:00:26.562
+Thanks for watching!
+
+12
+00:00:26.942 --> 00:00:28.589
+Learn Git from zero to
+
+13
+00:00:28.589 --> 00:00:30.909
+advanced, for free, on BossGit.
+
+14
+00:00:31.289 --> 00:00:33.250
+The link is in the description.
+

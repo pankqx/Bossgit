@@ -1,0 +1,54 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.077
+How do you mark a release forever?
+
+2
+00:00:03.227 --> 00:00:04.615
+This is BossGit.
+
+3
+00:00:04.995 --> 00:00:07.789
+Learn Git from zero to advanced, for free.
+
+4
+00:00:08.839 --> 00:00:10.801
+A tag is a name on a commit.
+
+5
+00:00:11.181 --> 00:00:13.410
+Unlike a branch, it never moves.
+
+6
+00:00:14.260 --> 00:00:17.127
+For releases, use an annotated tag.
+
+7
+00:00:17.507 --> 00:00:19.917
+git tag dash a, with a message.
+
+8
+00:00:20.767 --> 00:00:22.309
+And push it on purpose.
+
+9
+00:00:22.689 --> 00:00:24.774
+git push does not send tags.
+
+10
+00:00:26.424 --> 00:00:27.758
+Thanks for watching!
+
+11
+00:00:28.138 --> 00:00:29.785
+Learn Git from zero to
+
+12
+00:00:29.785 --> 00:00:32.105
+advanced, for free, on BossGit.
+
+13
+00:00:32.485 --> 00:00:34.446
+The link is in the description.
+

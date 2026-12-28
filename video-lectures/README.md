@@ -35,3 +35,8 @@ To watch on GitHub: open a video file, then use the download button (or "View ra
 | 22 | Centralized vs distributed | [long](22-distributed/distributed-long.mp4) | [short](22-distributed/distributed-short.mp4) | [thumbnail](22-distributed/distributed-thumbnail.jpg) |
 | 23 | git diff, and what it compares | [long](23-git-diff/git-diff-long.mp4) | [short](23-git-diff/git-diff-short.mp4) | [thumbnail](23-git-diff/git-diff-thumbnail.jpg) |
 | 24 | How to read a diff | [long](24-reading-a-diff/reading-a-diff-long.mp4) | [short](24-reading-a-diff/reading-a-diff-short.mp4) | [thumbnail](24-reading-a-diff/reading-a-diff-thumbnail.jpg) |
+| 25 | .gitignore, explained | [long](25-gitignore/gitignore-long.mp4) | [short](25-gitignore/gitignore-short.mp4) | [thumbnail](25-gitignore/gitignore-thumbnail.jpg) |
+| 26 | Fix the last commit with --amend | [long](26-amend/amend-long.mp4) | [short](26-amend/amend-short.mp4) | [thumbnail](26-amend/amend-thumbnail.jpg) |
+| 27 | Conflicts during a rebase | [long](27-rebase-conflicts/rebase-conflicts-long.mp4) | [short](27-rebase-conflicts/rebase-conflicts-short.mp4) | [thumbnail](27-rebase-conflicts/rebase-conflicts-thumbnail.jpg) |
+| 28 | Git tags, explained | [long](28-tags/tags-long.mp4) | [short](28-tags/tags-short.mp4) | [thumbnail](28-tags/tags-thumbnail.jpg) |
+| 29 | Semantic versioning | [long](29-semver/semver-long.mp4) | [short](29-semver/semver-short.mp4) | [thumbnail](29-semver/semver-thumbnail.jpg) |

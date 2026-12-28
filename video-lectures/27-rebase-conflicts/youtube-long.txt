@@ -1,0 +1,16 @@
+Conflicts during a rebase | Git explained simply
+
+You run git rebase main, and it stops halfway with a conflict. Your branch looks broken. It isn't. A rebase conflict is fixed almost like a merge conflict, with one different last step.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "Conflicts during a rebase".
+
+Chapters
+0:00 Intro
+0:43 1 · Why it stops
+1:33 2 · Fix and continue
+2:23 3 · The escape hatch
+2:46 Recap
+3:03 Quick check
+
+#git #github #learngit #programming

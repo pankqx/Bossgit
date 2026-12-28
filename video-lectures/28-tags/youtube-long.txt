@@ -1,0 +1,16 @@
+Git tags, explained | Git explained simply
+
+Your app is ready to ship. How will you find this exact version again, in a month, after a hundred more commits? You give it a tag.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "Lightweight and annotated tags".
+
+Chapters
+0:00 Intro
+0:39 1 · What a tag is
+1:12 2 · Two kinds
+1:51 3 · Pushing tags
+2:15 Recap
+2:33 Quick check
+
+#git #github #learngit #programming
