@@ -11,6 +11,7 @@ To watch on GitHub: open a video file, then use the download button (or "View ra
 
 | # | Topic | Long | Short | Thumbnail |
 |---|---|---|---|---|
+| 01 | The three areas of Git | [long](01-three-areas/three-areas-long.mp4) | [short](01-three-areas/three-areas-short.mp4) | [thumbnail](01-three-areas/three-areas-thumbnail.jpg) |
 | 02 | What a commit really is | [long](02-commits/commits-long.mp4) | [short](02-commits/commits-short.mp4) | [thumbnail](02-commits/commits-thumbnail.jpg) |
 | 03 | Branches are just labels | [long](03-branches/branches-long.mp4) | [short](03-branches/branches-short.mp4) | [thumbnail](03-branches/branches-thumbnail.jpg) |
 | 04 | HEAD and detached HEAD | [long](04-head-detached/head-detached-long.mp4) | [short](04-head-detached/head-detached-short.mp4) | [thumbnail](04-head-detached/head-detached-thumbnail.jpg) |
@@ -18,6 +19,7 @@ To watch on GitHub: open a video file, then use the download button (or "View ra
 | 06 | Merge conflicts, calmly | [long](06-conflicts/conflicts-long.mp4) | [short](06-conflicts/conflicts-short.mp4) | [thumbnail](06-conflicts/conflicts-thumbnail.jpg) |
 | 07 | Merge vs rebase | [long](07-rebase-vs-merge/rebase-vs-merge-long.mp4) | [short](07-rebase-vs-merge/rebase-vs-merge-short.mp4) | [thumbnail](07-rebase-vs-merge/rebase-vs-merge-thumbnail.jpg) |
 | 08 | Interactive rebase | [long](08-interactive-rebase/interactive-rebase-long.mp4) | [short](08-interactive-rebase/interactive-rebase-short.mp4) | [thumbnail](08-interactive-rebase/interactive-rebase-thumbnail.jpg) |
+| 09 | The golden rule of rebasing | [long](09-golden-rule/golden-rule-long.mp4) | [short](09-golden-rule/golden-rule-short.mp4) | [thumbnail](09-golden-rule/golden-rule-thumbnail.jpg) |
 | 10 | git reset: soft, mixed, hard | [long](10-reset/reset-long.mp4) | [short](10-reset/reset-short.mp4) | [thumbnail](10-reset/reset-thumbnail.jpg) |
 | 11 | restore vs revert vs reset | [long](11-which-undo/which-undo-long.mp4) | [short](11-which-undo/which-undo-short.mp4) | [thumbnail](11-which-undo/which-undo-thumbnail.jpg) |
 | 12 | git stash | [long](12-stash/stash-long.mp4) | [short](12-stash/stash-short.mp4) | [thumbnail](12-stash/stash-thumbnail.jpg) |

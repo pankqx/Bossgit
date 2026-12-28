@@ -1,0 +1,18 @@
+The golden rule of rebasing | Git explained simply
+
+One git command can break your whole team's day. It looks harmless. It even makes your history prettier. Here is the one rule that keeps you safe.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "The golden rule".
+
+Chapters
+0:00 Intro
+0:39 The rule
+0:46 1 · A shared branch
+1:16 2 · Breaking the rule
+1:46 3 · Priya's bad day
+2:19 4 · What to do instead
+2:49 Recap
+3:04 Quick check
+
+#git #github #learngit #programming

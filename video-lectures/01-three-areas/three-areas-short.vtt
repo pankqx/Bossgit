@@ -1,0 +1,66 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:03.234
+Git refused to commit, but you changed a file?
+
+2
+00:00:03.614 --> 00:00:04.632
+Here's why.
+
+3
+00:00:05.782 --> 00:00:07.170
+This is BossGit.
+
+4
+00:00:07.550 --> 00:00:10.344
+Learn Git from zero to advanced, for free.
+
+5
+00:00:11.394 --> 00:00:13.788
+Your files live in the working folder.
+
+6
+00:00:14.168 --> 00:00:16.734
+Edit one, and it becomes modified.
+
+7
+00:00:17.584 --> 00:00:20.557
+git add puts the change into the staging area.
+
+8
+00:00:20.937 --> 00:00:23.150
+Think of it as a parcel box.
+
+9
+00:00:24.000 --> 00:00:26.151
+git commit seals the box and
+
+10
+00:00:26.151 --> 00:00:28.224
+saves it in the repository.
+
+11
+00:00:29.074 --> 00:00:31.651
+Skip git add, and the box is empty.
+
+12
+00:00:32.031 --> 00:00:33.545
+Nothing gets committed.
+
+13
+00:00:35.195 --> 00:00:36.529
+Thanks for watching!
+
+14
+00:00:36.909 --> 00:00:38.556
+Learn Git from zero to
+
+15
+00:00:38.556 --> 00:00:40.876
+advanced, for free, on BossGit.
+
+16
+00:00:41.256 --> 00:00:43.217
+The link is in the description.
+

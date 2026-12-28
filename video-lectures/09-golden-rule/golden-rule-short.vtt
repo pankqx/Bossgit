@@ -1,0 +1,74 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:01.755
+This one rebase mistake
+
+2
+00:00:01.755 --> 00:00:03.708
+breaks your teammate's work.
+
+3
+00:00:04.858 --> 00:00:06.246
+This is BossGit.
+
+4
+00:00:06.626 --> 00:00:09.421
+Learn Git from zero to advanced, for free.
+
+5
+00:00:10.471 --> 00:00:13.585
+You and Priya both have commits A, B and C.
+
+6
+00:00:13.965 --> 00:00:15.752
+Priya adds D on top.
+
+7
+00:00:16.602 --> 00:00:18.450
+You rebase and force push.
+
+8
+00:00:18.830 --> 00:00:20.548
+Your commits get new IDs.
+
+9
+00:00:20.928 --> 00:00:22.815
+GitHub's old C is gone.
+
+10
+00:00:23.665 --> 00:00:25.711
+Priya's D is now built on a
+
+11
+00:00:25.711 --> 00:00:27.910
+commit that no longer exists.
+
+12
+00:00:28.290 --> 00:00:29.184
+Chaos.
+
+13
+00:00:30.034 --> 00:00:32.194
+The rule: never rebase commits
+
+14
+00:00:32.194 --> 00:00:34.066
+other people already have.
+
+15
+00:00:35.716 --> 00:00:37.050
+Thanks for watching!
+
+16
+00:00:37.430 --> 00:00:39.077
+Learn Git from zero to
+
+17
+00:00:39.077 --> 00:00:41.397
+advanced, for free, on BossGit.
+
+18
+00:00:41.777 --> 00:00:43.738
+The link is in the description.
+

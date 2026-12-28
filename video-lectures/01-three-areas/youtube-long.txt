@@ -1,0 +1,17 @@
+The three areas of Git | Git explained simply
+
+You changed a file, you ran git commit, and Git said, no changes added to commit. Why? Because Git has three areas, and your change was in the wrong one.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "The three areas".
+
+Chapters
+0:00 Intro
+0:42 1 · Three places
+1:13 2 · Follow a change
+2:23 3 · The mystery
+3:00 4 · Why a staging area?
+3:24 Recap
+3:41 Quick check
+
+#git #github #learngit #programming

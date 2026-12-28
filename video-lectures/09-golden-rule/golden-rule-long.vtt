@@ -1,0 +1,290 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.859
+One git command can break your whole team's day.
+
+2
+00:00:03.239 --> 00:00:04.362
+It looks harmless.
+
+3
+00:00:04.742 --> 00:00:06.637
+It even makes your history prettier.
+
+4
+00:00:07.017 --> 00:00:09.326
+Here is the one rule that keeps you safe.
+
+5
+00:00:10.476 --> 00:00:14.871
+Welcome to BossGit, where you learn Git from zero to advanced, for free.
+
+6
+00:00:15.251 --> 00:00:17.035
+All the links are in the description.
+
+7
+00:00:18.285 --> 00:00:22.011
+Every lesson on BossGit comes with a real Git lab, right
+
+8
+00:00:22.011 --> 00:00:25.470
+beside it, so you can try each command as you learn.
+
+9
+00:00:26.820 --> 00:00:29.710
+In this video: The golden rule of rebasing.
+
+10
+00:00:30.090 --> 00:00:31.608
+Here is what you will learn.
+
+11
+00:00:32.458 --> 00:00:33.945
+What the golden rule is.
+
+12
+00:00:34.325 --> 00:00:35.938
+What goes wrong when you break it.
+
+13
+00:00:36.318 --> 00:00:37.950
+How to fix your branch safely.
+
+14
+00:00:39.400 --> 00:00:41.159
+Here is the rule, right away.
+
+15
+00:00:41.539 --> 00:00:44.526
+Never rebase commits that other people already have.
+
+16
+00:00:45.976 --> 00:00:48.364
+To see why, let's watch a small team.
+
+17
+00:00:48.744 --> 00:00:50.913
+You, GitHub, and your teammate Priya.
+
+18
+00:00:51.763 --> 00:00:55.518
+You pushed a branch called feature, with commits A, B and C.
+
+19
+00:00:55.898 --> 00:00:56.932
+Priya pulled it.
+
+20
+00:00:57.312 --> 00:01:00.704
+So now, all three places have the exact same commits.
+
+21
+00:01:01.554 --> 00:01:04.903
+Priya keeps working, and adds commit D on top of C.
+
+22
+00:01:05.753 --> 00:01:07.902
+Your teammate already has these commits.
+
+23
+00:01:08.282 --> 00:01:10.231
+What could go wrong if you rebase them?
+
+24
+00:01:16.081 --> 00:01:18.223
+Meanwhile, you decide to tidy up.
+
+25
+00:01:18.603 --> 00:01:21.264
+You rebase feature onto the latest main.
+
+26
+00:01:22.114 --> 00:01:24.395
+Remember, rebase makes new commits.
+
+27
+00:01:24.775 --> 00:01:29.119
+Your A, B and C are replaced by A prime, B prime, and C prime.
+
+28
+00:01:29.499 --> 00:01:30.640
+Same changes.
+
+29
+00:01:31.020 --> 00:01:31.890
+New IDs.
+
+30
+00:01:32.740 --> 00:01:35.464
+Now you try to push, and GitHub refuses.
+
+31
+00:01:35.844 --> 00:01:39.556
+Your branch no longer contains the commits that GitHub has.
+
+32
+00:01:40.406 --> 00:01:41.637
+So you force push.
+
+33
+00:01:42.017 --> 00:01:44.983
+GitHub's branch is replaced with your new commits.
+
+34
+00:01:45.833 --> 00:01:46.997
+Now look at Priya.
+
+35
+00:01:47.377 --> 00:01:49.658
+Her commit D is built on the old C.
+
+36
+00:01:50.038 --> 00:01:52.930
+But the old C no longer exists on GitHub.
+
+37
+00:01:53.780 --> 00:01:58.346
+When she pulls, Git sees two different histories with the same changes in them.
+
+38
+00:01:58.726 --> 00:02:01.968
+She gets confusing conflicts, or duplicate commits.
+
+39
+00:02:02.348 --> 00:02:05.214
+And if she force pushes back, your work can vanish.
+
+40
+00:02:09.064 --> 00:02:10.807
+That is why the rule exists.
+
+41
+00:02:11.187 --> 00:02:12.838
+Rebase rewrites history.
+
+42
+00:02:13.218 --> 00:02:15.469
+That is fine for history only you have.
+
+43
+00:02:15.849 --> 00:02:18.409
+It is a mess for history other people have.
+
+44
+00:02:19.259 --> 00:02:20.786
+So what should you do instead?
+
+45
+00:02:21.636 --> 00:02:22.577
+Option one.
+
+46
+00:02:22.957 --> 00:02:25.718
+On a shared branch, use merge to bring in main.
+
+47
+00:02:26.098 --> 00:02:28.709
+It adds a commit, and changes nothing old.
+
+48
+00:02:29.559 --> 00:02:30.578
+Option two.
+
+49
+00:02:30.958 --> 00:02:35.817
+Rebase freely while your commits are only on your laptop, before you push them.
+
+50
+00:02:36.667 --> 00:02:37.689
+Option three.
+
+51
+00:02:38.069 --> 00:02:43.298
+If you really must rebase a shared branch, tell your team first, and push with force
+
+52
+00:02:43.298 --> 00:02:47.157
+with lease, which refuses to overwrite work you have not seen.
+
+53
+00:02:49.007 --> 00:02:50.035
+Let's recap.
+
+54
+00:02:50.885 --> 00:02:53.266
+Rebase makes new commits with new IDs.
+
+55
+00:02:53.646 --> 00:02:57.614
+If others already have the old commits, rewriting them breaks their work.
+
+56
+00:02:57.994 --> 00:03:00.407
+So rebase only what you have not shared.
+
+57
+00:03:00.787 --> 00:03:02.730
+And for shared branches, merge.
+
+58
+00:03:04.580 --> 00:03:05.429
+Quick check.
+
+59
+00:03:05.809 --> 00:03:08.922
+You made three commits this morning and have not pushed them.
+
+60
+00:03:09.302 --> 00:03:10.931
+Is it safe to rebase them?
+
+61
+00:03:16.781 --> 00:03:17.465
+Yes.
+
+62
+00:03:17.845 --> 00:03:21.322
+Nobody else has them yet, so rewriting them hurts no one.
+
+63
+00:03:21.702 --> 00:03:23.523
+Rebase away, then push.
+
+64
+00:03:25.373 --> 00:03:26.739
+Now try it yourself.
+
+65
+00:03:27.119 --> 00:03:30.324
+Open the lesson called The golden rule, in the BossGit
+
+66
+00:03:30.324 --> 00:03:32.757
+course, and type the commands in the lab.
+
+67
+00:03:33.137 --> 00:03:35.216
+Typing them yourself is how it sticks.
+
+68
+00:03:36.666 --> 00:03:40.074
+Then test yourself on forty one real Git problems, and
+
+69
+00:03:40.074 --> 00:03:42.725
+climb the ranks from Newcomer to Git Boss.
+
+70
+00:03:44.075 --> 00:03:45.355
+Thanks for watching!
+
+71
+00:03:45.735 --> 00:03:49.490
+Learn Git from zero to advanced, for free, on BossGit.
+
+72
+00:03:49.870 --> 00:03:51.657
+The link is in the description.
+
