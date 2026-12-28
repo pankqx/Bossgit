@@ -1,0 +1,16 @@
+SSH keys, simply | Git explained simply
+
+You try to push, Git asks for your GitHub password, you type it, and it fails. GitHub does not accept your account password for Git anymore. You need a token, or an SSH key.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "SSH keys and HTTPS tokens".
+
+Chapters
+0:00 Intro
+0:42 1 · Two ways
+1:15 2 · The key pair
+1:51 3 · Set it up
+2:42 Recap
+3:01 Quick check
+
+#git #github #learngit #programming

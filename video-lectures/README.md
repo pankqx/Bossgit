@@ -12,7 +12,7 @@ To watch on GitHub: open a video file, then use the download button (or "View ra
 | # | Topic | Long | Short | Thumbnail |
 |---|---|---|---|---|
 | 01 | The three areas of Git | [long](01-three-areas/three-areas-long.mp4) | [short](01-three-areas/three-areas-short.mp4) | [thumbnail](01-three-areas/three-areas-thumbnail.jpg) |
-| 02 | What a commit really is | [long](02-commits/commits-long.mp4) | [short](02-commits/commits-short.mp4) | [thumbnail](02-commits/commits-thumbnail.jpg) |
+| 02 | 02-commits | [long](02-commits/commits-long.mp4) | [short](02-commits/commits-short.mp4) | [thumbnail](02-commits/commits-thumbnail.jpg) |
 | 03 | Branches are just labels | [long](03-branches/branches-long.mp4) | [short](03-branches/branches-short.mp4) | [thumbnail](03-branches/branches-thumbnail.jpg) |
 | 04 | HEAD and detached HEAD | [long](04-head-detached/head-detached-long.mp4) | [short](04-head-detached/head-detached-short.mp4) | [thumbnail](04-head-detached/head-detached-thumbnail.jpg) |
 | 05 | Fast-forward vs three-way merge | [long](05-ff-vs-3way/ff-vs-3way-long.mp4) | [short](05-ff-vs-3way/ff-vs-3way-short.mp4) | [thumbnail](05-ff-vs-3way/ff-vs-3way-thumbnail.jpg) |
@@ -40,3 +40,5 @@ To watch on GitHub: open a video file, then use the download button (or "View ra
 | 27 | Conflicts during a rebase | [long](27-rebase-conflicts/rebase-conflicts-long.mp4) | [short](27-rebase-conflicts/rebase-conflicts-short.mp4) | [thumbnail](27-rebase-conflicts/rebase-conflicts-thumbnail.jpg) |
 | 28 | Git tags, explained | [long](28-tags/tags-long.mp4) | [short](28-tags/tags-short.mp4) | [thumbnail](28-tags/tags-thumbnail.jpg) |
 | 29 | Semantic versioning | [long](29-semver/semver-long.mp4) | [short](29-semver/semver-short.mp4) | [thumbnail](29-semver/semver-thumbnail.jpg) |
+| 30 | SSH keys, simply | [long](30-ssh-keys/ssh-keys-long.mp4) | [short](30-ssh-keys/ssh-keys-short.mp4) | [thumbnail](30-ssh-keys/ssh-keys-thumbnail.jpg) |
+| 31 | git push and upstream | [long](31-push-upstream/push-upstream-long.mp4) | [short](31-push-upstream/push-upstream-short.mp4) | [thumbnail](31-push-upstream/push-upstream-thumbnail.jpg) |

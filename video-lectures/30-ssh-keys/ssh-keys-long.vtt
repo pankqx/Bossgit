@@ -1,0 +1,270 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:04.884
+You try to push, Git asks for your GitHub password, you type it, and it fails.
+
+2
+00:00:05.264 --> 00:00:08.950
+GitHub does not accept your account password for Git anymore.
+
+3
+00:00:09.330 --> 00:00:11.677
+You need a token, or an SSH key.
+
+4
+00:00:12.827 --> 00:00:17.221
+Welcome to BossGit, where you learn Git from zero to advanced, for free.
+
+5
+00:00:17.601 --> 00:00:19.386
+All the links are in the description.
+
+6
+00:00:20.636 --> 00:00:24.361
+Every lesson on BossGit comes with a real Git lab, right
+
+7
+00:00:24.361 --> 00:00:27.820
+beside it, so you can try each command as you learn.
+
+8
+00:00:29.170 --> 00:00:31.706
+In this video: SSH keys, simply.
+
+9
+00:00:32.086 --> 00:00:33.604
+Here is what you will learn.
+
+10
+00:00:34.454 --> 00:00:36.141
+Two ways to prove who you are.
+
+11
+00:00:36.521 --> 00:00:38.460
+How an SSH key pair works.
+
+12
+00:00:38.840 --> 00:00:41.029
+And how to set one up, step by step.
+
+13
+00:00:42.479 --> 00:00:45.220
+When you push, GitHub must know it's really you.
+
+14
+00:00:45.600 --> 00:00:46.746
+There are two ways.
+
+15
+00:00:47.126 --> 00:00:51.189
+Over HTTPS, you use a personal access token, a long
+
+16
+00:00:51.189 --> 00:00:54.934
+secret that works like a password just for Git.
+
+17
+00:00:56.084 --> 00:00:58.557
+Or over SSH, you use a key pair.
+
+18
+00:00:58.937 --> 00:01:01.865
+Set it up once, and you never type a secret again.
+
+19
+00:01:02.245 --> 00:01:03.674
+Let's see how keys work.
+
+20
+00:01:04.824 --> 00:01:08.912
+How can GitHub know it's you, without you typing a password every time?
+
+21
+00:01:14.762 --> 00:01:18.280
+An SSH key pair is two files that belong together.
+
+22
+00:01:18.660 --> 00:01:20.809
+A private key, and a public key.
+
+23
+00:01:21.659 --> 00:01:23.860
+The private key stays on your laptop.
+
+24
+00:01:24.240 --> 00:01:27.632
+Never share it, never upload it, never paste it anywhere.
+
+25
+00:01:31.482 --> 00:01:33.306
+The public key is safe to share.
+
+26
+00:01:33.686 --> 00:01:35.306
+You give a copy to GitHub.
+
+27
+00:01:36.156 --> 00:01:39.144
+When you push, GitHub sends a challenge that only
+
+28
+00:01:39.144 --> 00:01:41.340
+the matching private key can answer.
+
+29
+00:01:41.720 --> 00:01:45.414
+Your laptop answers it, without ever sending the private key.
+
+30
+00:01:45.794 --> 00:01:47.033
+That proves it's you.
+
+31
+00:01:50.883 --> 00:01:52.732
+Setting it up takes four steps.
+
+32
+00:01:53.582 --> 00:01:54.424
+Step one.
+
+33
+00:01:54.804 --> 00:01:57.065
+Make a key pair with ssh keygen.
+
+34
+00:01:57.445 --> 00:02:03.204
+Choose the type ed25519, and add your email as a label.
+
+35
+00:02:04.054 --> 00:02:05.470
+It creates two files.
+
+36
+00:02:05.850 --> 00:02:08.641
+The one ending in dot pub is the public key.
+
+37
+00:02:09.021 --> 00:02:10.434
+The other one is private.
+
+38
+00:02:14.284 --> 00:02:15.187
+Step two.
+
+39
+00:02:15.567 --> 00:02:17.508
+Print the public key, and copy it.
+
+40
+00:02:17.888 --> 00:02:18.793
+Step three.
+
+41
+00:02:19.173 --> 00:02:25.403
+On GitHub, open Settings, then SSH and GPG keys, and paste it as a new key.
+
+42
+00:02:26.253 --> 00:02:27.128
+Step four.
+
+43
+00:02:27.508 --> 00:02:28.314
+Test it.
+
+44
+00:02:28.694 --> 00:02:31.054
+If GitHub greets you by name, it works.
+
+45
+00:02:31.904 --> 00:02:32.772
+Last thing.
+
+46
+00:02:33.152 --> 00:02:36.200
+Use the SSH address of your repository.
+
+47
+00:02:36.580 --> 00:02:40.868
+It starts with git at github dot com, instead of https.
+
+48
+00:02:41.718 --> 00:02:42.746
+Let's recap.
+
+49
+00:02:43.596 --> 00:02:46.583
+GitHub does not take your account password for Git.
+
+50
+00:02:46.963 --> 00:02:50.776
+Use a token over HTTPS, or an SSH key.
+
+51
+00:02:51.156 --> 00:02:53.720
+The private key never leaves your laptop.
+
+52
+00:02:54.100 --> 00:02:55.910
+The public key goes to GitHub.
+
+53
+00:02:56.290 --> 00:02:59.510
+Test with ssh dash T git at github dot com.
+
+54
+00:03:01.360 --> 00:03:02.209
+Quick check.
+
+55
+00:03:02.589 --> 00:03:13.041
+Which file do you paste into GitHub, id_ed25519 or id_ed25519.pub?
+
+56
+00:03:18.891 --> 00:03:20.591
+The one ending in dot pub.
+
+57
+00:03:20.971 --> 00:03:22.404
+That is the public key.
+
+58
+00:03:22.784 --> 00:03:26.255
+The other file is private, and must never leave your laptop.
+
+59
+00:03:28.105 --> 00:03:29.470
+Now try it yourself.
+
+60
+00:03:29.850 --> 00:03:34.151
+Open the lesson called SSH keys and HTTPS tokens, in the
+
+61
+00:03:34.151 --> 00:03:37.914
+BossGit course, and type the commands in the lab.
+
+62
+00:03:38.294 --> 00:03:40.373
+Typing them yourself is how it sticks.
+
+63
+00:03:41.823 --> 00:03:45.231
+Then test yourself on forty one real Git problems, and
+
+64
+00:03:45.231 --> 00:03:47.882
+climb the ranks from Newcomer to Git Boss.
+
+65
+00:03:49.232 --> 00:03:50.512
+Thanks for watching!
+
+66
+00:03:50.892 --> 00:03:54.647
+Learn Git from zero to advanced, for free, on BossGit.
+
+67
+00:03:55.027 --> 00:03:56.814
+The link is in the description.
+

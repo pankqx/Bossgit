@@ -1,0 +1,234 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:03.606
+You push a new branch for the first time, and Git refuses.
+
+2
+00:00:03.986 --> 00:00:06.342
+The current branch has no upstream branch.
+
+3
+00:00:06.722 --> 00:00:08.092
+What does that even mean?
+
+4
+00:00:08.472 --> 00:00:09.771
+Let's make it simple.
+
+5
+00:00:10.921 --> 00:00:15.315
+Welcome to BossGit, where you learn Git from zero to advanced, for free.
+
+6
+00:00:15.695 --> 00:00:17.480
+All the links are in the description.
+
+7
+00:00:18.730 --> 00:00:22.455
+Every lesson on BossGit comes with a real Git lab, right
+
+8
+00:00:22.455 --> 00:00:25.914
+beside it, so you can try each command as you learn.
+
+9
+00:00:27.264 --> 00:00:29.720
+In this video: git push and upstream.
+
+10
+00:00:30.100 --> 00:00:31.618
+Here is what you will learn.
+
+11
+00:00:32.468 --> 00:00:33.679
+What an upstream is.
+
+12
+00:00:34.059 --> 00:00:36.134
+How to push a new branch the first time.
+
+13
+00:00:36.514 --> 00:00:38.718
+And why plain git push works after that.
+
+14
+00:00:40.168 --> 00:00:42.081
+Here is your laptop, and GitHub.
+
+15
+00:00:42.461 --> 00:00:44.499
+Both have main, at commit B.
+
+16
+00:00:45.349 --> 00:00:48.262
+You make a new branch, called feature, and commit on it.
+
+17
+00:00:49.112 --> 00:00:51.179
+GitHub has never heard of feature.
+
+18
+00:00:51.559 --> 00:00:54.822
+And your feature branch has no partner on GitHub yet.
+
+19
+00:00:55.672 --> 00:00:59.320
+So when you run plain git push, Git does not know where to send it.
+
+20
+00:01:00.170 --> 00:01:02.302
+Git says your branch has no upstream.
+
+21
+00:01:02.682 --> 00:01:04.528
+What is it actually asking for?
+
+22
+00:01:10.378 --> 00:01:11.839
+The fix is one flag.
+
+23
+00:01:12.219 --> 00:01:15.270
+Push with dash u, and name the remote and the branch.
+
+24
+00:01:15.650 --> 00:01:16.915
+origin, feature.
+
+25
+00:01:17.765 --> 00:01:18.904
+Two things happen.
+
+26
+00:01:19.284 --> 00:01:21.975
+GitHub gets a feature branch, with your commit.
+
+27
+00:01:22.825 --> 00:01:26.227
+And your laptop gets a bookmark, origin slash feature.
+
+28
+00:01:26.607 --> 00:01:28.159
+Your branch now tracks it.
+
+29
+00:01:28.538 --> 00:01:30.445
+That partner is called the upstream.
+
+30
+00:01:34.295 --> 00:01:36.148
+Now plain commands just work.
+
+31
+00:01:36.998 --> 00:01:39.280
+Make another commit, and type git push.
+
+32
+00:01:39.660 --> 00:01:40.870
+No names needed.
+
+33
+00:01:41.250 --> 00:01:42.716
+Git knows the upstream.
+
+34
+00:01:43.566 --> 00:01:45.302
+git pull works the same way.
+
+35
+00:01:45.682 --> 00:01:49.544
+And git status tells you if you are ahead or behind your upstream.
+
+36
+00:01:50.394 --> 00:01:51.011
+Tip.
+
+37
+00:01:51.391 --> 00:01:54.313
+Set push dot auto setup remote to true, once.
+
+38
+00:01:54.693 --> 00:01:57.572
+Then even the first push of a new branch just works.
+
+39
+00:01:58.422 --> 00:01:59.451
+Let's recap.
+
+40
+00:02:00.301 --> 00:02:02.084
+A new branch has no upstream.
+
+41
+00:02:02.464 --> 00:02:06.262
+Push it the first time with dash u origin and the branch name.
+
+42
+00:02:06.642 --> 00:02:09.492
+That creates the branch on GitHub and pairs them.
+
+43
+00:02:09.872 --> 00:02:12.878
+After that, plain git push and git pull just work.
+
+44
+00:02:14.728 --> 00:02:15.577
+Quick check.
+
+45
+00:02:15.957 --> 00:02:19.776
+You made a branch called fix, and git push says no upstream branch.
+
+46
+00:02:20.156 --> 00:02:21.115
+What do you run?
+
+47
+00:02:26.965 --> 00:02:29.031
+git push dash u origin fix.
+
+48
+00:02:29.411 --> 00:02:32.888
+It creates fix on GitHub and sets it as the upstream.
+
+49
+00:02:33.268 --> 00:02:35.527
+Next time, plain git push is enough.
+
+50
+00:02:37.377 --> 00:02:38.743
+Now try it yourself.
+
+51
+00:02:39.123 --> 00:02:42.352
+Open the lesson called git push and upstream, in the
+
+52
+00:02:42.352 --> 00:02:45.395
+BossGit course, and type the commands in the lab.
+
+53
+00:02:45.775 --> 00:02:47.854
+Typing them yourself is how it sticks.
+
+54
+00:02:49.304 --> 00:02:52.712
+Then test yourself on forty one real Git problems, and
+
+55
+00:02:52.712 --> 00:02:55.362
+climb the ranks from Newcomer to Git Boss.
+
+56
+00:02:56.712 --> 00:02:57.993
+Thanks for watching!
+
+57
+00:02:58.373 --> 00:03:02.127
+Learn Git from zero to advanced, for free, on BossGit.
+
+58
+00:03:02.507 --> 00:03:04.295
+The link is in the description.
+

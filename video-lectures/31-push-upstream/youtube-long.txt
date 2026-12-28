@@ -1,0 +1,16 @@
+git push and upstream | Git explained simply
+
+You push a new branch for the first time, and Git refuses. The current branch has no upstream branch. What does that even mean? Let's make it simple.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "git push and upstream".
+
+Chapters
+0:00 Intro
+0:40 1 · A new branch
+1:10 2 · The first push
+1:34 3 · After that
+1:58 Recap
+2:15 Quick check
+
+#git #github #learngit #programming

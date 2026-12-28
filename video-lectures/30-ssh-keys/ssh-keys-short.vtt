@@ -1,0 +1,62 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:01.304
+Why does your GitHub
+
+2
+00:00:01.304 --> 00:00:02.919
+password fail when you push?
+
+3
+00:00:04.069 --> 00:00:05.457
+This is BossGit.
+
+4
+00:00:05.837 --> 00:00:08.631
+Learn Git from zero to advanced, for free.
+
+5
+00:00:09.681 --> 00:00:11.182
+GitHub doesn't take your
+
+6
+00:00:11.182 --> 00:00:12.745
+account password for Git.
+
+7
+00:00:13.125 --> 00:00:16.115
+Use a token, or an SSH key pair.
+
+8
+00:00:16.965 --> 00:00:19.336
+The private key stays on your laptop.
+
+9
+00:00:19.716 --> 00:00:22.491
+A copy of the public key goes to GitHub.
+
+10
+00:00:23.341 --> 00:00:26.289
+Make one with ssh keygen, then paste
+
+11
+00:00:26.289 --> 00:00:28.664
+the dot pub file into GitHub.
+
+12
+00:00:30.314 --> 00:00:31.648
+Thanks for watching!
+
+13
+00:00:32.028 --> 00:00:33.675
+Learn Git from zero to
+
+14
+00:00:33.675 --> 00:00:35.995
+advanced, for free, on BossGit.
+
+15
+00:00:36.375 --> 00:00:38.337
+The link is in the description.
+
