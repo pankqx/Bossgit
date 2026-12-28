@@ -1,0 +1,390 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:03.619
+You spent all morning building dark mode, on your own branch.
+
+2
+00:00:03.999 --> 00:00:06.641
+Then your teammate pushes a login fix to main.
+
+3
+00:00:07.021 --> 00:00:08.737
+Your branch is now behind.
+
+4
+00:00:09.117 --> 00:00:11.335
+So do you merge, or do you rebase?
+
+5
+00:00:12.485 --> 00:00:16.554
+Welcome to BossGit, where you learn Git from zero to advanced,
+
+6
+00:00:16.554 --> 00:00:19.901
+for free, with a real Git terminal in every lesson.
+
+7
+00:00:20.281 --> 00:00:22.068
+The link is in the description.
+
+8
+00:00:23.218 --> 00:00:26.422
+By the end of this video, you will know exactly what each
+
+9
+00:00:26.422 --> 00:00:29.345
+command does to your history, and which one to type.
+
+10
+00:00:30.495 --> 00:00:32.286
+Here is the story as a graph.
+
+11
+00:00:32.666 --> 00:00:34.310
+Main has commits A and B.
+
+12
+00:00:34.690 --> 00:00:37.975
+You branched off at B, and made two commits, C and D.
+
+13
+00:00:38.825 --> 00:00:41.482
+Meanwhile, your teammate pushed commit E to main.
+
+14
+00:00:41.862 --> 00:00:43.064
+The login fix.
+
+15
+00:00:43.914 --> 00:00:45.677
+You can see this split yourself.
+
+16
+00:00:46.057 --> 00:00:47.983
+Ask git log to draw the graph.
+
+17
+00:00:48.833 --> 00:00:50.338
+So here is the question.
+
+18
+00:00:50.718 --> 00:00:53.796
+How do you get E into your branch, without breaking your work?
+
+19
+00:00:59.646 --> 00:01:00.905
+Two lines of work.
+
+20
+00:01:01.285 --> 00:01:03.717
+You want the login fix inside your branch.
+
+21
+00:01:04.097 --> 00:01:05.963
+Git gives you two ways to do it.
+
+22
+00:01:09.812 --> 00:01:10.966
+Way one is merge.
+
+23
+00:01:11.346 --> 00:01:12.574
+Picture two rivers.
+
+24
+00:01:12.954 --> 00:01:17.018
+They flow side by side, then meet, and carry on as one river.
+
+25
+00:01:17.398 --> 00:01:19.126
+Nothing upstream is changed.
+
+26
+00:01:20.376 --> 00:01:23.568
+In Git, stay on your branch, and run git merge main.
+
+27
+00:01:24.418 --> 00:01:26.191
+Git makes one new commit, M.
+
+28
+00:01:26.571 --> 00:01:27.771
+And M is special.
+
+29
+00:01:28.151 --> 00:01:29.371
+It has two parents.
+
+30
+00:01:29.751 --> 00:01:31.548
+Your D, and the teammate's E.
+
+31
+00:01:32.398 --> 00:01:33.542
+You can prove it.
+
+32
+00:01:33.922 --> 00:01:37.464
+Print the raw commit object, and you will see two parent lines.
+
+33
+00:01:38.314 --> 00:01:40.093
+One parent line points at D.
+
+34
+00:01:40.473 --> 00:01:41.910
+The other points at E.
+
+35
+00:01:42.290 --> 00:01:44.120
+That is what a merge commit is.
+
+36
+00:01:44.970 --> 00:01:46.072
+Merge is safe.
+
+37
+00:01:46.452 --> 00:01:48.465
+Every old commit keeps its ID.
+
+38
+00:01:48.845 --> 00:01:52.641
+The cost is one extra knot in history, every time you do it.
+
+39
+00:01:56.491 --> 00:01:57.935
+Way two is rebase.
+
+40
+00:01:58.315 --> 00:02:00.335
+Picture your two commits as blocks.
+
+41
+00:02:00.715 --> 00:02:06.113
+Rebase lifts them off the old base, and sets them down on top of the newest one, E.
+
+42
+00:02:07.563 --> 00:02:09.369
+First, let's undo that merge.
+
+43
+00:02:09.749 --> 00:02:13.027
+ORIG_HEAD remembers where your branch was just before it.
+
+44
+00:02:13.877 --> 00:02:15.692
+Now type git rebase main.
+
+45
+00:02:16.542 --> 00:02:19.793
+Git replays your commits one at a time, on top of E.
+
+46
+00:02:20.173 --> 00:02:22.413
+C becomes a new commit, C prime.
+
+47
+00:02:22.793 --> 00:02:24.496
+Then D becomes D prime.
+
+48
+00:02:25.346 --> 00:02:26.343
+Quick question.
+
+49
+00:02:26.723 --> 00:02:28.407
+C moved onto a new parent.
+
+50
+00:02:28.787 --> 00:02:30.277
+Can it keep its old ID?
+
+51
+00:02:36.127 --> 00:02:37.256
+Look at the IDs.
+
+52
+00:02:37.636 --> 00:02:38.690
+They are all new.
+
+53
+00:02:39.070 --> 00:02:42.931
+A commit's ID is a fingerprint of its content and its parent.
+
+54
+00:02:43.311 --> 00:02:45.014
+New parent, new fingerprint.
+
+55
+00:02:45.864 --> 00:02:47.963
+The old C and D are left behind.
+
+56
+00:02:48.343 --> 00:02:50.069
+Nothing points at them anymore.
+
+57
+00:02:50.449 --> 00:02:52.249
+You get one clean, straight line.
+
+58
+00:02:52.629 --> 00:02:54.114
+But history was rewritten.
+
+59
+00:02:57.964 --> 00:02:59.788
+Here they are, side by side.
+
+60
+00:03:00.168 --> 00:03:02.757
+Merge keeps the true story, knots and all.
+
+61
+00:03:03.137 --> 00:03:06.999
+Rebase tells a tidy story, as if you started your work today.
+
+62
+00:03:08.649 --> 00:03:09.913
+Now, the one rule.
+
+63
+00:03:10.293 --> 00:03:13.280
+Never rebase commits that other people already have.
+
+64
+00:03:13.660 --> 00:03:17.344
+If a teammate built on your old C, and you replace it, your
+
+65
+00:03:17.344 --> 00:03:20.529
+histories stop matching, and things get messy fast.
+
+66
+00:03:21.979 --> 00:03:25.364
+But say the branch is only yours, and you already pushed it.
+
+67
+00:03:25.744 --> 00:03:28.043
+Let's read these commands line by line.
+
+68
+00:03:29.193 --> 00:03:30.061
+Line two.
+
+69
+00:03:30.441 --> 00:03:31.938
+Make sure you are on your branch.
+
+70
+00:03:32.788 --> 00:03:33.712
+Line three.
+
+71
+00:03:34.092 --> 00:03:36.180
+Replay your commits on top of main.
+
+72
+00:03:37.030 --> 00:03:37.920
+Line four.
+
+73
+00:03:38.300 --> 00:03:42.545
+A normal push is now rejected, because the old C and D are gone.
+
+74
+00:03:42.925 --> 00:03:47.149
+Force with lease overwrites only if nobody else pushed in the meantime.
+
+75
+00:03:47.999 --> 00:03:49.911
+And the last line is a pro tip.
+
+76
+00:03:50.291 --> 00:03:54.814
+It makes git pull rebase by default, so you skip those noisy merge commits.
+
+77
+00:03:56.264 --> 00:03:57.292
+Let's recap.
+
+78
+00:03:58.142 --> 00:04:01.961
+Merge joins two lines with one new commit that has two parents.
+
+79
+00:04:02.341 --> 00:04:06.117
+Rebase replants your commits as new copies, for a straight line.
+
+80
+00:04:06.497 --> 00:04:08.639
+Rebase only what you have not shared.
+
+81
+00:04:09.019 --> 00:04:12.985
+And after rebasing your own pushed branch, push with force with lease.
+
+82
+00:04:14.835 --> 00:04:15.684
+Quick check.
+
+83
+00:04:16.064 --> 00:04:18.846
+Your teammate already pulled your dark-mode branch.
+
+84
+00:04:19.226 --> 00:04:20.689
+Should you rebase it now?
+
+85
+00:04:26.539 --> 00:04:27.120
+No.
+
+86
+00:04:27.500 --> 00:04:28.951
+They have your old commits.
+
+87
+00:04:29.331 --> 00:04:32.787
+A rebase would replace them, and your histories would split.
+
+88
+00:04:33.167 --> 00:04:34.215
+Merge instead.
+
+89
+00:04:36.065 --> 00:04:37.431
+Now try it yourself.
+
+90
+00:04:37.811 --> 00:04:42.050
+Open the lesson called Rebase vs merge, side by side, in the
+
+91
+00:04:42.050 --> 00:04:45.512
+BossGit course, and type the commands in the lab.
+
+92
+00:04:45.892 --> 00:04:47.971
+Typing them yourself is how it sticks.
+
+93
+00:04:49.421 --> 00:04:52.829
+Then test yourself on forty one real Git problems, and
+
+94
+00:04:52.829 --> 00:04:55.480
+climb the ranks from Newcomer to Git Boss.
+
+95
+00:04:56.830 --> 00:04:58.110
+Thanks for watching!
+
+96
+00:04:58.490 --> 00:05:02.245
+Learn Git from zero to advanced, for free, on BossGit.
+
+97
+00:05:02.625 --> 00:05:04.412
+The link is in the description.
+

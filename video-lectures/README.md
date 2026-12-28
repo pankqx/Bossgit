@@ -1,11 +1,14 @@
 # BossGit video lectures
 
-Explainer videos for the BossGit course, in the poster style (cream paper, bold colours, one big visual per idea).
-Each topic has a long video (16:9, female voice, captions file) and a short (9:16, male voice, captions burned in).
+Explainer videos for the BossGit course, in the poster style: clear structure, simple explanation first, real commands
+explained line by line, arrows and zooms on the part being explained, pauses to think, and captions burned into every video.
 
-| Topic | Long | Short | Captions |
-|---|---|---|---|
-| Merge vs rebase | [merge-vs-rebase-long.mp4](merge-vs-rebase/merge-vs-rebase-long.mp4) | [merge-vs-rebase-short.mp4](merge-vs-rebase/merge-vs-rebase-short.mp4) | [long](merge-vs-rebase/merge-vs-rebase-long.vtt), [short](merge-vs-rebase/merge-vs-rebase-short.vtt) |
+- **long**: 16:9, female voice, chapters in `youtube-long.txt`.
+- **short**: 9:16, male voice, for YouTube Shorts and the 1-minute recap in each lesson.
+- Each folder also has a `.vtt` captions file and a ready YouTube title and description.
 
-Each topic folder also has the YouTube thumbnail and a ready title and description.
-Click a video file on GitHub, then "View raw" or the download button to watch it.
+To watch on GitHub: open a video file, then use the download button (or "View raw").
+
+| # | Topic | Long | Short | Thumbnail |
+|---|---|---|---|---|
+| 07 | Merge vs rebase | [long](07-rebase-vs-merge/rebase-vs-merge-long.mp4) | [short](07-rebase-vs-merge/rebase-vs-merge-short.mp4) | [thumbnail](07-rebase-vs-merge/rebase-vs-merge-thumbnail.jpg) |
