@@ -1,0 +1,16 @@
+Branch protection | Git explained simply
+
+One tired Friday, someone force pushes to main, and a week of work disappears. On a protected branch, that can't happen. GitHub simply says no.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "Branch protection and rulesets".
+
+Chapters
+0:00 Intro
+0:39 1 · The risk
+0:58 2 · The rules
+1:45 3 · A blocked push
+2:13 Recap
+2:29 Quick check
+
+#git #github #learngit #programming

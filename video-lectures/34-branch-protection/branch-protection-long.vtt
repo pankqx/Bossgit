@@ -1,0 +1,234 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:05.334
+One tired Friday, someone force pushes to main, and a week of work disappears.
+
+2
+00:00:05.714 --> 00:00:08.083
+On a protected branch, that can't happen.
+
+3
+00:00:08.463 --> 00:00:10.028
+GitHub simply says no.
+
+4
+00:00:11.178 --> 00:00:15.572
+Welcome to BossGit, where you learn Git from zero to advanced, for free.
+
+5
+00:00:15.952 --> 00:00:17.737
+All the links are in the description.
+
+6
+00:00:18.987 --> 00:00:22.712
+Every lesson on BossGit comes with a real Git lab, right
+
+7
+00:00:22.712 --> 00:00:26.171
+beside it, so you can try each command as you learn.
+
+8
+00:00:27.521 --> 00:00:29.638
+In this video: Branch protection.
+
+9
+00:00:30.018 --> 00:00:31.536
+Here is what you will learn.
+
+10
+00:00:32.386 --> 00:00:33.915
+What branch protection is.
+
+11
+00:00:34.295 --> 00:00:35.865
+The rules that matter most.
+
+12
+00:00:36.245 --> 00:00:38.001
+And what a blocked push looks like.
+
+13
+00:00:39.451 --> 00:00:44.677
+Without rules, anyone who can write to the repository can push anything to main.
+
+14
+00:00:45.057 --> 00:00:48.705
+Even a force push, that throws away other people's commits.
+
+15
+00:00:49.555 --> 00:00:50.248
+Watch.
+
+16
+00:00:50.628 --> 00:00:54.035
+One force push, and commits B and C are gone from main.
+
+17
+00:00:57.885 --> 00:01:02.856
+Branch protection is a set of rules on GitHub, for one branch, usually main.
+
+18
+00:01:03.236 --> 00:01:05.511
+GitHub checks every push against them.
+
+19
+00:01:06.661 --> 00:01:07.504
+Rule one.
+
+20
+00:01:07.884 --> 00:01:10.204
+Require a pull request before merging.
+
+21
+00:01:10.584 --> 00:01:12.577
+Nobody pushes to main directly.
+
+22
+00:01:12.957 --> 00:01:14.899
+Every change is reviewed first.
+
+23
+00:01:16.049 --> 00:01:16.941
+Rule two.
+
+24
+00:01:17.321 --> 00:01:18.576
+Require approvals.
+
+25
+00:01:18.956 --> 00:01:21.452
+For example, one teammate must approve.
+
+26
+00:01:22.502 --> 00:01:23.452
+Rule three.
+
+27
+00:01:23.832 --> 00:01:25.808
+Require status checks to pass.
+
+28
+00:01:26.188 --> 00:01:29.345
+If the tests are red, the merge button stays locked.
+
+29
+00:01:30.395 --> 00:01:31.315
+Rule four.
+
+30
+00:01:31.695 --> 00:01:34.660
+Block force pushes, and block deleting the branch.
+
+31
+00:01:35.810 --> 00:01:36.930
+The rules are on.
+
+32
+00:01:37.310 --> 00:01:39.597
+What happens if you push straight to main now?
+
+33
+00:01:45.447 --> 00:01:47.465
+Now try to push straight to main again.
+
+34
+00:01:48.315 --> 00:01:50.665
+GitHub rejects it, and tells you why.
+
+35
+00:01:51.045 --> 00:01:53.727
+Changes must be made through a pull request.
+
+36
+00:01:54.577 --> 00:01:55.880
+That's not a problem.
+
+37
+00:01:56.260 --> 00:01:57.737
+It's the system working.
+
+38
+00:01:58.117 --> 00:02:01.829
+Put the commit on a branch, push that, and open a pull request.
+
+39
+00:02:05.679 --> 00:02:08.517
+Rulesets are the newer version of the same idea.
+
+40
+00:02:08.897 --> 00:02:12.131
+They can protect many branches at once, and tags too.
+
+41
+00:02:12.981 --> 00:02:14.009
+Let's recap.
+
+42
+00:02:14.859 --> 00:02:17.142
+Branch protection puts rules on main.
+
+43
+00:02:17.522 --> 00:02:20.734
+Require a pull request, require approvals, require
+
+44
+00:02:20.734 --> 00:02:23.111
+green checks, and block force pushes.
+
+45
+00:02:23.491 --> 00:02:27.054
+A rejected push means, use a branch and a pull request.
+
+46
+00:02:28.904 --> 00:02:29.753
+Quick check.
+
+47
+00:02:30.133 --> 00:02:33.504
+Your push to main says protected branch update failed.
+
+48
+00:02:33.884 --> 00:02:34.854
+What do you do?
+
+49
+00:02:40.704 --> 00:02:45.248
+Move your commit to a new branch, push that branch, and open a pull request.
+
+50
+00:02:47.098 --> 00:02:48.463
+Now try it yourself.
+
+51
+00:02:48.843 --> 00:02:52.570
+Open the lesson called Branch protection and rulesets, in the
+
+52
+00:02:52.570 --> 00:02:55.563
+BossGit course, and type the commands in the lab.
+
+53
+00:02:55.943 --> 00:02:58.022
+Typing them yourself is how it sticks.
+
+54
+00:02:59.472 --> 00:03:02.880
+Then test yourself on forty one real Git problems, and
+
+55
+00:03:02.880 --> 00:03:05.531
+climb the ranks from Newcomer to Git Boss.
+
+56
+00:03:06.881 --> 00:03:08.161
+Thanks for watching!
+
+57
+00:03:08.541 --> 00:03:12.296
+Learn Git from zero to advanced, for free, on BossGit.
+
+58
+00:03:12.676 --> 00:03:14.463
+The link is in the description.
+

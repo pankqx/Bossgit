@@ -1,0 +1,246 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:03.106
+On a real team, nobody pushes straight to main.
+
+2
+00:00:03.486 --> 00:00:05.775
+Every change goes through a pull request.
+
+3
+00:00:06.155 --> 00:00:09.312
+It sounds formal, but it is just five simple steps.
+
+4
+00:00:09.692 --> 00:00:10.907
+Let's walk through them.
+
+5
+00:00:12.057 --> 00:00:16.451
+Welcome to BossGit, where you learn Git from zero to advanced, for free.
+
+6
+00:00:16.831 --> 00:00:18.616
+All the links are in the description.
+
+7
+00:00:19.866 --> 00:00:23.591
+Every lesson on BossGit comes with a real Git lab, right
+
+8
+00:00:23.591 --> 00:00:27.050
+beside it, so you can try each command as you learn.
+
+9
+00:00:28.400 --> 00:00:30.743
+In this video: The pull request flow.
+
+10
+00:00:31.123 --> 00:00:32.641
+Here is what you will learn.
+
+11
+00:00:33.491 --> 00:00:35.340
+Why teams use pull requests.
+
+12
+00:00:35.720 --> 00:00:38.028
+The five steps, from branch to merge.
+
+13
+00:00:38.408 --> 00:00:40.238
+And what happens after the merge.
+
+14
+00:00:41.688 --> 00:00:45.378
+A pull request is a request to merge your branch into main.
+
+15
+00:00:45.758 --> 00:00:48.651
+It's where your team reads your change, talks about
+
+16
+00:00:48.651 --> 00:00:50.921
+it, and runs the tests, before it lands.
+
+17
+00:00:52.071 --> 00:00:52.912
+Step one.
+
+18
+00:00:53.292 --> 00:00:55.248
+Start a branch from the latest main.
+
+19
+00:00:56.098 --> 00:00:57.000
+Step two.
+
+20
+00:00:57.380 --> 00:00:58.857
+Do the work, and commit it.
+
+21
+00:00:59.237 --> 00:01:00.600
+Small, clear commits.
+
+22
+00:01:01.450 --> 00:01:02.356
+Step three.
+
+23
+00:01:02.736 --> 00:01:04.282
+Push the branch to GitHub.
+
+24
+00:01:05.132 --> 00:01:06.008
+Step four.
+
+25
+00:01:06.388 --> 00:01:08.433
+Open the pull request on GitHub.
+
+26
+00:01:08.813 --> 00:01:11.813
+Give it a clear title, and say what changed, and why.
+
+27
+00:01:13.063 --> 00:01:14.052
+Step five.
+
+28
+00:01:14.432 --> 00:01:15.171
+Review.
+
+29
+00:01:15.551 --> 00:01:17.857
+Teammates leave comments and suggestions.
+
+30
+00:01:18.237 --> 00:01:19.788
+Tests run automatically.
+
+31
+00:01:20.168 --> 00:01:24.776
+You push fixes to the same branch, and the pull request updates by itself.
+
+32
+00:01:26.026 --> 00:01:29.716
+When it's approved and the checks are green, someone presses merge.
+
+33
+00:01:30.566 --> 00:01:32.336
+Your pull request is merged.
+
+34
+00:01:32.716 --> 00:01:34.565
+Is your laptop up to date now?
+
+35
+00:01:40.415 --> 00:01:41.867
+Now, after the merge.
+
+36
+00:01:42.248 --> 00:01:44.393
+Your main on the laptop is behind.
+
+37
+00:01:44.773 --> 00:01:46.278
+Switch to main, and pull.
+
+38
+00:01:47.128 --> 00:01:48.635
+And delete the old branch.
+
+39
+00:01:49.015 --> 00:01:50.742
+Its work is safe in main now.
+
+40
+00:01:54.592 --> 00:01:55.620
+Let's recap.
+
+41
+00:01:56.470 --> 00:01:58.099
+Branch from the latest main.
+
+42
+00:01:58.479 --> 00:01:59.540
+Commit your work.
+
+43
+00:01:59.920 --> 00:02:00.928
+Push the branch.
+
+44
+00:02:01.308 --> 00:02:02.814
+Open a pull request.
+
+45
+00:02:03.194 --> 00:02:04.960
+Review and fix, then merge.
+
+46
+00:02:05.340 --> 00:02:07.708
+Afterwards, pull main and delete the branch.
+
+47
+00:02:09.558 --> 00:02:10.407
+Quick check.
+
+48
+00:02:10.787 --> 00:02:13.923
+Your pull request got a comment asking for a change.
+
+49
+00:02:14.303 --> 00:02:16.243
+Do you open a new pull request?
+
+50
+00:02:22.093 --> 00:02:22.674
+No.
+
+51
+00:02:23.054 --> 00:02:25.401
+Commit the fix on the same branch and push.
+
+52
+00:02:25.781 --> 00:02:28.012
+The pull request updates by itself.
+
+53
+00:02:29.862 --> 00:02:31.228
+Now try it yourself.
+
+54
+00:02:31.608 --> 00:02:35.708
+Open the lesson called Branch, push, open a pull request, in the
+
+55
+00:02:35.708 --> 00:02:38.848
+BossGit course, and type the commands in the lab.
+
+56
+00:02:39.228 --> 00:02:41.307
+Typing them yourself is how it sticks.
+
+57
+00:02:42.757 --> 00:02:46.165
+Then test yourself on forty one real Git problems, and
+
+58
+00:02:46.165 --> 00:02:48.815
+climb the ranks from Newcomer to Git Boss.
+
+59
+00:02:50.165 --> 00:02:51.446
+Thanks for watching!
+
+60
+00:02:51.826 --> 00:02:55.580
+Learn Git from zero to advanced, for free, on BossGit.
+
+61
+00:02:55.960 --> 00:02:57.748
+The link is in the description.
+

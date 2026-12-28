@@ -1,0 +1,16 @@
+The pull request flow | Git explained simply
+
+On a real team, nobody pushes straight to main. Every change goes through a pull request. It sounds formal, but it is just five simple steps. Let's walk through them.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "Branch, push, open a pull request".
+
+Chapters
+0:00 Intro
+0:41 1 · Why
+0:52 2 · The five steps
+1:40 3 · After the merge
+1:54 Recap
+2:09 Quick check
+
+#git #github #learngit #programming

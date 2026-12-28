@@ -1,0 +1,266 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:03.393
+GitHub Flow, Git Flow, trunk-based development.
+
+2
+00:00:03.773 --> 00:00:05.830
+Teams argue about them all the time.
+
+3
+00:00:06.210 --> 00:00:08.394
+They are just three ways to use branches.
+
+4
+00:00:08.774 --> 00:00:10.599
+Here they are, side by side.
+
+5
+00:00:11.749 --> 00:00:16.143
+Welcome to BossGit, where you learn Git from zero to advanced, for free.
+
+6
+00:00:16.523 --> 00:00:18.308
+All the links are in the description.
+
+7
+00:00:19.558 --> 00:00:23.283
+Every lesson on BossGit comes with a real Git lab, right
+
+8
+00:00:23.283 --> 00:00:26.742
+beside it, so you can try each command as you learn.
+
+9
+00:00:28.092 --> 00:00:30.588
+In this video: Team workflows compared.
+
+10
+00:00:30.968 --> 00:00:32.486
+Here is what you will learn.
+
+11
+00:00:33.336 --> 00:00:34.377
+GitHub Flow.
+
+12
+00:00:34.757 --> 00:00:35.635
+Git Flow.
+
+13
+00:00:36.015 --> 00:00:37.474
+Trunk-based development.
+
+14
+00:00:37.853 --> 00:00:39.159
+And which one to pick.
+
+15
+00:00:40.609 --> 00:00:42.536
+GitHub Flow is the simplest.
+
+16
+00:00:42.916 --> 00:00:45.088
+There is one long-lived branch, main.
+
+17
+00:00:45.468 --> 00:00:47.332
+main is always ready to ship.
+
+18
+00:00:48.182 --> 00:00:52.960
+For each change, you make a short branch, open a pull request, and merge it back.
+
+19
+00:00:53.340 --> 00:00:54.467
+Then you deploy.
+
+20
+00:00:55.317 --> 00:00:56.976
+And again for the next change.
+
+21
+00:00:57.356 --> 00:01:00.858
+Short branches, small pull requests, main always green.
+
+22
+00:01:01.238 --> 00:01:03.377
+Most teams on GitHub work like this.
+
+23
+00:01:07.227 --> 00:01:08.771
+One branch for everything.
+
+24
+00:01:09.151 --> 00:01:10.826
+Is that enough for a big team?
+
+25
+00:01:16.676 --> 00:01:19.620
+Git Flow has more branches, each with a job.
+
+26
+00:01:20.470 --> 00:01:22.682
+main only holds released versions.
+
+27
+00:01:23.062 --> 00:01:24.977
+Daily work goes into develop.
+
+28
+00:01:25.357 --> 00:01:28.090
+Each feature gets its own branch off develop.
+
+29
+00:01:28.940 --> 00:01:32.723
+When it's time to ship, a release branch is cut from develop,
+
+30
+00:01:32.723 --> 00:01:35.700
+tested, and merged into main with a version tag.
+
+31
+00:01:36.080 --> 00:01:39.044
+Urgent fixes go on hotfix branches from main.
+
+32
+00:01:39.894 --> 00:01:41.866
+It's careful and clear, but heavy.
+
+33
+00:01:42.246 --> 00:01:45.770
+It fits software with planned releases, like apps in a store.
+
+34
+00:01:46.150 --> 00:01:49.688
+For websites that ship every day, it is usually too much.
+
+35
+00:01:53.538 --> 00:01:55.998
+Trunk-based development goes the other way.
+
+36
+00:01:56.378 --> 00:01:59.391
+Everyone commits to main, the trunk, very often.
+
+37
+00:01:59.771 --> 00:02:01.008
+At least once a day.
+
+38
+00:02:01.858 --> 00:02:04.770
+Branches, if any, live for hours, not weeks.
+
+39
+00:02:05.150 --> 00:02:08.318
+Unfinished features hide behind feature flags, so they
+
+40
+00:02:08.318 --> 00:02:10.782
+can be merged before they are switched on.
+
+41
+00:02:11.632 --> 00:02:13.669
+It needs strong automatic tests.
+
+42
+00:02:14.049 --> 00:02:17.941
+In return, there are almost no big merges, and no merge hell.
+
+43
+00:02:21.791 --> 00:02:22.779
+So which one?
+
+44
+00:02:23.159 --> 00:02:25.812
+For most projects, start with GitHub Flow.
+
+45
+00:02:26.192 --> 00:02:27.793
+It is simple and it works.
+
+46
+00:02:28.173 --> 00:02:31.102
+Use Git Flow only if you ship planned versions.
+
+47
+00:02:31.482 --> 00:02:34.214
+Move toward trunk-based when your tests are strong.
+
+48
+00:02:35.664 --> 00:02:36.692
+Let's recap.
+
+49
+00:02:37.542 --> 00:02:41.936
+GitHub Flow uses one main and short branches with pull requests.
+
+50
+00:02:42.316 --> 00:02:47.116
+Git Flow adds develop, release and hotfix branches, for planned releases.
+
+51
+00:02:47.496 --> 00:02:50.719
+Trunk-based means tiny changes to main every day,
+
+52
+00:02:50.719 --> 00:02:53.086
+with feature flags and strong tests.
+
+53
+00:02:54.936 --> 00:02:55.785
+Quick check.
+
+54
+00:02:56.165 --> 00:02:58.606
+Your team ships a website many times a day.
+
+55
+00:02:58.986 --> 00:03:02.180
+Which workflow fits better, Git Flow or GitHub Flow?
+
+56
+00:03:08.030 --> 00:03:09.973
+GitHub Flow, or trunk-based.
+
+57
+00:03:10.353 --> 00:03:14.897
+Git Flow is built for planned releases, and is too heavy for daily shipping.
+
+58
+00:03:16.747 --> 00:03:18.113
+Now try it yourself.
+
+59
+00:03:18.493 --> 00:03:21.555
+Open the lesson called GitHub Flow, in the BossGit
+
+60
+00:03:21.555 --> 00:03:24.067
+course, and type the commands in the lab.
+
+61
+00:03:24.447 --> 00:03:26.525
+Typing them yourself is how it sticks.
+
+62
+00:03:27.975 --> 00:03:31.383
+Then test yourself on forty one real Git problems, and
+
+63
+00:03:31.383 --> 00:03:34.034
+climb the ranks from Newcomer to Git Boss.
+
+64
+00:03:35.384 --> 00:03:36.664
+Thanks for watching!
+
+65
+00:03:37.044 --> 00:03:40.799
+Learn Git from zero to advanced, for free, on BossGit.
+
+66
+00:03:41.179 --> 00:03:42.966
+The link is in the description.
+

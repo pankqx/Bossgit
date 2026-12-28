@@ -42,3 +42,6 @@ To watch on GitHub: open a video file, then use the download button (or "View ra
 | 29 | Semantic versioning | [long](29-semver/semver-long.mp4) | [short](29-semver/semver-short.mp4) | [thumbnail](29-semver/semver-thumbnail.jpg) |
 | 30 | SSH keys, simply | [long](30-ssh-keys/ssh-keys-long.mp4) | [short](30-ssh-keys/ssh-keys-short.mp4) | [thumbnail](30-ssh-keys/ssh-keys-thumbnail.jpg) |
 | 31 | git push and upstream | [long](31-push-upstream/push-upstream-long.mp4) | [short](31-push-upstream/push-upstream-short.mp4) | [thumbnail](31-push-upstream/push-upstream-thumbnail.jpg) |
+| 32 | The pull request flow | [long](32-pull-request-flow/pull-request-flow-long.mp4) | [short](32-pull-request-flow/pull-request-flow-short.mp4) | [thumbnail](32-pull-request-flow/pull-request-flow-thumbnail.jpg) |
+| 33 | Team workflows compared | [long](33-team-workflows/team-workflows-long.mp4) | [short](33-team-workflows/team-workflows-short.mp4) | [thumbnail](33-team-workflows/team-workflows-thumbnail.jpg) |
+| 34 | Branch protection | [long](34-branch-protection/branch-protection-long.mp4) | [short](34-branch-protection/branch-protection-short.mp4) | [thumbnail](34-branch-protection/branch-protection-thumbnail.jpg) |

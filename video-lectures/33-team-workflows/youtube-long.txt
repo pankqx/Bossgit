@@ -1,0 +1,16 @@
+Team workflows compared | Git explained simply
+
+GitHub Flow, Git Flow, trunk-based development. Teams argue about them all the time. They are just three ways to use branches. Here they are, side by side.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "GitHub Flow".
+
+Chapters
+0:00 Intro
+0:40 1 · GitHub Flow
+1:16 2 · Git Flow
+1:53 3 · Trunk-based
+2:22 4 · Which one
+2:55 Quick check
+
+#git #github #learngit #programming
