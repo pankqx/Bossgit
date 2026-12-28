@@ -1,0 +1,7 @@
+Shallow and partial clones #shorts
+
+Cloning a giant repository takes forever? Download less.
+
+Learn Git from zero to advanced, for free: https://bossgit.com
+
+#git #github #coding #shorts

@@ -1,0 +1,58 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.979
+Fixing the same conflict again and again?
+
+2
+00:00:04.129 --> 00:00:05.517
+This is BossGit.
+
+3
+00:00:05.897 --> 00:00:08.691
+Learn Git from zero to advanced, for free.
+
+4
+00:00:09.741 --> 00:00:10.975
+Turn on rerere.
+
+5
+00:00:11.355 --> 00:00:14.306
+It stands for reuse recorded resolution.
+
+6
+00:00:15.156 --> 00:00:17.497
+The first time you fix a conflict,
+
+7
+00:00:17.497 --> 00:00:19.493
+Git records how you fixed it.
+
+8
+00:00:20.343 --> 00:00:23.189
+Next time the same conflict appears,
+
+9
+00:00:23.189 --> 00:00:25.482
+during a rebase or merge, Git
+
+10
+00:00:25.482 --> 00:00:27.617
+applies your fix by itself.
+
+11
+00:00:29.067 --> 00:00:30.402
+Thanks for watching!
+
+12
+00:00:30.782 --> 00:00:32.428
+Learn Git from zero to
+
+13
+00:00:32.428 --> 00:00:34.749
+advanced, for free, on BossGit.
+
+14
+00:00:35.129 --> 00:00:37.090
+The link is in the description.
+

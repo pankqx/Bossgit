@@ -1,0 +1,62 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:01.923
+How does Git store years of
+
+2
+00:00:01.923 --> 00:00:03.697
+history in so little space?
+
+3
+00:00:04.847 --> 00:00:06.235
+This is BossGit.
+
+4
+00:00:06.615 --> 00:00:09.409
+Learn Git from zero to advanced, for free.
+
+5
+00:00:10.459 --> 00:00:13.590
+Every new object starts as its own small file.
+
+6
+00:00:13.970 --> 00:00:15.292
+A loose object.
+
+7
+00:00:16.142 --> 00:00:18.764
+Later, Git packs them into one packfile.
+
+8
+00:00:19.143 --> 00:00:21.295
+Similar files are stored as small
+
+9
+00:00:21.295 --> 00:00:23.120
+differences, and compressed.
+
+10
+00:00:23.970 --> 00:00:26.784
+That is why a clone of a huge project
+
+11
+00:00:26.784 --> 00:00:28.913
+is often surprisingly small.
+
+12
+00:00:30.363 --> 00:00:31.698
+Thanks for watching!
+
+13
+00:00:32.078 --> 00:00:33.725
+Learn Git from zero to
+
+14
+00:00:33.725 --> 00:00:36.045
+advanced, for free, on BossGit.
+
+15
+00:00:36.425 --> 00:00:38.386
+The link is in the description.
+

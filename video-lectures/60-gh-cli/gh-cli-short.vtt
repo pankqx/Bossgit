@@ -1,0 +1,54 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:03.134
+Do GitHub things without leaving the terminal.
+
+2
+00:00:04.284 --> 00:00:05.672
+This is BossGit.
+
+3
+00:00:06.052 --> 00:00:08.846
+Learn Git from zero to advanced, for free.
+
+4
+00:00:09.896 --> 00:00:12.960
+gh is GitHub's own command line tool.
+
+5
+00:00:13.340 --> 00:00:15.856
+Log in once with gh auth login.
+
+6
+00:00:16.706 --> 00:00:19.940
+gh pr create opens a pull request.
+
+7
+00:00:20.320 --> 00:00:22.374
+gh pr list shows them.
+
+8
+00:00:22.754 --> 00:00:26.054
+gh pr checkout grabs a teammate's branch.
+
+9
+00:00:26.904 --> 00:00:29.398
+And gh issue list shows the issues.
+
+10
+00:00:30.848 --> 00:00:32.182
+Thanks for watching!
+
+11
+00:00:32.562 --> 00:00:34.209
+Learn Git from zero to
+
+12
+00:00:34.209 --> 00:00:36.529
+advanced, for free, on BossGit.
+
+13
+00:00:36.909 --> 00:00:38.870
+The link is in the description.
+

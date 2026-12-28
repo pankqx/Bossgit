@@ -1,0 +1,70 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:01.941
+Why does every line show as
+
+2
+00:00:01.941 --> 00:00:04.195
+changed, when you changed nothing?
+
+3
+00:00:05.345 --> 00:00:06.733
+This is BossGit.
+
+4
+00:00:07.113 --> 00:00:09.908
+Learn Git from zero to advanced, for free.
+
+5
+00:00:10.958 --> 00:00:13.272
+Windows ends lines with two
+
+6
+00:00:13.272 --> 00:00:15.415
+hidden characters, CR LF.
+
+7
+00:00:15.795 --> 00:00:18.135
+Mac and Linux use one, LF.
+
+8
+00:00:18.515 --> 00:00:21.038
+Mix them, and every line looks changed.
+
+9
+00:00:21.888 --> 00:00:24.068
+Fix it for the whole team with a
+
+10
+00:00:24.068 --> 00:00:25.635
+dot gitattributes file.
+
+11
+00:00:26.015 --> 00:00:27.938
+Star, text equals auto.
+
+12
+00:00:28.788 --> 00:00:31.844
+Git then stores LF in the repository, and
+
+13
+00:00:31.844 --> 00:00:34.527
+gives each computer what it expects.
+
+14
+00:00:35.977 --> 00:00:37.311
+Thanks for watching!
+
+15
+00:00:37.691 --> 00:00:39.338
+Learn Git from zero to
+
+16
+00:00:39.338 --> 00:00:41.658
+advanced, for free, on BossGit.
+
+17
+00:00:42.038 --> 00:00:44.000
+The link is in the description.
+

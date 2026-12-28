@@ -1,0 +1,7 @@
+Loose objects vs packfiles #shorts
+
+How does Git store years of history in so little space?
+
+Learn Git from zero to advanced, for free: https://bossgit.com
+
+#git #github #coding #shorts

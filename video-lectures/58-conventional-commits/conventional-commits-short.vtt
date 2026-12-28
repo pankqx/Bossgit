@@ -1,0 +1,58 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.514
+Commit messages that tools can read.
+
+2
+00:00:03.664 --> 00:00:05.052
+This is BossGit.
+
+3
+00:00:05.432 --> 00:00:08.227
+Learn Git from zero to advanced, for free.
+
+4
+00:00:09.277 --> 00:00:12.319
+Start each message with a type, and a colon.
+
+5
+00:00:12.699 --> 00:00:14.233
+feat for a new feature.
+
+6
+00:00:14.613 --> 00:00:16.066
+fix for a bug fix.
+
+7
+00:00:16.916 --> 00:00:19.983
+Others are docs, test, refactor and chore.
+
+8
+00:00:20.363 --> 00:00:23.537
+An exclamation mark means a breaking change.
+
+9
+00:00:24.387 --> 00:00:27.015
+Now tools can write your changelog, and
+
+10
+00:00:27.015 --> 00:00:28.969
+pick the next version number.
+
+11
+00:00:30.419 --> 00:00:31.754
+Thanks for watching!
+
+12
+00:00:32.134 --> 00:00:33.780
+Learn Git from zero to
+
+13
+00:00:33.780 --> 00:00:36.101
+advanced, for free, on BossGit.
+
+14
+00:00:36.481 --> 00:00:38.442
+The link is in the description.
+

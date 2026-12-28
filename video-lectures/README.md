@@ -12,7 +12,7 @@ To watch on GitHub: open a video file, then use the download button (or "View ra
 | # | Topic | Long | Short | Thumbnail |
 |---|---|---|---|---|
 | 01 | The three areas of Git | [long](01-three-areas/three-areas-long.mp4) | [short](01-three-areas/three-areas-short.mp4) | [thumbnail](01-three-areas/three-areas-thumbnail.jpg) |
-| 02 | 02-commits | [long](02-commits/commits-long.mp4) | [short](02-commits/commits-short.mp4) | [thumbnail](02-commits/commits-thumbnail.jpg) |
+| 02 | What a commit really is | [long](02-commits/commits-long.mp4) | [short](02-commits/commits-short.mp4) | [thumbnail](02-commits/commits-thumbnail.jpg) |
 | 03 | Branches are just labels | [long](03-branches/branches-long.mp4) | [short](03-branches/branches-short.mp4) | [thumbnail](03-branches/branches-thumbnail.jpg) |
 | 04 | HEAD and detached HEAD | [long](04-head-detached/head-detached-long.mp4) | [short](04-head-detached/head-detached-short.mp4) | [thumbnail](04-head-detached/head-detached-thumbnail.jpg) |
 | 05 | Fast-forward vs three-way merge | [long](05-ff-vs-3way/ff-vs-3way-long.mp4) | [short](05-ff-vs-3way/ff-vs-3way-short.mp4) | [thumbnail](05-ff-vs-3way/ff-vs-3way-thumbnail.jpg) |
@@ -68,3 +68,16 @@ To watch on GitHub: open a video file, then use the download button (or "View ra
 | 55 | Close issues from a PR | - | [short](55-closing-issues/closing-issues-short.mp4) | - |
 | 56 | Markdown you will use | - | [short](56-markdown/markdown-short.mp4) | - |
 | 57 | CODEOWNERS | - | [short](57-codeowners/codeowners-short.mp4) | - |
+| 58 | Conventional Commits | - | [short](58-conventional-commits/conventional-commits-short.mp4) | - |
+| 59 | Licenses, plainly | - | [short](59-licenses/licenses-short.mp4) | - |
+| 60 | The gh tool | - | [short](60-gh-cli/gh-cli-short.mp4) | - |
+| 61 | git rerere | - | [short](61-rerere/rerere-short.mp4) | - |
+| 62 | Git aliases | - | [short](62-aliases/aliases-short.mp4) | - |
+| 63 | Line endings | - | [short](63-line-endings/line-endings-short.mp4) | - |
+| 64 | Two-factor authentication | - | [short](64-2fa/2fa-short.mp4) | - |
+| 65 | Signed commits | - | [short](65-signed-commits/signed-commits-short.mp4) | - |
+| 66 | Secret scanning | - | [short](66-secret-scanning/secret-scanning-short.mp4) | - |
+| 67 | Dependabot | - | [short](67-dependabot/dependabot-short.mp4) | - |
+| 68 | Loose objects vs packfiles | - | [short](68-packfiles/packfiles-short.mp4) | - |
+| 69 | git gc and prune | - | [short](69-gc-prune/gc-prune-short.mp4) | - |
+| 70 | Shallow and partial clones | - | [short](70-shallow-partial/shallow-partial-short.mp4) | - |

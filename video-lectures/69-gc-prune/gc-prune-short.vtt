@@ -1,0 +1,62 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.450
+Where do deleted commits really go?
+
+2
+00:00:03.600 --> 00:00:04.988
+This is BossGit.
+
+3
+00:00:05.368 --> 00:00:08.162
+Learn Git from zero to advanced, for free.
+
+4
+00:00:09.212 --> 00:00:11.525
+A commit that no branch, tag or
+
+5
+00:00:11.525 --> 00:00:13.912
+reflog points to is unreachable.
+
+6
+00:00:14.292 --> 00:00:16.387
+It is not deleted right away.
+
+7
+00:00:17.237 --> 00:00:19.071
+git gc tidies up.
+
+8
+00:00:19.451 --> 00:00:22.037
+It packs objects, and after a grace
+
+9
+00:00:22.037 --> 00:00:24.697
+period, prunes the unreachable ones.
+
+10
+00:00:25.547 --> 00:00:29.122
+That grace period, about two weeks by default, is
+
+11
+00:00:29.122 --> 00:00:31.749
+why the reflog can still rescue you.
+
+12
+00:00:33.199 --> 00:00:34.533
+Thanks for watching!
+
+13
+00:00:34.913 --> 00:00:36.560
+Learn Git from zero to
+
+14
+00:00:36.560 --> 00:00:38.880
+advanced, for free, on BossGit.
+
+15
+00:00:39.260 --> 00:00:41.221
+The link is in the description.
+

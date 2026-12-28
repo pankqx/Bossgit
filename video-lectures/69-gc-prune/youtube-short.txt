@@ -1,0 +1,7 @@
+git gc and prune #shorts
+
+Where do deleted commits really go?
+
+Learn Git from zero to advanced, for free: https://bossgit.com
+
+#git #github #coding #shorts

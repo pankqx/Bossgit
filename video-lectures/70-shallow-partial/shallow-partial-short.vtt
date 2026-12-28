@@ -1,0 +1,62 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:03.295
+Cloning a giant repository takes forever?
+
+2
+00:00:03.675 --> 00:00:04.829
+Download less.
+
+3
+00:00:05.979 --> 00:00:07.367
+This is BossGit.
+
+4
+00:00:07.747 --> 00:00:10.541
+Learn Git from zero to advanced, for free.
+
+5
+00:00:11.591 --> 00:00:14.504
+A shallow clone, with dash dash depth 1,
+
+6
+00:00:14.504 --> 00:00:16.908
+downloads only the latest commit.
+
+7
+00:00:17.288 --> 00:00:18.665
+Great for CI.
+
+8
+00:00:19.515 --> 00:00:22.997
+A partial clone keeps all the history, but downloads
+
+9
+00:00:22.997 --> 00:00:25.542
+file contents only when you need them.
+
+10
+00:00:26.392 --> 00:00:28.876
+For daily work, the partial clone is
+
+11
+00:00:28.876 --> 00:00:30.671
+usually the better choice.
+
+12
+00:00:32.121 --> 00:00:33.455
+Thanks for watching!
+
+13
+00:00:33.835 --> 00:00:35.482
+Learn Git from zero to
+
+14
+00:00:35.482 --> 00:00:37.802
+advanced, for free, on BossGit.
+
+15
+00:00:38.182 --> 00:00:40.143
+The link is in the description.
+

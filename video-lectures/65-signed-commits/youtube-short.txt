@@ -1,0 +1,7 @@
+Signed commits #shorts
+
+Anyone can type your name into a commit. A signature proves it was really you.
+
+Learn Git from zero to advanced, for free: https://bossgit.com
+
+#git #github #coding #shorts
