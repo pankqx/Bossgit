@@ -1,0 +1,7 @@
+git merge --abort #shorts
+
+Stuck in a messy merge conflict? There is an undo button.
+
+Learn Git from zero to advanced, for free: https://bossgit.com
+
+#git #github #coding #shorts

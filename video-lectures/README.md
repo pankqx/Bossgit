@@ -57,3 +57,14 @@ To watch on GitHub: open a video file, then use the download button (or "View ra
 | 44 | Reading git status | - | [short](44-git-status/git-status-short.mp4) | - |
 | 45 | git log, made readable | - | [short](45-git-log/git-log-short.mp4) | - |
 | 46 | git show | - | [short](46-git-show/git-show-short.mp4) | - |
+| 47 | git blame | - | [short](47-git-blame/git-blame-short.mp4) | - |
+| 48 | Create and switch branches | - | [short](48-switch-create/switch-create-short.mp4) | - |
+| 49 | List, rename, delete branches | - | [short](49-list-rename-delete/list-rename-delete-short.mp4) | - |
+| 50 | git merge --abort | - | [short](50-merge-abort/merge-abort-short.mp4) | - |
+| 51 | Merge strategies, plainly | - | [short](51-merge-strategies/merge-strategies-short.mp4) | - |
+| 52 | Bring back an old file | - | [short](52-bring-back-a-file/bring-back-a-file-short.mp4) | - |
+| 53 | git clone and origin | - | [short](53-clone-origin/clone-origin-short.mp4) | - |
+| 54 | Draft pull requests | - | [short](54-draft-prs/draft-prs-short.mp4) | - |
+| 55 | Close issues from a PR | - | [short](55-closing-issues/closing-issues-short.mp4) | - |
+| 56 | Markdown you will use | - | [short](56-markdown/markdown-short.mp4) | - |
+| 57 | CODEOWNERS | - | [short](57-codeowners/codeowners-short.mp4) | - |

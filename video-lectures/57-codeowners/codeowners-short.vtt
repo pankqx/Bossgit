@@ -1,0 +1,62 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.533
+Get the right person to review every
+
+2
+00:00:02.533 --> 00:00:04.386
+pull request, automatically.
+
+3
+00:00:05.536 --> 00:00:06.924
+This is BossGit.
+
+4
+00:00:07.304 --> 00:00:10.099
+Learn Git from zero to advanced, for free.
+
+5
+00:00:11.149 --> 00:00:13.090
+Add a file called CODEOWNERS.
+
+6
+00:00:13.470 --> 00:00:16.025
+Each line is a pattern, and an owner.
+
+7
+00:00:16.875 --> 00:00:19.698
+When a pull request touches those files,
+
+8
+00:00:19.698 --> 00:00:22.028
+GitHub asks that owner to review.
+
+9
+00:00:22.878 --> 00:00:25.094
+The last line that matches wins.
+
+10
+00:00:25.474 --> 00:00:27.822
+With branch protection, an owner's
+
+11
+00:00:27.822 --> 00:00:29.548
+approval can be required.
+
+12
+00:00:30.998 --> 00:00:32.333
+Thanks for watching!
+
+13
+00:00:32.713 --> 00:00:34.359
+Learn Git from zero to
+
+14
+00:00:34.359 --> 00:00:36.680
+advanced, for free, on BossGit.
+
+15
+00:00:37.060 --> 00:00:39.021
+The link is in the description.
+

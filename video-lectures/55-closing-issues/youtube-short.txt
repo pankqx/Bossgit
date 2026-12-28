@@ -1,0 +1,7 @@
+Close issues from a PR #shorts
+
+Close an issue automatically, when your fix is merged.
+
+Learn Git from zero to advanced, for free: https://bossgit.com
+
+#git #github #coding #shorts

@@ -1,0 +1,70 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:01.618
+ort, ours, theirs.
+
+2
+00:00:01.998 --> 00:00:04.002
+What do merge strategies mean?
+
+3
+00:00:05.152 --> 00:00:06.540
+This is BossGit.
+
+4
+00:00:06.920 --> 00:00:09.714
+Learn Git from zero to advanced, for free.
+
+5
+00:00:10.764 --> 00:00:14.077
+By default, Git uses a strategy called ort.
+
+6
+00:00:14.457 --> 00:00:16.717
+It finds the common ancestor,
+
+7
+00:00:16.717 --> 00:00:18.587
+and combines both sides.
+
+8
+00:00:18.967 --> 00:00:21.090
+You almost never need another.
+
+9
+00:00:21.940 --> 00:00:24.594
+When a conflict happens, dash X ours
+
+10
+00:00:24.594 --> 00:00:26.954
+keeps your side for those lines.
+
+11
+00:00:27.334 --> 00:00:29.957
+Dash X theirs keeps the incoming side.
+
+12
+00:00:30.807 --> 00:00:32.115
+Use them with care.
+
+13
+00:00:32.495 --> 00:00:34.539
+They choose for you, without asking.
+
+14
+00:00:35.989 --> 00:00:37.324
+Thanks for watching!
+
+15
+00:00:37.704 --> 00:00:39.350
+Learn Git from zero to
+
+16
+00:00:39.350 --> 00:00:41.671
+advanced, for free, on BossGit.
+
+17
+00:00:42.051 --> 00:00:44.012
+The link is in the description.
+

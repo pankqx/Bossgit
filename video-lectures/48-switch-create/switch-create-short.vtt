@@ -1,0 +1,58 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.040
+Make a branch and jump onto
+
+2
+00:00:02.040 --> 00:00:03.370
+it, in one command.
+
+3
+00:00:04.520 --> 00:00:05.908
+This is BossGit.
+
+4
+00:00:06.288 --> 00:00:09.083
+Learn Git from zero to advanced, for free.
+
+5
+00:00:10.133 --> 00:00:12.891
+git switch dash c, and a name, creates a
+
+6
+00:00:12.891 --> 00:00:14.892
+branch and moves you onto it.
+
+7
+00:00:15.742 --> 00:00:17.760
+New commits now go on search.
+
+8
+00:00:18.140 --> 00:00:19.789
+main stays where it was.
+
+9
+00:00:20.639 --> 00:00:22.643
+git switch main takes you back.
+
+10
+00:00:23.023 --> 00:00:26.112
+No dash c, because main already exists.
+
+11
+00:00:27.562 --> 00:00:28.897
+Thanks for watching!
+
+12
+00:00:29.277 --> 00:00:30.924
+Learn Git from zero to
+
+13
+00:00:30.924 --> 00:00:33.244
+advanced, for free, on BossGit.
+
+14
+00:00:33.624 --> 00:00:35.585
+The link is in the description.
+

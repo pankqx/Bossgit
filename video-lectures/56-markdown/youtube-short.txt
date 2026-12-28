@@ -1,0 +1,7 @@
+Markdown you will use #shorts
+
+Every README on GitHub uses Markdown. Here is all you need.
+
+Learn Git from zero to advanced, for free: https://bossgit.com
+
+#git #github #coding #shorts

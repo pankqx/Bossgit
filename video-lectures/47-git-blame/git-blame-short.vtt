@@ -1,0 +1,54 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:01.900
+Who wrote this line, and why?
+
+2
+00:00:03.050 --> 00:00:04.438
+This is BossGit.
+
+3
+00:00:04.818 --> 00:00:07.612
+Learn Git from zero to advanced, for free.
+
+4
+00:00:08.662 --> 00:00:11.054
+git blame shows, for every line, the
+
+5
+00:00:11.054 --> 00:00:13.246
+commit, the author, and the date.
+
+6
+00:00:14.096 --> 00:00:16.380
+Then git show that commit, to read
+
+7
+00:00:16.380 --> 00:00:18.396
+the message that explains why.
+
+8
+00:00:19.246 --> 00:00:22.746
+Add dash w to ignore spaces, and dash C to
+
+9
+00:00:22.746 --> 00:00:25.663
+follow code moved from other files.
+
+10
+00:00:27.113 --> 00:00:28.447
+Thanks for watching!
+
+11
+00:00:28.827 --> 00:00:30.474
+Learn Git from zero to
+
+12
+00:00:30.474 --> 00:00:32.794
+advanced, for free, on BossGit.
+
+13
+00:00:33.174 --> 00:00:35.136
+The link is in the description.
+

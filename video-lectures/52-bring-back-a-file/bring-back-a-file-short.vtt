@@ -1,0 +1,62 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.061
+You broke a file last week.
+
+2
+00:00:02.441 --> 00:00:04.148
+Get the old version back.
+
+3
+00:00:05.298 --> 00:00:06.686
+This is BossGit.
+
+4
+00:00:07.066 --> 00:00:09.860
+Learn Git from zero to advanced, for free.
+
+5
+00:00:10.910 --> 00:00:13.000
+Find a commit where the file was
+
+6
+00:00:13.000 --> 00:00:14.632
+still good, with git log.
+
+7
+00:00:15.482 --> 00:00:18.245
+Then git restore, with dash dash source and
+
+8
+00:00:18.245 --> 00:00:20.236
+that commit, and the file name.
+
+9
+00:00:21.086 --> 00:00:23.113
+Only that one file goes back.
+
+10
+00:00:23.493 --> 00:00:24.944
+Everything else stays.
+
+11
+00:00:25.324 --> 00:00:26.457
+Then commit it.
+
+12
+00:00:27.907 --> 00:00:29.242
+Thanks for watching!
+
+13
+00:00:29.622 --> 00:00:31.268
+Learn Git from zero to
+
+14
+00:00:31.268 --> 00:00:33.589
+advanced, for free, on BossGit.
+
+15
+00:00:33.969 --> 00:00:35.930
+The link is in the description.
+

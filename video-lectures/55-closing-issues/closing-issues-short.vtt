@@ -1,0 +1,58 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.125
+Close an issue automatically,
+
+2
+00:00:02.125 --> 00:00:03.759
+when your fix is merged.
+
+3
+00:00:04.909 --> 00:00:06.297
+This is BossGit.
+
+4
+00:00:06.677 --> 00:00:09.471
+Learn Git from zero to advanced, for free.
+
+5
+00:00:10.521 --> 00:00:13.093
+In your pull request description, write
+
+6
+00:00:13.093 --> 00:00:15.005
+fixes, then the issue number.
+
+7
+00:00:15.385 --> 00:00:17.338
+Like, fixes hash 42.
+
+8
+00:00:18.188 --> 00:00:21.548
+When the pull request is merged into the main
+
+9
+00:00:21.548 --> 00:00:24.460
+branch, GitHub closes issue 42 for you.
+
+10
+00:00:25.310 --> 00:00:27.413
+Closes and resolves work too.
+
+11
+00:00:28.863 --> 00:00:30.198
+Thanks for watching!
+
+12
+00:00:30.578 --> 00:00:32.224
+Learn Git from zero to
+
+13
+00:00:32.224 --> 00:00:34.545
+advanced, for free, on BossGit.
+
+14
+00:00:34.925 --> 00:00:36.886
+The link is in the description.
+

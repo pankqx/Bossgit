@@ -1,0 +1,58 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.450
+What does git clone actually give you?
+
+2
+00:00:03.600 --> 00:00:04.988
+This is BossGit.
+
+3
+00:00:05.368 --> 00:00:08.162
+Learn Git from zero to advanced, for free.
+
+4
+00:00:09.212 --> 00:00:11.048
+git clone copies a whole
+
+5
+00:00:11.048 --> 00:00:12.807
+repository from GitHub.
+
+6
+00:00:13.187 --> 00:00:15.008
+Every commit, every branch.
+
+7
+00:00:15.858 --> 00:00:18.216
+It also remembers where it came from.
+
+8
+00:00:18.596 --> 00:00:20.647
+That address is called origin.
+
+9
+00:00:21.497 --> 00:00:23.231
+So later, git pull and git
+
+10
+00:00:23.231 --> 00:00:24.699
+push know where to go.
+
+11
+00:00:26.149 --> 00:00:27.483
+Thanks for watching!
+
+12
+00:00:27.863 --> 00:00:29.510
+Learn Git from zero to
+
+13
+00:00:29.510 --> 00:00:31.830
+advanced, for free, on BossGit.
+
+14
+00:00:32.210 --> 00:00:34.171
+The link is in the description.
+

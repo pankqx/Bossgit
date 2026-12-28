@@ -1,0 +1,7 @@
+git blame #shorts
+
+Who wrote this line, and why?
+
+Learn Git from zero to advanced, for free: https://bossgit.com
+
+#git #github #coding #shorts
