@@ -1,0 +1,318 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:04.643
+Your branch is full of commits like, fix typo, and oops, and fix again.
+
+2
+00:00:05.023 --> 00:00:07.468
+Before you share it, you can clean it up, so it
+
+3
+00:00:07.468 --> 00:00:09.705
+looks like you got it right the first time.
+
+4
+00:00:10.855 --> 00:00:15.250
+Welcome to BossGit, where you learn Git from zero to advanced, for free.
+
+5
+00:00:15.630 --> 00:00:17.414
+All the links are in the description.
+
+6
+00:00:18.664 --> 00:00:22.390
+Every lesson on BossGit comes with a real Git lab, right
+
+7
+00:00:22.390 --> 00:00:25.849
+beside it, so you can try each command as you learn.
+
+8
+00:00:27.199 --> 00:00:29.600
+In this video: Interactive rebase.
+
+9
+00:00:29.980 --> 00:00:31.498
+Here is what you will learn.
+
+10
+00:00:32.348 --> 00:00:34.204
+What interactive rebase is.
+
+11
+00:00:34.584 --> 00:00:36.183
+How to read the to-do list.
+
+12
+00:00:36.563 --> 00:00:38.995
+How to squash, reword and drop commits.
+
+13
+00:00:39.375 --> 00:00:40.896
+And the one rule to follow.
+
+14
+00:00:42.346 --> 00:00:43.945
+Here is your login branch.
+
+15
+00:00:44.325 --> 00:00:46.088
+Three commits on top of main.
+
+16
+00:00:46.468 --> 00:00:47.697
+Add login form.
+
+17
+00:00:48.077 --> 00:00:49.108
+Fix typo.
+
+18
+00:00:49.488 --> 00:00:50.690
+And add tests.
+
+19
+00:00:51.540 --> 00:00:53.822
+That fix typo commit is just noise.
+
+20
+00:00:54.202 --> 00:00:56.649
+It really belongs inside the first commit.
+
+21
+00:00:57.029 --> 00:00:59.516
+And add tests deserves a clearer message.
+
+22
+00:01:00.366 --> 00:01:03.332
+Interactive rebase lets you edit a list of your
+
+23
+00:01:03.332 --> 00:01:06.361
+commits, and Git replays them the way you asked.
+
+24
+00:01:10.211 --> 00:01:13.389
+Run git rebase, with dash i, and HEAD tilde three.
+
+25
+00:01:13.769 --> 00:01:16.392
+That means, let me edit my last three commits.
+
+26
+00:01:17.242 --> 00:01:19.695
+Git opens your editor with a to-do list.
+
+27
+00:01:20.075 --> 00:01:21.646
+One line for each commit.
+
+28
+00:01:22.026 --> 00:01:24.414
+Careful, the oldest commit is at the top.
+
+29
+00:01:25.264 --> 00:01:28.003
+Each line starts with a word that says what to do.
+
+30
+00:01:28.383 --> 00:01:30.777
+Pick means, keep this commit as it is.
+
+31
+00:01:31.627 --> 00:01:35.787
+To melt fix typo into the commit above it, change its word to squash.
+
+32
+00:01:36.637 --> 00:01:40.231
+To change the message of add tests, change pick to reword.
+
+33
+00:01:41.081 --> 00:01:44.175
+You can also move lines to change the order, or
+
+34
+00:01:44.175 --> 00:01:46.809
+use drop, to delete a commit completely.
+
+35
+00:01:47.659 --> 00:01:49.150
+One line says fixup.
+
+36
+00:01:49.530 --> 00:01:51.415
+What do you think happens to that commit?
+
+37
+00:01:57.265 --> 00:01:58.997
+Save, and close the editor.
+
+38
+00:01:59.377 --> 00:02:01.656
+Now Git replays the list from the top.
+
+39
+00:02:02.506 --> 00:02:07.910
+First, add login form and fix typo are melted together into one new commit.
+
+40
+00:02:08.290 --> 00:02:10.086
+Git asks you for its message.
+
+41
+00:02:10.936 --> 00:02:13.022
+Then add tests is replayed on top.
+
+42
+00:02:13.402 --> 00:02:15.991
+Git stops, and lets you write a better message.
+
+43
+00:02:16.371 --> 00:02:17.980
+Say, test the login form.
+
+44
+00:02:18.830 --> 00:02:21.198
+The login label moves to the new tip.
+
+45
+00:02:21.578 --> 00:02:24.364
+Two clean commits, instead of three messy ones.
+
+46
+00:02:25.214 --> 00:02:27.345
+Notice the new commits have new IDs.
+
+47
+00:02:27.725 --> 00:02:29.675
+Rebase never edits commits.
+
+48
+00:02:30.055 --> 00:02:31.165
+It makes new ones.
+
+49
+00:02:32.015 --> 00:02:33.262
+Two safety tips.
+
+50
+00:02:34.112 --> 00:02:37.954
+If something goes wrong halfway, git rebase with dash dash
+
+51
+00:02:37.954 --> 00:02:41.067
+abort puts everything back, exactly how it was.
+
+52
+00:02:44.917 --> 00:02:45.957
+And the big rule.
+
+53
+00:02:46.337 --> 00:02:49.900
+Only clean up commits that you have not pushed and shared yet.
+
+54
+00:02:50.280 --> 00:02:53.500
+Rewriting shared commits causes trouble for everyone else.
+
+55
+00:02:57.350 --> 00:02:59.654
+Here are the commands, line by line.
+
+56
+00:03:00.804 --> 00:03:03.849
+Line one opens the list of your last three commits.
+
+57
+00:03:04.699 --> 00:03:06.495
+pick keeps a commit as it is.
+
+58
+00:03:07.345 --> 00:03:11.805
+fixup melts the typo fix into the commit above it, and drops its message.
+
+59
+00:03:12.655 --> 00:03:16.185
+And reword keeps the commit, but lets you change its message.
+
+60
+00:03:17.035 --> 00:03:18.063
+Let's recap.
+
+61
+00:03:18.913 --> 00:03:23.606
+git rebase dash i opens a to-do list of your commits, oldest first.
+
+62
+00:03:23.986 --> 00:03:25.203
+Pick keeps a commit.
+
+63
+00:03:25.583 --> 00:03:27.716
+Squash melts it into the one above.
+
+64
+00:03:28.096 --> 00:03:29.805
+Reword changes the message.
+
+65
+00:03:30.185 --> 00:03:31.406
+Drop removes it.
+
+66
+00:03:31.786 --> 00:03:33.928
+And only rewrite what you have not shared.
+
+67
+00:03:35.778 --> 00:03:36.627
+Quick check.
+
+68
+00:03:37.007 --> 00:03:40.847
+In the to-do list, which word combines a commit with the one above it?
+
+69
+00:03:46.697 --> 00:03:47.467
+Squash.
+
+70
+00:03:47.847 --> 00:03:52.348
+It melts the commit into the one above, and lets you write one message for both.
+
+71
+00:03:54.198 --> 00:03:55.564
+Now try it yourself.
+
+72
+00:03:55.944 --> 00:03:59.005
+Open the lesson called Interactive rebase, in the
+
+73
+00:03:59.005 --> 00:04:02.066
+BossGit course, and type the commands in the lab.
+
+74
+00:04:02.446 --> 00:04:04.525
+Typing them yourself is how it sticks.
+
+75
+00:04:05.975 --> 00:04:09.383
+Then test yourself on forty one real Git problems, and
+
+76
+00:04:09.383 --> 00:04:12.034
+climb the ranks from Newcomer to Git Boss.
+
+77
+00:04:13.384 --> 00:04:14.664
+Thanks for watching!
+
+78
+00:04:15.044 --> 00:04:18.799
+Learn Git from zero to advanced, for free, on BossGit.
+
+79
+00:04:19.179 --> 00:04:20.966
+The link is in the description.
+

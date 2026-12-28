@@ -1,0 +1,16 @@
+Merge conflicts, calmly | Git explained simply
+
+You try to merge, and suddenly your file is full of strange arrows, and Git says conflict. Don't panic. A conflict is just Git asking you one simple question.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "Why conflicts happen".
+
+Chapters
+0:00 Intro
+0:44 1 · Why conflicts happen
+1:49 2 · Reading the markers
+2:35 3 · Fixing it
+3:28 4 · Fewer conflicts
+3:45 Quick check
+
+#git #github #learngit #programming

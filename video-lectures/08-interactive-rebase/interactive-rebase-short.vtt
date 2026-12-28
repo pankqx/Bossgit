@@ -1,0 +1,70 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:01.633
+Three messy commits?
+
+2
+00:00:02.013 --> 00:00:03.738
+Turn them into one clean
+
+3
+00:00:03.738 --> 00:00:05.678
+commit, before anyone sees.
+
+4
+00:00:06.828 --> 00:00:08.216
+This is BossGit.
+
+5
+00:00:08.596 --> 00:00:11.390
+Learn Git from zero to advanced, for free.
+
+6
+00:00:12.440 --> 00:00:15.158
+Run git rebase dash i, and Git shows
+
+7
+00:00:15.158 --> 00:00:17.347
+a to-do list of your commits.
+
+8
+00:00:18.197 --> 00:00:20.652
+Change pick to squash, and that commit
+
+9
+00:00:20.652 --> 00:00:22.461
+melts into the one above it.
+
+10
+00:00:23.311 --> 00:00:24.537
+Save and close.
+
+11
+00:00:24.917 --> 00:00:27.797
+Git replays the list as fresh, clean commits.
+
+12
+00:00:28.647 --> 00:00:30.481
+Just remember: only clean up
+
+13
+00:00:30.481 --> 00:00:32.578
+commits you have not pushed yet.
+
+14
+00:00:34.228 --> 00:00:35.562
+Thanks for watching!
+
+15
+00:00:35.942 --> 00:00:37.589
+Learn Git from zero to
+
+16
+00:00:37.589 --> 00:00:39.909
+advanced, for free, on BossGit.
+
+17
+00:00:40.289 --> 00:00:42.251
+The link is in the description.
+

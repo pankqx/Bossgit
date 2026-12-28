@@ -1,0 +1,17 @@
+Interactive rebase | Git explained simply
+
+Your branch is full of commits like, fix typo, and oops, and fix again. Before you share it, you can clean it up, so it looks like you got it right the first time.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "Interactive rebase".
+
+Chapters
+0:00 Intro
+0:42 1 · The messy branch
+1:00 2 · The to-do list
+1:57 3 · Git replays it
+2:32 4 · Stay safe
+3:17 Recap
+3:36 Quick check
+
+#git #github #learngit #programming

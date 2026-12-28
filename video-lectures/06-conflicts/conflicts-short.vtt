@@ -1,0 +1,82 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.344
+Merge conflicts are not errors.
+
+2
+00:00:02.724 --> 00:00:04.021
+They are questions.
+
+3
+00:00:05.171 --> 00:00:06.559
+This is BossGit.
+
+4
+00:00:06.939 --> 00:00:09.733
+Learn Git from zero to advanced, for free.
+
+5
+00:00:10.783 --> 00:00:12.777
+Two branches changed the same
+
+6
+00:00:12.777 --> 00:00:14.427
+line, in different ways.
+
+7
+00:00:15.277 --> 00:00:17.489
+When you merge, Git can't choose for you.
+
+8
+00:00:17.869 --> 00:00:20.222
+So it writes both versions into the
+
+9
+00:00:20.222 --> 00:00:22.105
+file, between these markers.
+
+10
+00:00:22.955 --> 00:00:24.569
+The top is your branch.
+
+11
+00:00:24.949 --> 00:00:27.061
+The bottom is the one coming in.
+
+12
+00:00:27.911 --> 00:00:29.421
+Edit it to what you want.
+
+13
+00:00:29.801 --> 00:00:31.238
+Delete the markers.
+
+14
+00:00:31.618 --> 00:00:33.527
+Then git add, and git commit.
+
+15
+00:00:33.907 --> 00:00:34.606
+Done.
+
+16
+00:00:35.456 --> 00:00:38.479
+A conflict is just Git asking you a question.
+
+17
+00:00:40.129 --> 00:00:41.463
+Thanks for watching!
+
+18
+00:00:41.843 --> 00:00:43.490
+Learn Git from zero to
+
+19
+00:00:43.490 --> 00:00:45.810
+advanced, for free, on BossGit.
+
+20
+00:00:46.190 --> 00:00:48.152
+The link is in the description.
+

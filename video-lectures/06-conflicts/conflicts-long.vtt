@@ -1,0 +1,342 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:03.377
+You try to merge, and suddenly your file is full of
+
+2
+00:00:03.377 --> 00:00:05.782
+strange arrows, and Git says conflict.
+
+3
+00:00:06.162 --> 00:00:07.073
+Don't panic.
+
+4
+00:00:07.453 --> 00:00:11.033
+A conflict is just Git asking you one simple question.
+
+5
+00:00:12.183 --> 00:00:16.578
+Welcome to BossGit, where you learn Git from zero to advanced, for free.
+
+6
+00:00:16.958 --> 00:00:18.742
+All the links are in the description.
+
+7
+00:00:19.992 --> 00:00:23.718
+Every lesson on BossGit comes with a real Git lab, right
+
+8
+00:00:23.718 --> 00:00:27.177
+beside it, so you can try each command as you learn.
+
+9
+00:00:28.527 --> 00:00:31.196
+In this video: Merge conflicts, calmly.
+
+10
+00:00:31.576 --> 00:00:33.094
+Here is what you will learn.
+
+11
+00:00:33.944 --> 00:00:35.309
+Why conflicts happen.
+
+12
+00:00:35.689 --> 00:00:37.565
+How to read the strange markers.
+
+13
+00:00:37.945 --> 00:00:39.939
+How to fix one, step by step.
+
+14
+00:00:40.319 --> 00:00:42.619
+And a few habits that make conflicts rare.
+
+15
+00:00:44.069 --> 00:00:45.516
+Let's start with a story.
+
+16
+00:00:45.896 --> 00:00:48.440
+Two branches begin at the same commit, A.
+
+17
+00:00:48.820 --> 00:00:50.508
+Here is a page in commit A.
+
+18
+00:00:50.888 --> 00:00:52.425
+Its title says Welcome.
+
+19
+00:00:53.275 --> 00:00:57.447
+On the main branch, a teammate changes that title to, Welcome back.
+
+20
+00:00:58.297 --> 00:01:02.648
+On your feature branch, you change the very same line, in a different way.
+
+21
+00:01:03.028 --> 00:01:04.034
+Hello, friend.
+
+22
+00:01:04.884 --> 00:01:08.812
+When you merge, Git looks back at the commit where the two branches split.
+
+23
+00:01:09.192 --> 00:01:10.352
+Here, that is A.
+
+24
+00:01:10.732 --> 00:01:12.430
+Git calls it the merge base.
+
+25
+00:01:13.280 --> 00:01:15.487
+For every line, Git asks one thing.
+
+26
+00:01:15.867 --> 00:01:16.976
+Who changed it?
+
+27
+00:01:17.356 --> 00:01:19.928
+If only one side changed a line, easy.
+
+28
+00:01:20.308 --> 00:01:23.005
+Git takes that change for you, automatically.
+
+29
+00:01:26.855 --> 00:01:29.430
+But here, both sides changed the same line.
+
+30
+00:01:29.810 --> 00:01:31.864
+Git cannot know which title you want.
+
+31
+00:01:32.244 --> 00:01:33.734
+So it stops, and asks you.
+
+32
+00:01:34.114 --> 00:01:35.675
+That's all a conflict is.
+
+33
+00:01:39.525 --> 00:01:41.778
+Both branches changed the same line.
+
+34
+00:01:42.158 --> 00:01:43.542
+Which one should Git keep?
+
+35
+00:01:49.392 --> 00:01:50.586
+Let's see it happen.
+
+36
+00:01:50.966 --> 00:01:53.349
+We are on main, and we merge feature in.
+
+37
+00:01:54.199 --> 00:01:58.956
+Git stops, and writes both versions into the file, between three marker lines.
+
+38
+00:01:59.806 --> 00:02:03.487
+The top part, under the line that says HEAD, is your current branch.
+
+39
+00:02:03.867 --> 00:02:04.810
+That is main.
+
+40
+00:02:05.660 --> 00:02:09.987
+The bottom part, under the equals signs, is what is coming in from feature.
+
+41
+00:02:10.837 --> 00:02:13.521
+And the last marker line closes the conflict.
+
+42
+00:02:13.901 --> 00:02:14.936
+Three markers.
+
+43
+00:02:15.316 --> 00:02:16.294
+Two versions.
+
+44
+00:02:16.674 --> 00:02:17.695
+One question.
+
+45
+00:02:18.545 --> 00:02:22.279
+If you are not sure which files have conflicts, run git status.
+
+46
+00:02:22.659 --> 00:02:24.992
+U U means both sides changed this file.
+
+47
+00:02:25.842 --> 00:02:27.830
+So who decides which line wins?
+
+48
+00:02:28.210 --> 00:02:29.262
+Git, or you?
+
+49
+00:02:35.112 --> 00:02:36.332
+Now let's fix it.
+
+50
+00:02:37.182 --> 00:02:38.024
+Step one.
+
+51
+00:02:38.404 --> 00:02:40.984
+Edit the file into the version you really want.
+
+52
+00:02:41.364 --> 00:02:45.235
+You can keep your side, keep their side, or write a mix of both.
+
+53
+00:02:46.085 --> 00:02:46.987
+Step two.
+
+54
+00:02:47.367 --> 00:02:50.829
+Delete all the marker lines, and anything you don't want to keep.
+
+55
+00:02:51.209 --> 00:02:52.927
+The file should look normal again.
+
+56
+00:02:53.777 --> 00:02:54.682
+Step three.
+
+57
+00:02:55.062 --> 00:02:56.862
+Stage the file with git add.
+
+58
+00:02:57.242 --> 00:03:00.229
+That is how you tell Git, this conflict is settled.
+
+59
+00:03:04.079 --> 00:03:04.954
+Step four.
+
+60
+00:03:05.334 --> 00:03:06.912
+Commit, to finish the merge.
+
+61
+00:03:07.762 --> 00:03:08.947
+Here is the result.
+
+62
+00:03:09.327 --> 00:03:11.253
+A merge commit, with two parents.
+
+63
+00:03:11.633 --> 00:03:15.113
+It joins both lines of history, and it holds your answer.
+
+64
+00:03:15.963 --> 00:03:20.055
+And if you ever get lost halfway, run git merge with the abort flag.
+
+65
+00:03:20.435 --> 00:03:24.275
+It puts everything back, the way it was before you started the merge.
+
+66
+00:03:28.125 --> 00:03:29.427
+Conflicts are normal.
+
+67
+00:03:29.807 --> 00:03:31.740
+But a few habits make them much rarer.
+
+68
+00:03:32.590 --> 00:03:35.046
+Bring the latest main into your branch often.
+
+69
+00:03:35.426 --> 00:03:37.613
+Keep your branches small, and short-lived.
+
+70
+00:03:37.993 --> 00:03:43.049
+And don't reformat whole files in a feature branch, because that touches every line.
+
+71
+00:03:44.899 --> 00:03:45.748
+Quick check.
+
+72
+00:03:46.128 --> 00:03:48.731
+You fixed the file and deleted the markers.
+
+73
+00:03:49.111 --> 00:03:50.977
+What must you run before git commit?
+
+74
+00:03:56.827 --> 00:03:57.657
+git add.
+
+75
+00:03:58.037 --> 00:04:02.559
+Staging the file is how you tell Git the conflict in that file is resolved.
+
+76
+00:04:02.939 --> 00:04:03.974
+Then you commit.
+
+77
+00:04:05.824 --> 00:04:07.189
+Now try it yourself.
+
+78
+00:04:07.569 --> 00:04:10.714
+Open the lesson called Why conflicts happen, in the
+
+79
+00:04:10.714 --> 00:04:13.735
+BossGit course, and type the commands in the lab.
+
+80
+00:04:14.115 --> 00:04:16.194
+Typing them yourself is how it sticks.
+
+81
+00:04:17.644 --> 00:04:21.052
+Then test yourself on forty one real Git problems, and
+
+82
+00:04:21.052 --> 00:04:23.702
+climb the ranks from Newcomer to Git Boss.
+
+83
+00:04:25.052 --> 00:04:26.333
+Thanks for watching!
+
+84
+00:04:26.713 --> 00:04:30.467
+Learn Git from zero to advanced, for free, on BossGit.
+
+85
+00:04:30.847 --> 00:04:32.635
+The link is in the description.
+
