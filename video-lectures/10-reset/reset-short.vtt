@@ -1,0 +1,82 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.736
+git reset has three modes, and mixing
+
+2
+00:00:02.736 --> 00:00:04.902
+them up can cost you your work.
+
+3
+00:00:06.052 --> 00:00:07.440
+This is BossGit.
+
+4
+00:00:07.820 --> 00:00:10.615
+Learn Git from zero to advanced, for free.
+
+5
+00:00:11.665 --> 00:00:13.518
+Commit C holds some edits.
+
+6
+00:00:13.898 --> 00:00:15.668
+Watch where those edits go.
+
+7
+00:00:16.518 --> 00:00:18.393
+Soft moves the branch back.
+
+8
+00:00:18.773 --> 00:00:20.733
+The edits land in the staging
+
+9
+00:00:20.733 --> 00:00:22.625
+area, ready to commit again.
+
+10
+00:00:23.475 --> 00:00:26.446
+Mixed, the default, also unstages them.
+
+11
+00:00:26.826 --> 00:00:28.673
+The edits stay in your files.
+
+12
+00:00:29.523 --> 00:00:31.799
+Hard wipes them from your files too.
+
+13
+00:00:32.179 --> 00:00:35.074
+Anything you never committed is gone for good.
+
+14
+00:00:35.924 --> 00:00:37.295
+Already pushed the commit?
+
+15
+00:00:37.675 --> 00:00:38.952
+Then don't reset.
+
+16
+00:00:39.332 --> 00:00:40.696
+Use git revert.
+
+17
+00:00:42.346 --> 00:00:43.680
+Thanks for watching!
+
+18
+00:00:44.060 --> 00:00:45.707
+Learn Git from zero to
+
+19
+00:00:45.707 --> 00:00:48.027
+advanced, for free, on BossGit.
+
+20
+00:00:48.407 --> 00:00:50.368
+The link is in the description.
+

@@ -1,0 +1,7 @@
+git reset: soft, mixed, hard #shorts
+
+git reset has three modes, and mixing them up can cost you your work.
+
+Learn Git from zero to advanced, for free: https://bossgit.com
+
+#git #github #coding #shorts

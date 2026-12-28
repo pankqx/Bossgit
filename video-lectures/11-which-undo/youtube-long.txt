@@ -1,0 +1,17 @@
+restore vs revert vs reset | Git explained simply
+
+You made a mistake in Git, and now you have three commands that all sound like undo. Restore. Revert. Reset. Pick the wrong one, and you make things worse. Let's make the choice easy.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "Which undo do I need?".
+
+Chapters
+0:00 Intro
+0:48 The question
+0:58 1 · git restore
+1:50 2 · git revert
+2:21 3 · git reset
+3:08 Recap
+3:31 Quick check
+
+#git #github #learngit #programming

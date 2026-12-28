@@ -1,0 +1,334 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:05.206
+You made a mistake in Git, and now you have three commands that all sound like undo.
+
+2
+00:00:05.586 --> 00:00:06.385
+Restore.
+
+3
+00:00:06.765 --> 00:00:07.537
+Revert.
+
+4
+00:00:07.917 --> 00:00:08.652
+Reset.
+
+5
+00:00:09.032 --> 00:00:11.506
+Pick the wrong one, and you make things worse.
+
+6
+00:00:11.886 --> 00:00:13.522
+Let's make the choice easy.
+
+7
+00:00:14.672 --> 00:00:19.067
+Welcome to BossGit, where you learn Git from zero to advanced, for free.
+
+8
+00:00:19.447 --> 00:00:21.231
+All the links are in the description.
+
+9
+00:00:22.481 --> 00:00:26.207
+Every lesson on BossGit comes with a real Git lab, right
+
+10
+00:00:26.207 --> 00:00:29.666
+beside it, so you can try each command as you learn.
+
+11
+00:00:31.016 --> 00:00:34.408
+In this video: restore vs revert vs reset.
+
+12
+00:00:34.788 --> 00:00:36.306
+Here is what you will learn.
+
+13
+00:00:37.156 --> 00:00:38.771
+git restore, for files.
+
+14
+00:00:39.151 --> 00:00:41.050
+git revert, for shared commits.
+
+15
+00:00:41.430 --> 00:00:43.495
+git reset, for local commits.
+
+16
+00:00:43.875 --> 00:00:46.324
+And one question that picks the right one.
+
+17
+00:00:47.774 --> 00:00:50.408
+The secret is to ask one question first.
+
+18
+00:00:50.788 --> 00:00:52.060
+Where is the mistake?
+
+19
+00:00:52.440 --> 00:00:54.425
+Is it in a file you have not committed?
+
+20
+00:00:54.805 --> 00:00:56.781
+Or is it already inside a commit?
+
+21
+00:00:58.131 --> 00:00:58.950
+Case one.
+
+22
+00:00:59.330 --> 00:01:02.340
+The mistake is in a file you have not committed yet.
+
+23
+00:01:03.190 --> 00:01:06.387
+You edited app dot js, it's all broken, and you
+
+24
+00:01:06.387 --> 00:01:08.972
+just want the last saved version back.
+
+25
+00:01:09.822 --> 00:01:14.020
+git restore, with the file name, throws away your edits in the working
+
+26
+00:01:14.020 --> 00:01:17.499
+folder, and brings back the version from the staging area.
+
+27
+00:01:18.349 --> 00:01:19.057
+Careful.
+
+28
+00:01:19.437 --> 00:01:23.163
+Those edits were never saved in a commit, so they are gone for good.
+
+29
+00:01:23.543 --> 00:01:25.249
+Only restore when you are sure.
+
+30
+00:01:29.099 --> 00:01:31.291
+And if you staged a file by mistake?
+
+31
+00:01:31.671 --> 00:01:35.917
+git restore with the staged flag takes it back out of the staging area.
+
+32
+00:01:36.297 --> 00:01:37.922
+Your edits stay in your file.
+
+33
+00:01:38.302 --> 00:01:39.560
+Nothing is lost.
+
+34
+00:01:40.410 --> 00:01:42.217
+The bad commit is already pushed.
+
+35
+00:01:42.597 --> 00:01:43.890
+Can you just delete it?
+
+36
+00:01:49.740 --> 00:01:50.645
+Case two.
+
+37
+00:01:51.025 --> 00:01:53.990
+The mistake is in a commit, and you already pushed it.
+
+38
+00:01:54.370 --> 00:01:55.855
+Other people may have it.
+
+39
+00:01:56.705 --> 00:01:59.961
+You can't delete it, because that would rewrite shared history.
+
+40
+00:02:00.341 --> 00:02:03.538
+Instead, git revert makes a brand new commit, that
+
+41
+00:02:03.538 --> 00:02:06.032
+does the exact opposite of the bad one.
+
+42
+00:02:06.882 --> 00:02:09.975
+If C added a line, the revert commit removes it.
+
+43
+00:02:10.355 --> 00:02:11.834
+History stays honest.
+
+44
+00:02:12.214 --> 00:02:15.035
+The mistake is still there, followed by its fix.
+
+45
+00:02:15.415 --> 00:02:17.145
+And everyone can simply pull.
+
+46
+00:02:20.995 --> 00:02:21.904
+Case three.
+
+47
+00:02:22.284 --> 00:02:25.100
+The mistake is in a commit you have not pushed yet.
+
+48
+00:02:25.480 --> 00:02:26.649
+Only you have it.
+
+49
+00:02:27.499 --> 00:02:29.159
+Then you are free to rewrite it.
+
+50
+00:02:29.539 --> 00:02:33.464
+git reset moves your branch back, as if the commit never happened.
+
+51
+00:02:34.314 --> 00:02:36.511
+With soft, the changes stay staged.
+
+52
+00:02:36.891 --> 00:02:38.897
+With mixed, they stay in your files.
+
+53
+00:02:39.277 --> 00:02:41.062
+With hard, they are thrown away.
+
+54
+00:02:41.442 --> 00:02:43.331
+We have a whole video on those three.
+
+55
+00:02:47.181 --> 00:02:49.485
+Here are the commands, line by line.
+
+56
+00:02:50.635 --> 00:02:53.273
+Line two throws away your edits to one file.
+
+57
+00:02:53.653 --> 00:02:54.898
+Only in your folder.
+
+58
+00:02:55.748 --> 00:02:59.272
+Line four adds a new commit that reverses the bad one.
+
+59
+00:02:59.652 --> 00:03:02.783
+History stays honest, so it is safe after pushing.
+
+60
+00:03:03.633 --> 00:03:07.822
+And line six moves your branch back, for commits nobody else has.
+
+61
+00:03:08.672 --> 00:03:10.236
+So here is the cheat sheet.
+
+62
+00:03:11.086 --> 00:03:13.164
+Mistake in a file, not committed?
+
+63
+00:03:13.544 --> 00:03:14.527
+git restore.
+
+64
+00:03:14.907 --> 00:03:17.014
+Mistake in a commit you already pushed?
+
+65
+00:03:17.394 --> 00:03:18.368
+git revert.
+
+66
+00:03:18.748 --> 00:03:20.761
+Mistake in a commit only you have?
+
+67
+00:03:21.141 --> 00:03:22.144
+git reset.
+
+68
+00:03:24.194 --> 00:03:26.647
+Revert is the safe choice whenever you are
+
+69
+00:03:26.647 --> 00:03:29.100
+unsure, because it never rewrites history.
+
+70
+00:03:30.750 --> 00:03:31.599
+Quick check.
+
+71
+00:03:31.979 --> 00:03:35.733
+A bad commit is already on GitHub, and your team has pulled it.
+
+72
+00:03:36.113 --> 00:03:37.598
+Which command do you use?
+
+73
+00:03:43.448 --> 00:03:44.422
+git revert.
+
+74
+00:03:44.802 --> 00:03:49.303
+It adds a new commit that undoes the bad one, so nobody's history breaks.
+
+75
+00:03:51.153 --> 00:03:52.519
+Now try it yourself.
+
+76
+00:03:52.899 --> 00:03:56.029
+Open the lesson called Which undo do I need?, in the
+
+77
+00:03:56.029 --> 00:03:58.979
+BossGit course, and type the commands in the lab.
+
+78
+00:03:59.359 --> 00:04:01.438
+Typing them yourself is how it sticks.
+
+79
+00:04:02.888 --> 00:04:06.296
+Then test yourself on forty one real Git problems, and
+
+80
+00:04:06.296 --> 00:04:08.946
+climb the ranks from Newcomer to Git Boss.
+
+81
+00:04:10.296 --> 00:04:11.577
+Thanks for watching!
+
+82
+00:04:11.957 --> 00:04:15.711
+Learn Git from zero to advanced, for free, on BossGit.
+
+83
+00:04:16.091 --> 00:04:17.879
+The link is in the description.
+

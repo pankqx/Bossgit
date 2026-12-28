@@ -1,0 +1,18 @@
+git stash | Git explained simply
+
+You are halfway through a feature. Your code is a mess. And your boss says, fix this urgent bug, right now. You can't commit half-done work. So what do you do?
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "git stash: put work aside".
+
+Chapters
+0:00 Intro
+0:41 1 · The problem
+1:10 2 · Stash it
+1:40 3 · Fix the bug
+1:44 4 · Get it back
+2:01 5 · Good to know
+3:03 Recap
+3:19 Quick check
+
+#git #github #learngit #programming

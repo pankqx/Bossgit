@@ -1,0 +1,7 @@
+git stash #shorts
+
+Half-done work, and an urgent bug to fix? Don't commit a mess.
+
+Learn Git from zero to advanced, for free: https://bossgit.com
+
+#git #github #coding #shorts

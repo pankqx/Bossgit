@@ -1,0 +1,7 @@
+restore vs revert vs reset #shorts
+
+Restore, revert, or reset? Use the wrong one and you make it worse.
+
+Learn Git from zero to advanced, for free: https://bossgit.com
+
+#git #github #coding #shorts

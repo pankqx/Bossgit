@@ -1,0 +1,322 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:01.839
+You are halfway through a feature.
+
+2
+00:00:02.219 --> 00:00:03.509
+Your code is a mess.
+
+3
+00:00:03.889 --> 00:00:07.047
+And your boss says, fix this urgent bug, right now.
+
+4
+00:00:07.427 --> 00:00:09.136
+You can't commit half-done work.
+
+5
+00:00:09.516 --> 00:00:10.661
+So what do you do?
+
+6
+00:00:11.811 --> 00:00:16.206
+Welcome to BossGit, where you learn Git from zero to advanced, for free.
+
+7
+00:00:16.586 --> 00:00:18.370
+All the links are in the description.
+
+8
+00:00:19.620 --> 00:00:23.345
+Every lesson on BossGit comes with a real Git lab, right
+
+9
+00:00:23.345 --> 00:00:26.805
+beside it, so you can try each command as you learn.
+
+10
+00:00:28.155 --> 00:00:29.914
+In this video: git stash.
+
+11
+00:00:30.294 --> 00:00:31.812
+Here is what you will learn.
+
+12
+00:00:32.662 --> 00:00:33.993
+What git stash does.
+
+13
+00:00:34.373 --> 00:00:35.764
+How to get your work back.
+
+14
+00:00:36.144 --> 00:00:37.737
+Where the stash really lives.
+
+15
+00:00:38.117 --> 00:00:39.634
+And the mistakes to avoid.
+
+16
+00:00:41.084 --> 00:00:42.650
+Here is the situation.
+
+17
+00:00:43.030 --> 00:00:44.597
+You are on the feature branch.
+
+18
+00:00:44.977 --> 00:00:48.037
+You have edited two files, and none of it is committed.
+
+19
+00:00:48.887 --> 00:00:52.593
+If you switch to main now, your half-done edits come along with you.
+
+20
+00:00:52.973 --> 00:00:56.406
+And if they clash with main, Git refuses to switch at all.
+
+21
+00:00:56.786 --> 00:00:58.351
+Neither is what you want.
+
+22
+00:00:59.201 --> 00:01:00.910
+You can't commit half-done work.
+
+23
+00:01:01.290 --> 00:01:02.713
+And you don't want to lose it.
+
+24
+00:01:03.093 --> 00:01:04.238
+So what do you do?
+
+25
+00:01:10.088 --> 00:01:11.690
+git stash is the answer.
+
+26
+00:01:12.070 --> 00:01:13.634
+Think of it as a drawer.
+
+27
+00:01:14.014 --> 00:01:17.491
+You sweep your messy desk into the drawer, and get a clean desk.
+
+28
+00:01:21.341 --> 00:01:22.506
+Run git stash.
+
+29
+00:01:22.886 --> 00:01:25.399
+Your edits disappear from the working folder.
+
+30
+00:01:25.779 --> 00:01:27.899
+Your files go back to the last commit.
+
+31
+00:01:28.749 --> 00:01:30.079
+But they are not lost.
+
+32
+00:01:30.459 --> 00:01:33.638
+Git saved them as a special commit, off to the side.
+
+33
+00:01:34.018 --> 00:01:35.753
+The stash label points at it.
+
+34
+00:01:36.603 --> 00:01:37.999
+Now your desk is clean.
+
+35
+00:01:38.379 --> 00:01:39.754
+git status agrees.
+
+36
+00:01:40.604 --> 00:01:43.367
+So you switch to main, fix the bug, and commit.
+
+37
+00:01:44.217 --> 00:01:45.131
+Bug fixed.
+
+38
+00:01:45.511 --> 00:01:47.068
+Now, back to your feature.
+
+39
+00:01:47.918 --> 00:01:49.353
+Run git stash pop.
+
+40
+00:01:49.733 --> 00:01:52.619
+Git takes your work out of the drawer, puts it back on
+
+41
+00:01:52.619 --> 00:01:54.810
+your desk, and removes it from the stash.
+
+42
+00:01:55.660 --> 00:01:57.539
+You are exactly where you left off.
+
+43
+00:01:57.919 --> 00:02:00.273
+Half-done feature, ready to keep going.
+
+44
+00:02:01.123 --> 00:02:03.422
+A few more stash commands are worth knowing.
+
+45
+00:02:04.272 --> 00:02:06.821
+git stash list shows everything in the drawer.
+
+46
+00:02:07.201 --> 00:02:10.327
+You can stash many times, and each one gets a number.
+
+47
+00:02:11.177 --> 00:02:15.572
+git stash apply brings work back, but also keeps a copy in the stash.
+
+48
+00:02:15.952 --> 00:02:18.058
+Pop brings it back, and removes it.
+
+49
+00:02:18.908 --> 00:02:24.583
+And git stash with dash u also stashes brand new files that Git is not tracking yet.
+
+50
+00:02:24.963 --> 00:02:27.232
+Without it, new files stay on your desk.
+
+51
+00:02:28.082 --> 00:02:29.002
+One warning.
+
+52
+00:02:29.382 --> 00:02:32.373
+The stash is meant for minutes or hours, not weeks.
+
+53
+00:02:32.753 --> 00:02:34.893
+It is easy to forget what is in there.
+
+54
+00:02:35.273 --> 00:02:38.323
+For longer pauses, make a real commit on a branch.
+
+55
+00:02:42.173 --> 00:02:44.537
+Here is the whole rescue, as commands.
+
+56
+00:02:44.917 --> 00:02:46.545
+Let's read it line by line.
+
+57
+00:02:47.695 --> 00:02:50.958
+Line one sweeps your unfinished edits into the drawer.
+
+58
+00:02:51.338 --> 00:02:52.932
+Your folder is clean again.
+
+59
+00:02:53.782 --> 00:02:55.015
+Lines two and three.
+
+60
+00:02:55.395 --> 00:02:57.751
+Go to main, fix the bug, and commit it.
+
+61
+00:02:58.601 --> 00:03:02.223
+And the last two lines bring you home, and pour the drawer back out.
+
+62
+00:03:03.073 --> 00:03:04.101
+Let's recap.
+
+63
+00:03:04.951 --> 00:03:09.260
+git stash puts your uncommitted work in a drawer, and gives you a clean desk.
+
+64
+00:03:09.640 --> 00:03:11.470
+git stash pop brings it back.
+
+65
+00:03:11.850 --> 00:03:14.751
+Under the hood, a stash is just a special commit.
+
+66
+00:03:15.131 --> 00:03:17.659
+And for long breaks, use a branch instead.
+
+67
+00:03:19.509 --> 00:03:20.358
+Quick check.
+
+68
+00:03:20.738 --> 00:03:24.850
+You stashed your work, and you have a brand new file that never got stashed.
+
+69
+00:03:25.230 --> 00:03:25.840
+Why?
+
+70
+00:03:31.690 --> 00:03:35.060
+Plain git stash only saves files Git already tracks.
+
+71
+00:03:35.440 --> 00:03:38.914
+Use git stash dash u to include new, untracked files.
+
+72
+00:03:40.764 --> 00:03:42.129
+Now try it yourself.
+
+73
+00:03:42.509 --> 00:03:46.093
+Open the lesson called git stash: put work aside, in the
+
+74
+00:03:46.093 --> 00:03:49.229
+BossGit course, and type the commands in the lab.
+
+75
+00:03:49.609 --> 00:03:51.688
+Typing them yourself is how it sticks.
+
+76
+00:03:53.138 --> 00:03:56.546
+Then test yourself on forty one real Git problems, and
+
+77
+00:03:56.546 --> 00:03:59.197
+climb the ranks from Newcomer to Git Boss.
+
+78
+00:04:00.547 --> 00:04:01.827
+Thanks for watching!
+
+79
+00:04:02.207 --> 00:04:05.962
+Learn Git from zero to advanced, for free, on BossGit.
+
+80
+00:04:06.342 --> 00:04:08.129
+The link is in the description.
+

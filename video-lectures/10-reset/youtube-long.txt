@@ -1,0 +1,18 @@
+git reset: soft, mixed, hard | Git explained simply
+
+You typed git reset, and now your work is gone? Or maybe you are too scared to use it at all. Let's fix that today.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "git reset: soft, mixed and hard".
+
+Chapters
+0:00 Intro
+0:41 1 · Three places
+1:00 2 · The key idea
+1:51 3 · --soft
+2:36 4 · --mixed
+3:16 5 · --hard
+4:11 Recap
+4:39 Quick check
+
+#git #github #learngit #programming

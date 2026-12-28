@@ -1,0 +1,70 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:01.917
+Restore, revert, or reset?
+
+2
+00:00:02.297 --> 00:00:04.885
+Use the wrong one and you make it worse.
+
+3
+00:00:06.035 --> 00:00:07.423
+This is BossGit.
+
+4
+00:00:07.803 --> 00:00:10.597
+Learn Git from zero to advanced, for free.
+
+5
+00:00:11.647 --> 00:00:13.878
+Broken file, not committed yet?
+
+6
+00:00:14.258 --> 00:00:16.056
+git restore brings back the
+
+7
+00:00:16.056 --> 00:00:17.322
+last saved version.
+
+8
+00:00:18.172 --> 00:00:20.026
+Bad commit you already pushed?
+
+9
+00:00:20.406 --> 00:00:23.168
+git revert adds a new commit that undoes it.
+
+10
+00:00:24.018 --> 00:00:25.811
+Bad commit only you have?
+
+11
+00:00:26.191 --> 00:00:28.541
+git reset moves your branch back.
+
+12
+00:00:29.392 --> 00:00:30.256
+Unsure?
+
+13
+00:00:30.636 --> 00:00:32.397
+Revert is always safe.
+
+14
+00:00:34.047 --> 00:00:35.382
+Thanks for watching!
+
+15
+00:00:35.762 --> 00:00:37.408
+Learn Git from zero to
+
+16
+00:00:37.408 --> 00:00:39.729
+advanced, for free, on BossGit.
+
+17
+00:00:40.109 --> 00:00:42.070
+The link is in the description.
+

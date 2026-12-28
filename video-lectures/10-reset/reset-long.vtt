@@ -1,0 +1,402 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:03.004
+You typed git reset, and now your work is gone?
+
+2
+00:00:03.384 --> 00:00:05.818
+Or maybe you are too scared to use it at all.
+
+3
+00:00:06.198 --> 00:00:07.559
+Let's fix that today.
+
+4
+00:00:08.709 --> 00:00:13.104
+Welcome to BossGit, where you learn Git from zero to advanced, for free.
+
+5
+00:00:13.484 --> 00:00:15.268
+All the links are in the description.
+
+6
+00:00:16.518 --> 00:00:20.244
+Every lesson on BossGit comes with a real Git lab, right
+
+7
+00:00:20.244 --> 00:00:23.703
+beside it, so you can try each command as you learn.
+
+8
+00:00:25.053 --> 00:00:28.381
+In this video: git reset: soft, mixed, hard.
+
+9
+00:00:28.761 --> 00:00:30.279
+Here is what you will learn.
+
+10
+00:00:31.129 --> 00:00:32.614
+What reset really moves.
+
+11
+00:00:32.994 --> 00:00:35.140
+The three places where your work lives.
+
+12
+00:00:35.520 --> 00:00:37.824
+What soft, mixed and hard each do.
+
+13
+00:00:38.204 --> 00:00:40.084
+And when not to use reset at all.
+
+14
+00:00:41.534 --> 00:00:45.233
+First, remember the three places where your work lives in Git.
+
+15
+00:00:46.083 --> 00:00:49.664
+The working folder is your files on disk, the ones you edit.
+
+16
+00:00:50.514 --> 00:00:53.844
+The staging area holds what will go into your next commit.
+
+17
+00:00:54.224 --> 00:00:56.008
+You put things there with git add.
+
+18
+00:00:56.858 --> 00:00:59.614
+And the repository holds your saved commits.
+
+19
+00:01:00.465 --> 00:01:01.829
+Here is the key idea.
+
+20
+00:01:02.209 --> 00:01:05.747
+git reset moves your current branch label to another commit.
+
+21
+00:01:06.127 --> 00:01:10.479
+The flag you choose only decides what happens to the other two places.
+
+22
+00:01:14.329 --> 00:01:15.271
+Our example.
+
+23
+00:01:15.651 --> 00:01:18.958
+Commit C changed a file called login dot js.
+
+24
+00:01:19.338 --> 00:01:21.542
+Let's draw that change as a small card.
+
+25
+00:01:21.922 --> 00:01:25.541
+Right now it lives inside commit C, in the repository.
+
+26
+00:01:26.391 --> 00:01:28.171
+Say commit C was a mistake.
+
+27
+00:01:28.551 --> 00:01:33.115
+We will undo it in three different ways, and watch where the card goes each time.
+
+28
+00:01:33.965 --> 00:01:37.629
+In the command, HEAD tilde one means one commit before HEAD.
+
+29
+00:01:38.009 --> 00:01:39.544
+Here, that is commit B.
+
+30
+00:01:40.394 --> 00:01:41.378
+Three flags.
+
+31
+00:01:41.758 --> 00:01:43.006
+Before we look, guess.
+
+32
+00:01:43.386 --> 00:01:45.253
+Which one can throw your work away?
+
+33
+00:01:51.103 --> 00:01:51.968
+Number one.
+
+34
+00:01:52.347 --> 00:01:53.076
+Soft.
+
+35
+00:01:53.926 --> 00:01:57.174
+Soft moves the main label back to B, and that's all.
+
+36
+00:01:57.554 --> 00:01:59.532
+It does not touch the staging area.
+
+37
+00:01:59.912 --> 00:02:01.535
+It does not touch your files.
+
+38
+00:02:02.385 --> 00:02:05.291
+So the change from C drops into the staging area.
+
+39
+00:02:05.671 --> 00:02:08.635
+It is already staged, ready to be committed again.
+
+40
+00:02:09.485 --> 00:02:10.859
+git status agrees.
+
+41
+00:02:11.239 --> 00:02:13.440
+The edits are changes to be committed.
+
+42
+00:02:13.820 --> 00:02:18.172
+Commit C is now drawn dashed, because no branch points at it anymore.
+
+43
+00:02:19.022 --> 00:02:22.435
+Use soft when your work was fine, but the commit was not.
+
+44
+00:02:22.815 --> 00:02:25.987
+For example, to write a better commit message, or
+
+45
+00:02:25.987 --> 00:02:28.511
+to squash a few small commits into one.
+
+46
+00:02:32.361 --> 00:02:35.016
+Let's rewind the demo, and try the next one.
+
+47
+00:02:35.866 --> 00:02:36.808
+Number two.
+
+48
+00:02:37.188 --> 00:02:37.906
+Mixed.
+
+49
+00:02:38.286 --> 00:02:39.609
+This is the default.
+
+50
+00:02:39.989 --> 00:02:43.232
+If you type git reset without any flag, you get mixed.
+
+51
+00:02:44.082 --> 00:02:48.626
+Mixed moves the label back to B, and it also empties the staging area.
+
+52
+00:02:49.006 --> 00:02:51.696
+But your files on disk still have every edit.
+
+53
+00:02:52.546 --> 00:02:56.983
+So the card lands in your working folder, as a normal unstaged change.
+
+54
+00:02:57.363 --> 00:02:58.622
+Nothing is lost.
+
+55
+00:02:59.472 --> 00:03:02.150
+Use mixed when the work is right, but you want to
+
+56
+00:03:02.150 --> 00:03:04.336
+choose again what goes into each commit.
+
+57
+00:03:04.716 --> 00:03:08.300
+For example, to split one big commit into two smaller ones.
+
+58
+00:03:12.150 --> 00:03:13.479
+Rewind once more.
+
+59
+00:03:13.859 --> 00:03:15.511
+Now, the dangerous one.
+
+60
+00:03:16.361 --> 00:03:17.360
+Number three.
+
+61
+00:03:17.740 --> 00:03:18.417
+Hard.
+
+62
+00:03:19.267 --> 00:03:23.814
+Hard moves the label, empties the staging area, and also rewrites the
+
+63
+00:03:23.814 --> 00:03:27.373
+files in your working folder, so they match B exactly.
+
+64
+00:03:28.223 --> 00:03:30.636
+The card is gone from all three places.
+
+65
+00:03:31.486 --> 00:03:34.307
+Here, the edits were committed, so you can still
+
+66
+00:03:34.307 --> 00:03:36.776
+find commit C with the reflog for a while.
+
+67
+00:03:37.156 --> 00:03:40.562
+But if you had changes that were never committed, a hard
+
+68
+00:03:40.562 --> 00:03:43.543
+reset wipes them, and Git cannot bring them back.
+
+69
+00:03:47.393 --> 00:03:49.581
+Here are all three, side by side.
+
+70
+00:03:49.961 --> 00:03:51.656
+Let's read them line by line.
+
+71
+00:03:52.806 --> 00:03:54.920
+Soft moves only the branch label.
+
+72
+00:03:55.300 --> 00:03:58.223
+Your changes stay staged, ready to commit again.
+
+73
+00:03:59.073 --> 00:04:00.721
+With no flag you get mixed.
+
+74
+00:04:01.101 --> 00:04:04.109
+Your edits stay in your files, but nothing is staged.
+
+75
+00:04:04.959 --> 00:04:06.906
+Hard also resets your files.
+
+76
+00:04:07.286 --> 00:04:09.861
+Uncommitted edits are gone, so think twice.
+
+77
+00:04:10.711 --> 00:04:12.246
+So, which one do you need?
+
+78
+00:04:13.096 --> 00:04:16.189
+Soft undoes the commit, and keeps the work staged.
+
+79
+00:04:16.569 --> 00:04:20.217
+Mixed undoes the commit and the staging, and keeps your files.
+
+80
+00:04:20.597 --> 00:04:24.030
+Hard undoes everything, so your files match the commit.
+
+81
+00:04:25.880 --> 00:04:27.345
+And one rule on top.
+
+82
+00:04:27.725 --> 00:04:30.403
+Only reset commits that you have not pushed yet.
+
+83
+00:04:30.783 --> 00:04:34.598
+If other people already have the commit, use git revert instead.
+
+84
+00:04:34.978 --> 00:04:37.688
+It adds a new commit that undoes the old one.
+
+85
+00:04:39.538 --> 00:04:40.386
+Quick check.
+
+86
+00:04:40.766 --> 00:04:43.668
+You committed too early, and you want the commit
+
+87
+00:04:43.668 --> 00:04:45.844
+gone, but every change still staged.
+
+88
+00:04:46.224 --> 00:04:47.712
+Which reset do you use?
+
+89
+00:04:53.562 --> 00:04:54.291
+Soft.
+
+90
+00:04:54.671 --> 00:04:58.808
+git reset dash dash soft HEAD tilde one undoes the commit, and
+
+91
+00:04:58.808 --> 00:05:02.479
+keeps all of its changes staged, ready to commit again.
+
+92
+00:05:04.329 --> 00:05:05.694
+Now try it yourself.
+
+93
+00:05:06.074 --> 00:05:10.185
+Open the lesson called git reset: soft, mixed and hard, in the
+
+94
+00:05:10.185 --> 00:05:13.434
+BossGit course, and type the commands in the lab.
+
+95
+00:05:13.814 --> 00:05:15.893
+Typing them yourself is how it sticks.
+
+96
+00:05:17.343 --> 00:05:20.751
+Then test yourself on forty one real Git problems, and
+
+97
+00:05:20.751 --> 00:05:23.402
+climb the ranks from Newcomer to Git Boss.
+
+98
+00:05:24.752 --> 00:05:26.032
+Thanks for watching!
+
+99
+00:05:26.412 --> 00:05:30.167
+Learn Git from zero to advanced, for free, on BossGit.
+
+100
+00:05:30.547 --> 00:05:32.334
+The link is in the description.
+
