@@ -1,0 +1,16 @@
+Find the bad commit with bisect | Git explained simply
+
+The login page worked last week. Today it's broken. Somewhere in the last hundred commits, someone broke it. Checking them one by one would take all day. Git can find it in about seven steps.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "git bisect by hand".
+
+Chapters
+0:00 Intro
+0:43 1 · The idea
+1:19 2 · Start bisecting
+2:31 3 · Let Git test
+3:14 Recap
+3:33 Quick check
+
+#git #github #learngit #programming

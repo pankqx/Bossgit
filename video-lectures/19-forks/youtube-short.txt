@@ -1,0 +1,7 @@
+Forks and syncing with upstream #shorts
+
+Your fork is a month behind the original project? Here's the fix.
+
+Learn Git from zero to advanced, for free: https://bossgit.com
+
+#git #github #coding #shorts

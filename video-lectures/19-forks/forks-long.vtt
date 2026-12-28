@@ -1,0 +1,310 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.863
+You want to contribute to an open source project,
+
+2
+00:00:02.863 --> 00:00:04.967
+but you are not allowed to push to it.
+
+3
+00:00:05.347 --> 00:00:08.058
+And a month later, your copy is way behind.
+
+4
+00:00:08.438 --> 00:00:10.232
+Forks solve the first problem.
+
+5
+00:00:10.612 --> 00:00:12.334
+And syncing solves the second.
+
+6
+00:00:13.484 --> 00:00:17.879
+Welcome to BossGit, where you learn Git from zero to advanced, for free.
+
+7
+00:00:18.259 --> 00:00:20.043
+All the links are in the description.
+
+8
+00:00:21.293 --> 00:00:25.018
+Every lesson on BossGit comes with a real Git lab, right
+
+9
+00:00:25.018 --> 00:00:28.478
+beside it, so you can try each command as you learn.
+
+10
+00:00:29.828 --> 00:00:32.693
+In this video: Forks and syncing with upstream.
+
+11
+00:00:33.073 --> 00:00:34.591
+Here is what you will learn.
+
+12
+00:00:35.441 --> 00:00:36.551
+What a fork is.
+
+13
+00:00:36.931 --> 00:00:38.690
+What upstream and origin mean.
+
+14
+00:00:39.070 --> 00:00:40.878
+How to keep your fork up to date.
+
+15
+00:00:41.258 --> 00:00:42.960
+And how your changes get back.
+
+16
+00:00:44.410 --> 00:00:46.906
+Here is a popular project on GitHub.
+
+17
+00:00:47.286 --> 00:00:49.543
+You can read it, but you can't push to it.
+
+18
+00:00:49.923 --> 00:00:51.914
+Its owners decide what goes in.
+
+19
+00:00:52.764 --> 00:00:54.400
+So you press the Fork button.
+
+20
+00:00:54.780 --> 00:00:58.727
+GitHub makes a full copy of the project, under your own account.
+
+21
+00:00:59.107 --> 00:01:00.589
+That copy is your fork.
+
+22
+00:01:00.969 --> 00:01:02.125
+You can push to it.
+
+23
+00:01:05.975 --> 00:01:08.070
+Then you clone your fork to your laptop.
+
+24
+00:01:08.450 --> 00:01:10.063
+Now there are three copies.
+
+25
+00:01:10.913 --> 00:01:13.624
+Git calls the copy you cloned from, origin.
+
+26
+00:01:14.004 --> 00:01:15.079
+That's your fork.
+
+27
+00:01:15.929 --> 00:01:19.683
+Now add a second remote, pointing at the original project.
+
+28
+00:01:20.063 --> 00:01:21.997
+By habit, it is called upstream.
+
+29
+00:01:22.847 --> 00:01:25.557
+So, upstream is the original project.
+
+30
+00:01:25.937 --> 00:01:27.389
+origin is your fork.
+
+31
+00:01:27.769 --> 00:01:29.547
+And your laptop talks to both.
+
+32
+00:01:30.397 --> 00:01:31.592
+A month passes.
+
+33
+00:01:31.972 --> 00:01:35.222
+The original project gets new commits, C and D.
+
+34
+00:01:35.602 --> 00:01:37.686
+Your fork knows nothing about them.
+
+35
+00:01:38.066 --> 00:01:39.165
+It is behind.
+
+36
+00:01:40.015 --> 00:01:41.810
+Your fork is a month behind.
+
+37
+00:01:42.190 --> 00:01:43.381
+How do you catch up?
+
+38
+00:01:49.231 --> 00:01:51.655
+To sync, you bring the new commits down from
+
+39
+00:01:51.655 --> 00:01:53.859
+upstream, and send them up to your fork.
+
+40
+00:01:57.709 --> 00:01:58.551
+Step one.
+
+41
+00:01:58.931 --> 00:02:02.046
+Fetch from upstream, and merge its main into yours.
+
+42
+00:02:02.896 --> 00:02:03.799
+Step two.
+
+43
+00:02:04.179 --> 00:02:05.709
+Push your main to origin.
+
+44
+00:02:06.089 --> 00:02:08.017
+Now your fork is up to date too.
+
+45
+00:02:08.867 --> 00:02:13.765
+There is also a Sync fork button on GitHub that does the same thing for your fork.
+
+46
+00:02:14.145 --> 00:02:16.301
+Then you just run git pull on your laptop.
+
+47
+00:02:20.151 --> 00:02:23.849
+Now, how do your own changes get into the original project?
+
+48
+00:02:24.699 --> 00:02:28.778
+Make a branch for your change, commit, and push it to your fork, origin.
+
+49
+00:02:29.628 --> 00:02:33.229
+Then, on GitHub, open a pull request, from your fork's
+
+50
+00:02:33.229 --> 00:02:35.962
+branch, into the original project's main.
+
+51
+00:02:36.342 --> 00:02:39.550
+The owners review it, and if they like it, they merge it.
+
+52
+00:02:43.400 --> 00:02:45.703
+Here are the commands, line by line.
+
+53
+00:02:46.853 --> 00:02:48.372
+Line one is done once.
+
+54
+00:02:48.752 --> 00:02:51.803
+It remembers the original project, as upstream.
+
+55
+00:02:52.653 --> 00:02:55.916
+Lines two and three bring their new commits into your main.
+
+56
+00:02:56.766 --> 00:02:59.404
+And line four updates your fork on GitHub.
+
+57
+00:03:00.254 --> 00:03:01.282
+Let's recap.
+
+58
+00:03:02.133 --> 00:03:05.198
+A fork is your own copy of a project on GitHub.
+
+59
+00:03:05.578 --> 00:03:07.253
+upstream is the original.
+
+60
+00:03:07.633 --> 00:03:09.086
+origin is your fork.
+
+61
+00:03:09.466 --> 00:03:13.221
+To sync, fetch and merge from upstream, then push to origin.
+
+62
+00:03:13.601 --> 00:03:16.694
+And your changes travel back through a pull request.
+
+63
+00:03:18.544 --> 00:03:19.393
+Quick check.
+
+64
+00:03:19.773 --> 00:03:23.608
+In a forked project, which remote do you push your own branches to?
+
+65
+00:03:23.988 --> 00:03:25.564
+upstream, or origin?
+
+66
+00:03:31.414 --> 00:03:32.739
+origin, your fork.
+
+67
+00:03:33.119 --> 00:03:35.130
+You usually can't push to upstream.
+
+68
+00:03:35.510 --> 00:03:38.305
+Your work reaches upstream through a pull request.
+
+69
+00:03:40.155 --> 00:03:41.521
+Now try it yourself.
+
+70
+00:03:41.901 --> 00:03:45.137
+Open the lesson called Keeping a fork in sync, in the
+
+71
+00:03:45.137 --> 00:03:48.130
+BossGit course, and type the commands in the lab.
+
+72
+00:03:48.510 --> 00:03:50.589
+Typing them yourself is how it sticks.
+
+73
+00:03:52.039 --> 00:03:55.447
+Then test yourself on forty one real Git problems, and
+
+74
+00:03:55.447 --> 00:03:58.097
+climb the ranks from Newcomer to Git Boss.
+
+75
+00:03:59.447 --> 00:04:00.728
+Thanks for watching!
+
+76
+00:04:01.108 --> 00:04:04.862
+Learn Git from zero to advanced, for free, on BossGit.
+
+77
+00:04:05.242 --> 00:04:07.030
+The link is in the description.
+

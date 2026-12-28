@@ -1,0 +1,62 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.024
+All of Git is built from just
+
+2
+00:00:02.024 --> 00:00:03.509
+three kinds of objects.
+
+3
+00:00:04.659 --> 00:00:06.047
+This is BossGit.
+
+4
+00:00:06.427 --> 00:00:09.222
+Learn Git from zero to advanced, for free.
+
+5
+00:00:10.272 --> 00:00:12.842
+A blob holds the content of one file.
+
+6
+00:00:13.692 --> 00:00:15.569
+A tree is a folder listing.
+
+7
+00:00:15.949 --> 00:00:18.597
+Names, pointing at blobs and other trees.
+
+8
+00:00:19.447 --> 00:00:21.538
+A commit points at the top tree,
+
+9
+00:00:21.538 --> 00:00:23.367
+plus a message and a parent.
+
+10
+00:00:24.217 --> 00:00:27.050
+Unchanged files are shared between commits.
+
+11
+00:00:27.430 --> 00:00:29.184
+That's why Git is so small.
+
+12
+00:00:30.834 --> 00:00:32.169
+Thanks for watching!
+
+13
+00:00:32.549 --> 00:00:34.195
+Learn Git from zero to
+
+14
+00:00:34.195 --> 00:00:36.516
+advanced, for free, on BossGit.
+
+15
+00:00:36.896 --> 00:00:38.857
+The link is in the description.
+

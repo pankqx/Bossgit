@@ -1,0 +1,7 @@
+Merge, squash, or rebase a PR #shorts
+
+Merge, squash, or rebase? Three buttons, three different histories.
+
+Learn Git from zero to advanced, for free: https://bossgit.com
+
+#git #github #coding #shorts

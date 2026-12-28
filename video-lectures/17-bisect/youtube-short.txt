@@ -1,0 +1,7 @@
+Find the bad commit with bisect #shorts
+
+Someone broke the app, somewhere in a hundred commits. Find it in seven steps.
+
+Learn Git from zero to advanced, for free: https://bossgit.com
+
+#git #github #coding #shorts

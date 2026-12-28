@@ -27,3 +27,7 @@ To watch on GitHub: open a video file, then use the download button (or "View ra
 | 14 | Remotes: fetch vs pull | [long](14-fetch-vs-pull/fetch-vs-pull-long.mp4) | [short](14-fetch-vs-pull/fetch-vs-pull-short.mp4) | [thumbnail](14-fetch-vs-pull/fetch-vs-pull-thumbnail.jpg) |
 | 15 | Push rejected? Here is why | [long](15-push-rejected/push-rejected-long.mp4) | [short](15-push-rejected/push-rejected-short.mp4) | [thumbnail](15-push-rejected/push-rejected-thumbnail.jpg) |
 | 16 | Rescue anything with the reflog | [long](16-reflog/reflog-long.mp4) | [short](16-reflog/reflog-short.mp4) | [thumbnail](16-reflog/reflog-thumbnail.jpg) |
+| 17 | Find the bad commit with bisect | [long](17-bisect/bisect-long.mp4) | [short](17-bisect/bisect-short.mp4) | [thumbnail](17-bisect/bisect-thumbnail.jpg) |
+| 18 | Inside .git: blobs, trees, commits | [long](18-objects/objects-long.mp4) | [short](18-objects/objects-short.mp4) | [thumbnail](18-objects/objects-thumbnail.jpg) |
+| 19 | Forks and syncing with upstream | [long](19-forks/forks-long.mp4) | [short](19-forks/forks-short.mp4) | [thumbnail](19-forks/forks-thumbnail.jpg) |
+| 20 | Merge, squash, or rebase a PR | [long](20-pr-merge-buttons/pr-merge-buttons-long.mp4) | [short](20-pr-merge-buttons/pr-merge-buttons-short.mp4) | [thumbnail](20-pr-merge-buttons/pr-merge-buttons-thumbnail.jpg) |

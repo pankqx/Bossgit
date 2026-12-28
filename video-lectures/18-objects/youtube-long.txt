@@ -1,0 +1,18 @@
+Inside .git: blobs, trees, commits | Git explained simply
+
+Git feels like magic, until you look inside the hidden dot git folder. Then it turns out Git is built from just three kinds of simple objects. Understand them, and Git stops being scary.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "Blobs, trees, commits and tags".
+
+Chapters
+0:00 Intro
+0:45 1 · Objects
+0:57 2 · Blobs
+1:28 3 · Trees
+1:55 4 · Commits
+2:20 5 · The second commit
+3:04 Recap
+3:25 Quick check
+
+#git #github #learngit #programming

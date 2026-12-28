@@ -1,0 +1,322 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:01.967
+Your pull request is approved.
+
+2
+00:00:02.347 --> 00:00:05.064
+GitHub shows a green button, with a little arrow.
+
+3
+00:00:05.444 --> 00:00:06.172
+Merge.
+
+4
+00:00:06.552 --> 00:00:07.322
+Squash.
+
+5
+00:00:07.702 --> 00:00:08.570
+Rebase.
+
+6
+00:00:08.950 --> 00:00:10.283
+Which one should you press?
+
+7
+00:00:10.663 --> 00:00:13.004
+Each one leaves a very different history.
+
+8
+00:00:14.154 --> 00:00:18.549
+Welcome to BossGit, where you learn Git from zero to advanced, for free.
+
+9
+00:00:18.929 --> 00:00:20.713
+All the links are in the description.
+
+10
+00:00:21.963 --> 00:00:25.689
+Every lesson on BossGit comes with a real Git lab, right
+
+11
+00:00:25.689 --> 00:00:29.148
+beside it, so you can try each command as you learn.
+
+12
+00:00:30.498 --> 00:00:34.046
+In this video: Merge, squash, or rebase a PR.
+
+13
+00:00:34.426 --> 00:00:35.944
+Here is what you will learn.
+
+14
+00:00:36.794 --> 00:00:38.157
+Create a merge commit.
+
+15
+00:00:38.537 --> 00:00:39.719
+Squash and merge.
+
+16
+00:00:40.099 --> 00:00:41.422
+Rebase and merge.
+
+17
+00:00:41.802 --> 00:00:43.408
+And how to choose for your team.
+
+18
+00:00:44.858 --> 00:00:46.393
+Here is our pull request.
+
+19
+00:00:46.773 --> 00:00:48.724
+The search branch has three commits.
+
+20
+00:00:49.104 --> 00:00:50.035
+Add search.
+
+21
+00:00:50.415 --> 00:00:51.366
+Fix search.
+
+22
+00:00:51.746 --> 00:00:52.944
+And search tests.
+
+23
+00:00:53.324 --> 00:00:54.704
+main is still at B.
+
+24
+00:00:55.554 --> 00:00:56.495
+Option one.
+
+25
+00:00:56.875 --> 00:00:58.239
+Create a merge commit.
+
+26
+00:00:59.089 --> 00:01:02.125
+GitHub adds a new merge commit to main, with two
+
+27
+00:01:02.125 --> 00:01:04.529
+parents, B and the tip of your branch.
+
+28
+00:01:04.909 --> 00:01:08.009
+All three of your commits stay, exactly as they were.
+
+29
+00:01:08.859 --> 00:01:09.517
+Good.
+
+30
+00:01:09.897 --> 00:01:14.292
+Nothing is rewritten, and the history shows exactly when the feature landed.
+
+31
+00:01:14.672 --> 00:01:15.651
+Not so good.
+
+32
+00:01:16.031 --> 00:01:20.500
+Small commits like fix search are kept forever, and busy repos get cluttered.
+
+33
+00:01:24.350 --> 00:01:26.372
+Three small commits for one feature.
+
+34
+00:01:26.752 --> 00:01:28.523
+Does main really need all three?
+
+35
+00:01:34.373 --> 00:01:36.656
+Let's rewind, and try option two.
+
+36
+00:01:37.035 --> 00:01:38.217
+Squash and merge.
+
+37
+00:01:39.067 --> 00:01:42.577
+Squash takes all the changes from your three commits, and
+
+38
+00:01:42.577 --> 00:01:45.595
+squeezes them into one single new commit on main.
+
+39
+00:01:46.445 --> 00:01:49.197
+main gets one tidy commit per pull request.
+
+40
+00:01:49.577 --> 00:01:51.858
+Easy to read, and easy to revert.
+
+41
+00:01:52.238 --> 00:01:57.138
+But the small steps inside, like fix search, are no longer in main's history.
+
+42
+00:02:00.988 --> 00:02:01.912
+One catch.
+
+43
+00:02:02.292 --> 00:02:03.855
+The squashed commit is new.
+
+44
+00:02:04.235 --> 00:02:06.749
+So Git does not see your branch as merged.
+
+45
+00:02:07.129 --> 00:02:10.660
+Delete the branch after squashing, and start fresh from main.
+
+46
+00:02:14.510 --> 00:02:16.529
+Rewind again, for option three.
+
+47
+00:02:16.909 --> 00:02:18.232
+Rebase and merge.
+
+48
+00:02:19.082 --> 00:02:24.437
+GitHub replays each of your commits on top of main, one by one, as new commits.
+
+49
+00:02:24.817 --> 00:02:26.031
+No merge commit.
+
+50
+00:02:26.411 --> 00:02:28.662
+main moves forward in one straight line.
+
+51
+00:02:29.512 --> 00:02:32.817
+You keep every small commit, and the history stays linear.
+
+52
+00:02:33.197 --> 00:02:35.908
+But the commits get new IDs, and nothing marks
+
+53
+00:02:35.908 --> 00:02:38.207
+where the pull request began and ended.
+
+54
+00:02:42.057 --> 00:02:43.921
+So which button should your team use?
+
+55
+00:02:44.771 --> 00:02:48.910
+If you want the full, true story of every branch, use merge commits.
+
+56
+00:02:49.290 --> 00:02:53.556
+If you want a clean main, with one commit per pull request, use squash.
+
+57
+00:02:53.936 --> 00:02:55.818
+That is the most popular choice.
+
+58
+00:02:56.198 --> 00:02:58.883
+And if your team writes careful, tidy commits,
+
+59
+00:02:58.883 --> 00:03:01.100
+and wants a straight line, use rebase.
+
+60
+00:03:02.950 --> 00:03:06.622
+The most important thing is to pick one, and use it every time.
+
+61
+00:03:07.002 --> 00:03:10.778
+Repo owners can even turn off the other buttons in the settings.
+
+62
+00:03:12.628 --> 00:03:13.656
+Let's recap.
+
+63
+00:03:14.506 --> 00:03:17.848
+Merge commit keeps every commit, and adds a merge commit.
+
+64
+00:03:18.228 --> 00:03:21.386
+Squash turns the whole pull request into one commit.
+
+65
+00:03:21.766 --> 00:03:24.623
+Rebase replays every commit in a straight line.
+
+66
+00:03:25.003 --> 00:03:26.787
+Choose one style for your team.
+
+67
+00:03:28.637 --> 00:03:29.486
+Quick check.
+
+68
+00:03:29.866 --> 00:03:33.813
+Your pull request has twelve tiny commits like, wip, and oops.
+
+69
+00:03:34.193 --> 00:03:35.908
+Which button keeps main clean?
+
+70
+00:03:41.758 --> 00:03:42.939
+Squash and merge.
+
+71
+00:03:43.319 --> 00:03:45.924
+All twelve become one tidy commit on main.
+
+72
+00:03:47.774 --> 00:03:49.139
+Now try it yourself.
+
+73
+00:03:49.519 --> 00:03:53.062
+Open the lesson called Merge, squash or rebase?, in the
+
+74
+00:03:53.062 --> 00:03:56.218
+BossGit course, and type the commands in the lab.
+
+75
+00:03:56.598 --> 00:03:58.677
+Typing them yourself is how it sticks.
+
+76
+00:04:00.127 --> 00:04:03.535
+Then test yourself on forty one real Git problems, and
+
+77
+00:04:03.535 --> 00:04:06.185
+climb the ranks from Newcomer to Git Boss.
+
+78
+00:04:07.535 --> 00:04:08.816
+Thanks for watching!
+
+79
+00:04:09.196 --> 00:04:12.950
+Learn Git from zero to advanced, for free, on BossGit.
+
+80
+00:04:13.330 --> 00:04:15.118
+The link is in the description.
+

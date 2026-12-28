@@ -1,0 +1,18 @@
+Forks and syncing with upstream | Git explained simply
+
+You want to contribute to an open source project, but you are not allowed to push to it. And a month later, your copy is way behind. Forks solve the first problem. And syncing solves the second.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "Keeping a fork in sync".
+
+Chapters
+0:00 Intro
+0:44 1 · A fork
+1:11 2 · Two remotes
+1:30 3 · Falling behind
+1:49 4 · Syncing
+2:20 5 · Contributing back
+3:00 Recap
+3:18 Quick check
+
+#git #github #learngit #programming

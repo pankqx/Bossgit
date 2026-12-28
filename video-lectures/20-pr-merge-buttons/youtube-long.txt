@@ -1,0 +1,18 @@
+Merge, squash, or rebase a PR | Git explained simply
+
+Your pull request is approved. GitHub shows a green button, with a little arrow. Merge. Squash. Rebase. Which one should you press? Each one leaves a very different history.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "Merge, squash or rebase?".
+
+Chapters
+0:00 Intro
+0:45 The pull request
+0:55 1 · Merge commit
+1:34 2 · Squash and merge
+2:14 3 · Rebase and merge
+2:42 4 · Choosing
+3:12 Recap
+3:28 Quick check
+
+#git #github #learngit #programming

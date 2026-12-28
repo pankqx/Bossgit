@@ -1,0 +1,7 @@
+Inside .git: blobs, trees, commits #shorts
+
+All of Git is built from just three kinds of objects.
+
+Learn Git from zero to advanced, for free: https://bossgit.com
+
+#git #github #coding #shorts
