@@ -1,0 +1,314 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:03.113
+Your teammate fixed a nasty bug, but the fix is
+
+2
+00:00:03.113 --> 00:00:05.761
+stuck on a branch full of unfinished work.
+
+3
+00:00:06.141 --> 00:00:08.401
+You need just that one fix on main, today.
+
+4
+00:00:08.781 --> 00:00:09.712
+Here is how.
+
+5
+00:00:10.862 --> 00:00:15.257
+Welcome to BossGit, where you learn Git from zero to advanced, for free.
+
+6
+00:00:15.637 --> 00:00:17.421
+All the links are in the description.
+
+7
+00:00:18.671 --> 00:00:22.397
+Every lesson on BossGit comes with a real Git lab, right
+
+8
+00:00:22.397 --> 00:00:25.856
+beside it, so you can try each command as you learn.
+
+9
+00:00:27.206 --> 00:00:29.257
+In this video: git cherry-pick.
+
+10
+00:00:29.637 --> 00:00:31.155
+Here is what you will learn.
+
+11
+00:00:32.005 --> 00:00:33.366
+What cherry-pick does.
+
+12
+00:00:33.746 --> 00:00:35.633
+How to use it, step by step.
+
+13
+00:00:36.013 --> 00:00:37.825
+Why the copy gets a new ID.
+
+14
+00:00:38.205 --> 00:00:39.642
+And when not to use it.
+
+15
+00:00:41.092 --> 00:00:42.309
+Here is the picture.
+
+16
+00:00:42.689 --> 00:00:44.144
+main is at commit B.
+
+17
+00:00:44.524 --> 00:00:46.695
+A redesign branch has three commits.
+
+18
+00:00:47.075 --> 00:00:48.118
+A new design.
+
+19
+00:00:48.498 --> 00:00:49.855
+A login bug fix.
+
+20
+00:00:50.235 --> 00:00:51.325
+And more design.
+
+21
+00:00:52.175 --> 00:00:54.012
+The design work is not ready.
+
+22
+00:00:54.392 --> 00:00:57.964
+But the bug fix, commit D, is needed on main right now.
+
+23
+00:00:58.814 --> 00:01:04.104
+If you merge redesign, you get all three commits, including the unfinished design.
+
+24
+00:01:04.484 --> 00:01:05.629
+Not what you want.
+
+25
+00:01:06.479 --> 00:01:10.886
+cherry-pick copies one single commit, and applies it on top of where you are.
+
+26
+00:01:14.736 --> 00:01:17.381
+First, find the ID of the commit you want.
+
+27
+00:01:17.761 --> 00:01:20.143
+git log on the redesign branch shows it.
+
+28
+00:01:20.993 --> 00:01:22.059
+You are on main.
+
+29
+00:01:22.439 --> 00:01:25.073
+Now run git cherry-pick, with that ID.
+
+30
+00:01:25.923 --> 00:01:29.268
+Git looks at what commit D changed, and makes those
+
+31
+00:01:29.268 --> 00:01:32.153
+same changes again, as a new commit on main.
+
+32
+00:01:32.533 --> 00:01:33.976
+Let's call it D prime.
+
+33
+00:01:34.826 --> 00:01:36.945
+The redesign branch is untouched.
+
+34
+00:01:37.325 --> 00:01:39.547
+Main now has the fix, and nothing else.
+
+35
+00:01:40.397 --> 00:01:42.426
+The copy has the same changes.
+
+36
+00:01:42.806 --> 00:01:44.273
+Will it have the same ID?
+
+37
+00:01:44.653 --> 00:01:45.915
+Think about its parent.
+
+38
+00:01:51.765 --> 00:01:53.773
+Notice the copy has a new ID.
+
+39
+00:01:54.153 --> 00:01:58.612
+Same changes, but a different parent, a different time, so a different fingerprint.
+
+40
+00:01:58.992 --> 00:02:01.445
+D and D prime are two separate commits.
+
+41
+00:02:02.295 --> 00:02:05.354
+Later, when redesign is merged into main, Git
+
+42
+00:02:05.354 --> 00:02:08.346
+usually notices the change is already there.
+
+43
+00:02:08.726 --> 00:02:11.454
+Sometimes, though, you get a small conflict,
+
+44
+00:02:11.454 --> 00:02:14.059
+because the same lines were changed twice.
+
+45
+00:02:17.909 --> 00:02:22.836
+If the cherry-pick itself hits a conflict, you fix it just like a merge conflict.
+
+46
+00:02:23.216 --> 00:02:27.240
+Edit the file, git add it, then run git cherry-pick with continue.
+
+47
+00:02:27.620 --> 00:02:29.000
+Or abort to cancel.
+
+48
+00:02:29.850 --> 00:02:31.706
+So when is cherry-pick the right tool?
+
+49
+00:02:32.556 --> 00:02:34.282
+It is great for a hotfix.
+
+50
+00:02:34.662 --> 00:02:38.979
+Bringing one urgent fix onto main, or onto an older release branch.
+
+51
+00:02:39.359 --> 00:02:43.093
+It is great for rescuing a single commit you made on the wrong branch.
+
+52
+00:02:43.943 --> 00:02:46.159
+But it is not a replacement for merging.
+
+53
+00:02:46.539 --> 00:02:49.979
+If you need most of a branch, merge it, or rebase it.
+
+54
+00:02:50.359 --> 00:02:53.940
+Many cherry-picks make a confusing, duplicated history.
+
+55
+00:02:55.790 --> 00:02:58.094
+Here are the commands, line by line.
+
+56
+00:02:59.244 --> 00:03:02.198
+Line one finds the ID of the commit you want.
+
+57
+00:03:03.048 --> 00:03:05.717
+Line three copies just that commit onto main.
+
+58
+00:03:06.567 --> 00:03:11.002
+If there is a conflict, fix the file, and line five finishes the job.
+
+59
+00:03:11.852 --> 00:03:12.880
+Let's recap.
+
+60
+00:03:13.730 --> 00:03:16.781
+cherry-pick copies one commit onto your current branch.
+
+61
+00:03:17.161 --> 00:03:19.839
+The copy is a new commit, with a new ID.
+
+62
+00:03:20.219 --> 00:03:22.224
+It is perfect for single fixes.
+
+63
+00:03:22.604 --> 00:03:24.279
+For whole branches, merge.
+
+64
+00:03:26.129 --> 00:03:26.978
+Quick check.
+
+65
+00:03:27.358 --> 00:03:29.301
+You made a commit on the wrong branch.
+
+66
+00:03:29.681 --> 00:03:30.981
+You want it on main.
+
+67
+00:03:31.361 --> 00:03:33.031
+Which command copies it there?
+
+68
+00:03:38.881 --> 00:03:42.188
+git cherry-pick, with the commit ID, while you are on main.
+
+69
+00:03:42.568 --> 00:03:45.298
+Then you can remove the commit from the wrong branch.
+
+70
+00:03:47.148 --> 00:03:48.514
+Now try it yourself.
+
+71
+00:03:48.894 --> 00:03:52.871
+Open the lesson called git cherry-pick: copy one commit, in the
+
+72
+00:03:52.871 --> 00:03:55.964
+BossGit course, and type the commands in the lab.
+
+73
+00:03:56.344 --> 00:03:58.423
+Typing them yourself is how it sticks.
+
+74
+00:03:59.873 --> 00:04:03.281
+Then test yourself on forty one real Git problems, and
+
+75
+00:04:03.281 --> 00:04:05.932
+climb the ranks from Newcomer to Git Boss.
+
+76
+00:04:07.282 --> 00:04:08.562
+Thanks for watching!
+
+77
+00:04:08.942 --> 00:04:12.697
+Learn Git from zero to advanced, for free, on BossGit.
+
+78
+00:04:13.077 --> 00:04:14.864
+The link is in the description.
+

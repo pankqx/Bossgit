@@ -1,0 +1,7 @@
+git cherry-pick #shorts
+
+Need just one commit from another branch? Not the whole thing?
+
+Learn Git from zero to advanced, for free: https://bossgit.com
+
+#git #github #coding #shorts

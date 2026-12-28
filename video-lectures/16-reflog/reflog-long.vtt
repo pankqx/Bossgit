@@ -1,0 +1,358 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:04.310
+You ran git reset dash dash hard, and two hours of commits vanished.
+
+2
+00:00:04.690 --> 00:00:05.791
+Your heart sinks.
+
+3
+00:00:06.171 --> 00:00:06.924
+Breathe.
+
+4
+00:00:07.304 --> 00:00:09.072
+They are almost certainly still there.
+
+5
+00:00:09.452 --> 00:00:11.186
+Let me show you how to get them back.
+
+6
+00:00:12.336 --> 00:00:16.730
+Welcome to BossGit, where you learn Git from zero to advanced, for free.
+
+7
+00:00:17.110 --> 00:00:18.895
+All the links are in the description.
+
+8
+00:00:20.145 --> 00:00:23.870
+Every lesson on BossGit comes with a real Git lab, right
+
+9
+00:00:23.870 --> 00:00:27.329
+beside it, so you can try each command as you learn.
+
+10
+00:00:28.679 --> 00:00:31.602
+In this video: Rescue anything with the reflog.
+
+11
+00:00:31.982 --> 00:00:33.500
+Here is what you will learn.
+
+12
+00:00:34.350 --> 00:00:35.623
+What the reflog is.
+
+13
+00:00:36.003 --> 00:00:37.050
+How to read it.
+
+14
+00:00:37.430 --> 00:00:39.087
+How to rescue lost commits.
+
+15
+00:00:39.467 --> 00:00:40.911
+And what it cannot save.
+
+16
+00:00:42.361 --> 00:00:43.757
+Here is our project.
+
+17
+00:00:44.137 --> 00:00:45.151
+Four commits.
+
+18
+00:00:45.531 --> 00:00:49.871
+The last two, add cart and add payment page, took you all afternoon.
+
+19
+00:00:50.721 --> 00:00:55.259
+Then, by mistake, you reset main back two commits, with dash dash hard.
+
+20
+00:00:56.109 --> 00:00:57.652
+main jumps back to B.
+
+21
+00:00:58.032 --> 00:01:00.524
+Commits C and D disappear from git log.
+
+22
+00:01:00.904 --> 00:01:02.547
+It looks like your work is gone.
+
+23
+00:01:03.397 --> 00:01:04.744
+You ran reset hard.
+
+24
+00:01:05.124 --> 00:01:07.397
+Is your whole afternoon of work gone forever?
+
+25
+00:01:13.247 --> 00:01:14.800
+But here is the good news.
+
+26
+00:01:15.180 --> 00:01:17.835
+Git almost never deletes commits right away.
+
+27
+00:01:18.215 --> 00:01:19.817
+C and D still exist.
+
+28
+00:01:20.197 --> 00:01:22.798
+Nothing points at them, so they are just hidden.
+
+29
+00:01:23.648 --> 00:01:25.129
+And Git keeps a diary.
+
+30
+00:01:25.509 --> 00:01:29.036
+Every time HEAD moves, when you commit, switch, reset,
+
+31
+00:01:29.036 --> 00:01:31.845
+or rebase, Git writes a line in this diary.
+
+32
+00:01:32.225 --> 00:01:33.656
+It is called the reflog.
+
+33
+00:01:37.506 --> 00:01:39.916
+Run git reflog, and read the diary.
+
+34
+00:01:40.766 --> 00:01:42.457
+The newest line is at the top.
+
+35
+00:01:42.837 --> 00:01:44.856
+HEAD at zero is where you are now.
+
+36
+00:01:45.236 --> 00:01:46.949
+That is the reset that hurt you.
+
+37
+00:01:47.799 --> 00:01:49.460
+Just below it, HEAD at one.
+
+38
+00:01:49.840 --> 00:01:51.545
+Commit, add payment page.
+
+39
+00:01:51.925 --> 00:01:56.853
+That is your lost commit D, with its ID, d four one f two c seven.
+
+40
+00:01:57.703 --> 00:01:59.405
+Now we know where the work is.
+
+41
+00:01:59.785 --> 00:02:01.911
+We only need to point something at it again.
+
+42
+00:02:02.761 --> 00:02:06.157
+The easiest rescue is to put a new branch on that commit.
+
+43
+00:02:06.537 --> 00:02:09.031
+Run git branch rescue, with the ID.
+
+44
+00:02:09.881 --> 00:02:12.221
+Your commits are back, safe on a branch.
+
+45
+00:02:12.601 --> 00:02:14.508
+Nothing points to nowhere anymore.
+
+46
+00:02:15.358 --> 00:02:18.723
+Or, if you want main itself to go back to where it
+
+47
+00:02:18.723 --> 00:02:21.281
+was, reset again, to that diary entry.
+
+48
+00:02:21.661 --> 00:02:22.525
+HEAD at one.
+
+49
+00:02:23.375 --> 00:02:25.051
+It is like it never happened.
+
+50
+00:02:28.901 --> 00:02:30.745
+The reflog can rescue a lot.
+
+51
+00:02:31.125 --> 00:02:32.282
+But it has limits.
+
+52
+00:02:33.132 --> 00:02:35.274
+First, it only knows about commits.
+
+53
+00:02:35.654 --> 00:02:38.557
+If you never committed your changes, and a hard
+
+54
+00:02:38.557 --> 00:02:41.090
+reset wiped them, the reflog cannot help.
+
+55
+00:02:41.470 --> 00:02:42.589
+So commit often.
+
+56
+00:02:43.439 --> 00:02:44.951
+Second, it is local.
+
+57
+00:02:45.331 --> 00:02:47.148
+It lives only on your laptop.
+
+58
+00:02:47.528 --> 00:02:49.271
+It is not shared on GitHub.
+
+59
+00:02:50.121 --> 00:02:52.225
+And third, old entries expire.
+
+60
+00:02:52.605 --> 00:02:57.044
+By default, after about a month, or three months for commits still reachable.
+
+61
+00:02:57.424 --> 00:02:58.827
+So rescue things soon.
+
+62
+00:03:00.677 --> 00:03:03.040
+Here is the whole rescue, as commands.
+
+63
+00:03:03.420 --> 00:03:05.048
+Let's read it line by line.
+
+64
+00:03:06.198 --> 00:03:07.754
+Line two is the mistake.
+
+65
+00:03:08.134 --> 00:03:10.037
+The branch jumped back two commits.
+
+66
+00:03:10.887 --> 00:03:15.228
+Line four prints the reflog, a diary of every place HEAD has been.
+
+67
+00:03:16.078 --> 00:03:18.690
+And line six puts a branch on the lost commit.
+
+68
+00:03:19.070 --> 00:03:20.527
+Your work is safe again.
+
+69
+00:03:21.377 --> 00:03:22.405
+Let's recap.
+
+70
+00:03:23.255 --> 00:03:25.197
+Commits are rarely truly lost.
+
+71
+00:03:25.577 --> 00:03:27.844
+The reflog records every move of HEAD.
+
+72
+00:03:28.224 --> 00:03:30.195
+Find the lost commit's ID there.
+
+73
+00:03:30.575 --> 00:03:32.827
+Then put a branch on it, or reset to it.
+
+74
+00:03:33.207 --> 00:03:36.727
+And commit often, because the reflog only saves commits.
+
+75
+00:03:38.577 --> 00:03:39.426
+Quick check.
+
+76
+00:03:39.806 --> 00:03:43.295
+You deleted a branch with unmerged commits ten minutes ago.
+
+77
+00:03:43.675 --> 00:03:44.845
+Can you get it back?
+
+78
+00:03:50.695 --> 00:03:51.379
+Yes.
+
+79
+00:03:51.759 --> 00:03:54.575
+Run git reflog, find the last commit of that
+
+80
+00:03:54.575 --> 00:03:57.199
+branch, and make a new branch at that ID.
+
+81
+00:03:59.049 --> 00:04:00.414
+Now try it yourself.
+
+82
+00:04:00.794 --> 00:04:04.557
+Open the lesson called git reflog: Git's black box, in the
+
+83
+00:04:04.557 --> 00:04:07.736
+BossGit course, and type the commands in the lab.
+
+84
+00:04:08.116 --> 00:04:10.195
+Typing them yourself is how it sticks.
+
+85
+00:04:11.645 --> 00:04:15.053
+Then test yourself on forty one real Git problems, and
+
+86
+00:04:15.053 --> 00:04:17.704
+climb the ranks from Newcomer to Git Boss.
+
+87
+00:04:19.054 --> 00:04:20.334
+Thanks for watching!
+
+88
+00:04:20.714 --> 00:04:24.469
+Learn Git from zero to advanced, for free, on BossGit.
+
+89
+00:04:24.849 --> 00:04:26.636
+The link is in the description.
+

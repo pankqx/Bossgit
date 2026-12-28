@@ -1,0 +1,18 @@
+Remotes: fetch vs pull | Git explained simply
+
+Ever pulled, and suddenly your branch was full of surprise changes, or a merge you never asked for? That happens when you don't know the difference between fetch and pull.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "fetch vs pull".
+
+Chapters
+0:00 Intro
+0:43 1 · Two copies
+1:18 2 · Someone pushed
+1:40 3 · git fetch
+2:11 4 · Bring them in
+2:20 5 · git pull
+3:08 Recap
+3:26 Quick check
+
+#git #github #learngit #programming

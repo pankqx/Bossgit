@@ -1,0 +1,70 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.684
+Need just one commit from another branch?
+
+2
+00:00:03.064 --> 00:00:04.407
+Not the whole thing?
+
+3
+00:00:05.557 --> 00:00:06.944
+This is BossGit.
+
+4
+00:00:07.324 --> 00:00:10.119
+Learn Git from zero to advanced, for free.
+
+5
+00:00:11.169 --> 00:00:13.259
+The redesign branch has a bug
+
+6
+00:00:13.259 --> 00:00:14.773
+fix you need on main.
+
+7
+00:00:15.153 --> 00:00:16.990
+But the rest is not ready.
+
+8
+00:00:17.840 --> 00:00:19.777
+On main, run git cherry-pick
+
+9
+00:00:19.777 --> 00:00:21.299
+with that commit's ID.
+
+10
+00:00:22.149 --> 00:00:24.227
+Git copies just that change,
+
+11
+00:00:24.227 --> 00:00:26.009
+as a new commit on main.
+
+12
+00:00:26.859 --> 00:00:28.234
+One commit, copied.
+
+13
+00:00:28.614 --> 00:00:30.212
+Everything else stays put.
+
+14
+00:00:31.862 --> 00:00:33.197
+Thanks for watching!
+
+15
+00:00:33.577 --> 00:00:35.223
+Learn Git from zero to
+
+16
+00:00:35.223 --> 00:00:37.544
+advanced, for free, on BossGit.
+
+17
+00:00:37.924 --> 00:00:39.885
+The link is in the description.
+

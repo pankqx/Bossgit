@@ -21,3 +21,7 @@ To watch on GitHub: open a video file, then use the download button (or "View ra
 | 10 | git reset: soft, mixed, hard | [long](10-reset/reset-long.mp4) | [short](10-reset/reset-short.mp4) | [thumbnail](10-reset/reset-thumbnail.jpg) |
 | 11 | restore vs revert vs reset | [long](11-which-undo/which-undo-long.mp4) | [short](11-which-undo/which-undo-short.mp4) | [thumbnail](11-which-undo/which-undo-thumbnail.jpg) |
 | 12 | git stash | [long](12-stash/stash-long.mp4) | [short](12-stash/stash-short.mp4) | [thumbnail](12-stash/stash-thumbnail.jpg) |
+| 13 | git cherry-pick | [long](13-cherry-pick/cherry-pick-long.mp4) | [short](13-cherry-pick/cherry-pick-short.mp4) | [thumbnail](13-cherry-pick/cherry-pick-thumbnail.jpg) |
+| 14 | Remotes: fetch vs pull | [long](14-fetch-vs-pull/fetch-vs-pull-long.mp4) | [short](14-fetch-vs-pull/fetch-vs-pull-short.mp4) | [thumbnail](14-fetch-vs-pull/fetch-vs-pull-thumbnail.jpg) |
+| 15 | Push rejected? Here is why | [long](15-push-rejected/push-rejected-long.mp4) | [short](15-push-rejected/push-rejected-short.mp4) | [thumbnail](15-push-rejected/push-rejected-thumbnail.jpg) |
+| 16 | Rescue anything with the reflog | [long](16-reflog/reflog-long.mp4) | [short](16-reflog/reflog-short.mp4) | [thumbnail](16-reflog/reflog-thumbnail.jpg) |

@@ -1,0 +1,18 @@
+Rescue anything with the reflog | Git explained simply
+
+You ran git reset dash dash hard, and two hours of commits vanished. Your heart sinks. Breathe. They are almost certainly still there. Let me show you how to get them back.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "git reflog: Git's black box".
+
+Chapters
+0:00 Intro
+0:42 1 · The disaster
+1:13 2 · Not really gone
+1:37 3 · Read the diary
+1:58 4 · The rescue
+2:29 5 · The limits
+3:21 Recap
+3:38 Quick check
+
+#git #github #learngit #programming

@@ -1,0 +1,7 @@
+Rescue anything with the reflog #shorts
+
+Did git reset just delete your commits? They are probably still there.
+
+Learn Git from zero to advanced, for free: https://bossgit.com
+
+#git #github #coding #shorts

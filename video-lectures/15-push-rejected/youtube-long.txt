@@ -1,0 +1,17 @@
+Push rejected? Here is why | Git explained simply
+
+You run git push, and Git says, rejected. Then someone online tells you to just add dash dash force. Please don't. Not yet. Let's understand what is really going on.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "When a push is rejected".
+
+Chapters
+0:00 Intro
+0:45 1 · The rejection
+1:37 2 · The safe fix
+2:10 3 · Force push
+2:48 4 · --force-with-lease
+3:31 Recap
+3:49 Quick check
+
+#git #github #learngit #programming

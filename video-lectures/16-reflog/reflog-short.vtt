@@ -1,0 +1,70 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.534
+Did git reset just delete your commits?
+
+2
+00:00:02.914 --> 00:00:04.619
+They are probably still there.
+
+3
+00:00:05.769 --> 00:00:07.157
+This is BossGit.
+
+4
+00:00:07.537 --> 00:00:10.332
+Learn Git from zero to advanced, for free.
+
+5
+00:00:11.382 --> 00:00:13.496
+A hard reset moved main back,
+
+6
+00:00:13.496 --> 00:00:15.391
+and two commits seem gone.
+
+7
+00:00:16.241 --> 00:00:17.672
+Run git reflog.
+
+8
+00:00:18.052 --> 00:00:20.842
+It is a diary of everywhere HEAD has been.
+
+9
+00:00:21.222 --> 00:00:23.100
+Your lost commit is right there.
+
+10
+00:00:23.950 --> 00:00:25.668
+Put a branch on that ID,
+
+11
+00:00:25.668 --> 00:00:27.243
+and your work is back.
+
+12
+00:00:28.093 --> 00:00:29.244
+Lost a commit?
+
+13
+00:00:29.624 --> 00:00:30.781
+git reflog.
+
+14
+00:00:32.431 --> 00:00:33.766
+Thanks for watching!
+
+15
+00:00:34.146 --> 00:00:35.792
+Learn Git from zero to
+
+16
+00:00:35.792 --> 00:00:38.113
+advanced, for free, on BossGit.
+
+17
+00:00:38.493 --> 00:00:40.454
+The link is in the description.
+

@@ -1,0 +1,338 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.760
+You run git push, and Git says, rejected.
+
+2
+00:00:03.140 --> 00:00:06.617
+Then someone online tells you to just add dash dash force.
+
+3
+00:00:06.997 --> 00:00:07.934
+Please don't.
+
+4
+00:00:08.314 --> 00:00:09.188
+Not yet.
+
+5
+00:00:09.568 --> 00:00:12.137
+Let's understand what is really going on.
+
+6
+00:00:13.287 --> 00:00:17.682
+Welcome to BossGit, where you learn Git from zero to advanced, for free.
+
+7
+00:00:18.062 --> 00:00:19.847
+All the links are in the description.
+
+8
+00:00:21.097 --> 00:00:24.822
+Every lesson on BossGit comes with a real Git lab, right
+
+9
+00:00:24.822 --> 00:00:28.281
+beside it, so you can try each command as you learn.
+
+10
+00:00:29.631 --> 00:00:31.652
+In this video: Push rejected?
+
+11
+00:00:32.032 --> 00:00:32.970
+Here is why.
+
+12
+00:00:33.350 --> 00:00:34.868
+Here is what you will learn.
+
+13
+00:00:35.718 --> 00:00:37.232
+Why Git rejects a push.
+
+14
+00:00:37.612 --> 00:00:39.142
+The safe way to fix it.
+
+15
+00:00:39.522 --> 00:00:41.377
+Why force push is dangerous.
+
+16
+00:00:41.757 --> 00:00:43.651
+And the safer force, with lease.
+
+17
+00:00:45.101 --> 00:00:47.580
+You and a teammate both start from commit B.
+
+18
+00:00:47.960 --> 00:00:50.884
+On your laptop, and on GitHub, main is at B.
+
+19
+00:00:51.734 --> 00:00:54.529
+Your teammate pushes commit C to GitHub first.
+
+20
+00:00:55.379 --> 00:00:58.664
+Meanwhile, you make your own commit, D, on your laptop.
+
+21
+00:00:59.044 --> 00:01:01.486
+You haven't fetched, so you don't know about C.
+
+22
+00:01:02.336 --> 00:01:03.338
+Now you push.
+
+23
+00:01:03.718 --> 00:01:04.998
+And GitHub says no.
+
+24
+00:01:05.848 --> 00:01:06.787
+Here is why.
+
+25
+00:01:07.167 --> 00:01:08.745
+GitHub's main is at C.
+
+26
+00:01:09.125 --> 00:01:10.844
+Your push would move it to D.
+
+27
+00:01:11.224 --> 00:01:13.434
+But D does not have C in its history.
+
+28
+00:01:13.814 --> 00:01:17.101
+To accept your push, GitHub would have to throw C away.
+
+29
+00:01:20.951 --> 00:01:23.356
+So Git is protecting your teammate's work.
+
+30
+00:01:23.736 --> 00:01:25.425
+The rejection is a good thing.
+
+31
+00:01:26.275 --> 00:01:27.687
+Git refused your push.
+
+32
+00:01:28.067 --> 00:01:30.905
+Is it being annoying, or is it protecting someone?
+
+33
+00:01:36.755 --> 00:01:38.231
+The safe fix is simple.
+
+34
+00:01:38.611 --> 00:01:40.222
+First, get the new commits.
+
+35
+00:01:40.602 --> 00:01:41.701
+Then push again.
+
+36
+00:01:42.551 --> 00:01:45.111
+Run git pull, with dash dash rebase.
+
+37
+00:01:45.491 --> 00:01:49.694
+Git fetches commit C, and then replays your commit D on top of it.
+
+38
+00:01:50.073 --> 00:01:51.693
+Your D becomes D prime.
+
+39
+00:01:52.543 --> 00:01:55.628
+Now your main contains C, plus your work on top.
+
+40
+00:01:56.008 --> 00:01:59.400
+Push again, and it goes through, because nothing gets lost.
+
+41
+00:02:00.250 --> 00:02:02.940
+A plain git pull, which merges, works too.
+
+42
+00:02:03.320 --> 00:02:06.407
+You would just get a merge commit, instead of a straight line.
+
+43
+00:02:10.257 --> 00:02:11.707
+So what about force push?
+
+44
+00:02:12.857 --> 00:02:16.249
+Force push tells GitHub, forget your history, take mine.
+
+45
+00:02:16.629 --> 00:02:19.468
+If we had forced our push earlier, commit C, your
+
+46
+00:02:19.468 --> 00:02:22.539
+teammate's work, would have been deleted from GitHub.
+
+47
+00:02:23.889 --> 00:02:25.969
+There are real reasons to force push.
+
+48
+00:02:26.349 --> 00:02:30.687
+For example, after you rebase your own branch, that only you work on.
+
+49
+00:02:31.067 --> 00:02:34.245
+But plain force is dangerous, because it overwrites
+
+50
+00:02:34.245 --> 00:02:36.737
+anything, even work you have never seen.
+
+51
+00:02:38.087 --> 00:02:40.641
+Force push just erased your teammate's work.
+
+52
+00:02:41.021 --> 00:02:42.342
+Is there a safer way?
+
+53
+00:02:48.192 --> 00:02:50.129
+That's why there is a safer version.
+
+54
+00:02:50.509 --> 00:02:51.720
+Force, with lease.
+
+55
+00:02:52.970 --> 00:02:55.913
+With lease means, overwrite GitHub, but only if
+
+56
+00:02:55.913 --> 00:02:58.230
+it still looks the way I last saw it.
+
+57
+00:02:58.610 --> 00:03:01.763
+If someone pushed something new since your last fetch,
+
+58
+00:03:01.763 --> 00:03:04.157
+the push is refused, and nothing is lost.
+
+59
+00:03:05.607 --> 00:03:09.019
+So if you ever need to force, always use force with lease.
+
+60
+00:03:12.869 --> 00:03:15.271
+Here are the two safe ways, as commands.
+
+61
+00:03:15.651 --> 00:03:16.713
+Let's read them.
+
+62
+00:03:17.863 --> 00:03:21.786
+Line two brings in your teammate's commits, and puts yours on top.
+
+63
+00:03:22.636 --> 00:03:24.257
+Then a normal push works.
+
+64
+00:03:25.107 --> 00:03:28.476
+And force with lease is only for your own rewritten branch.
+
+65
+00:03:28.856 --> 00:03:30.621
+It stops if someone else pushed.
+
+66
+00:03:31.471 --> 00:03:32.499
+Let's recap.
+
+67
+00:03:33.349 --> 00:03:36.975
+A push is rejected when GitHub has commits that you don't.
+
+68
+00:03:37.355 --> 00:03:41.174
+The fix is to pull first, with rebase or merge, then push.
+
+69
+00:03:41.554 --> 00:03:44.410
+Plain force push can delete other people's work.
+
+70
+00:03:44.790 --> 00:03:47.135
+If you must force, use force with lease.
+
+71
+00:03:48.985 --> 00:03:49.834
+Quick check.
+
+72
+00:03:50.214 --> 00:03:53.478
+Your push was rejected because a teammate pushed first.
+
+73
+00:03:53.858 --> 00:03:55.772
+What do you run before pushing again?
+
+74
+00:04:01.622 --> 00:04:05.112
+git pull, with dash dash rebase, or a normal git pull.
+
+75
+00:04:05.492 --> 00:04:09.641
+That brings in their commits, so your push no longer throws anything away.
+
+76
+00:04:11.491 --> 00:04:12.857
+Now try it yourself.
+
+77
+00:04:13.237 --> 00:04:16.570
+Open the lesson called When a push is rejected, in the
+
+78
+00:04:16.570 --> 00:04:19.594
+BossGit course, and type the commands in the lab.
+
+79
+00:04:19.974 --> 00:04:22.053
+Typing them yourself is how it sticks.
+
+80
+00:04:23.503 --> 00:04:26.911
+Then test yourself on forty one real Git problems, and
+
+81
+00:04:26.911 --> 00:04:29.562
+climb the ranks from Newcomer to Git Boss.
+
+82
+00:04:30.912 --> 00:04:32.192
+Thanks for watching!
+
+83
+00:04:32.572 --> 00:04:36.327
+Learn Git from zero to advanced, for free, on BossGit.
+
+84
+00:04:36.707 --> 00:04:38.494
+The link is in the description.
+

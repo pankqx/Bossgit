@@ -1,0 +1,306 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:03.134
+Ever pulled, and suddenly your branch was full of
+
+2
+00:00:03.134 --> 00:00:06.118
+surprise changes, or a merge you never asked for?
+
+3
+00:00:06.498 --> 00:00:10.007
+That happens when you don't know the difference between fetch and pull.
+
+4
+00:00:11.157 --> 00:00:15.551
+Welcome to BossGit, where you learn Git from zero to advanced, for free.
+
+5
+00:00:15.931 --> 00:00:17.716
+All the links are in the description.
+
+6
+00:00:18.966 --> 00:00:22.691
+Every lesson on BossGit comes with a real Git lab, right
+
+7
+00:00:22.691 --> 00:00:26.150
+beside it, so you can try each command as you learn.
+
+8
+00:00:27.500 --> 00:00:30.465
+In this video: Remotes: fetch vs pull.
+
+9
+00:00:30.845 --> 00:00:32.363
+Here is what you will learn.
+
+10
+00:00:33.213 --> 00:00:34.339
+What a remote is.
+
+11
+00:00:34.719 --> 00:00:36.950
+What origin slash main really means.
+
+12
+00:00:37.330 --> 00:00:38.671
+What git fetch does.
+
+13
+00:00:39.051 --> 00:00:41.903
+And what git pull does, and how to stay in control.
+
+14
+00:00:43.353 --> 00:00:45.524
+Your project lives in two places.
+
+15
+00:00:45.904 --> 00:00:47.858
+On your laptop, and on GitHub.
+
+16
+00:00:48.238 --> 00:00:50.639
+The copy on GitHub is called a remote.
+
+17
+00:00:51.019 --> 00:00:52.868
+Its usual name is origin.
+
+18
+00:00:53.718 --> 00:00:55.419
+Right now both copies match.
+
+19
+00:00:55.799 --> 00:00:58.529
+main is at commit B, in both places.
+
+20
+00:00:59.379 --> 00:01:01.385
+See this blue label on your laptop?
+
+21
+00:01:01.765 --> 00:01:03.263
+origin slash main.
+
+22
+00:01:03.643 --> 00:01:04.779
+It is a bookmark.
+
+23
+00:01:05.159 --> 00:01:08.829
+It remembers where main was on GitHub, the last time you checked.
+
+24
+00:01:12.679 --> 00:01:14.545
+It does not update by itself.
+
+25
+00:01:14.925 --> 00:01:17.819
+Your laptop only learns about GitHub when you ask.
+
+26
+00:01:18.669 --> 00:01:22.686
+Now, a teammate pushes two new commits, C and D, to GitHub.
+
+27
+00:01:23.536 --> 00:01:25.252
+Your laptop has no idea.
+
+28
+00:01:25.632 --> 00:01:27.916
+It still thinks GitHub's main is at B.
+
+29
+00:01:28.766 --> 00:01:31.348
+Your laptop doesn't know about C and D yet.
+
+30
+00:01:31.728 --> 00:01:34.319
+How can you look at them, without touching your work?
+
+31
+00:01:40.169 --> 00:01:41.011
+Step one.
+
+32
+00:01:41.391 --> 00:01:42.279
+git fetch.
+
+33
+00:01:43.129 --> 00:01:47.122
+Fetch downloads the new commits, C and D, onto your laptop.
+
+34
+00:01:47.502 --> 00:01:50.557
+And it moves your origin slash main bookmark, to D.
+
+35
+00:01:51.407 --> 00:01:52.170
+But look.
+
+36
+00:01:52.550 --> 00:01:54.247
+Your own main did not move.
+
+37
+00:01:54.627 --> 00:01:56.323
+Your files did not change.
+
+38
+00:01:56.703 --> 00:01:59.284
+Fetch only looks, it never touches your work.
+
+39
+00:02:03.134 --> 00:02:05.063
+That makes fetch completely safe.
+
+40
+00:02:05.443 --> 00:02:10.307
+You can run it any time, and then check what changed, before you decide anything.
+
+41
+00:02:11.157 --> 00:02:12.060
+Step two.
+
+42
+00:02:12.440 --> 00:02:15.421
+When you are ready, you bring those commits into your main.
+
+43
+00:02:15.802 --> 00:02:19.727
+Here, your main has nothing new, so Git can simply fast-forward.
+
+44
+00:02:20.577 --> 00:02:22.213
+Now, here is the secret.
+
+45
+00:02:22.593 --> 00:02:25.559
+git pull is just those two steps, in one command.
+
+46
+00:02:25.939 --> 00:02:27.265
+Fetch, and then merge.
+
+47
+00:02:28.615 --> 00:02:32.588
+So if you had made your own commit while your teammate pushed, git pull
+
+48
+00:02:32.588 --> 00:02:35.890
+would fetch, and then make a merge commit, to join the two.
+
+49
+00:02:36.270 --> 00:02:38.296
+That is the surprise merge commit.
+
+50
+00:02:39.546 --> 00:02:43.514
+If you prefer a straight line, use git pull with dash dash rebase.
+
+51
+00:02:43.894 --> 00:02:47.841
+It fetches, and then replays your local commits on top of the new ones.
+
+52
+00:02:49.191 --> 00:02:51.494
+Here are the commands, line by line.
+
+53
+00:02:52.644 --> 00:02:56.472
+Line one downloads new commits, but touches nothing of yours.
+
+54
+00:02:57.322 --> 00:03:01.030
+Line two shows what is new on GitHub, that you don't have yet.
+
+55
+00:03:01.880 --> 00:03:04.004
+Line three brings it into your main.
+
+56
+00:03:04.854 --> 00:03:07.665
+And git pull is lines one and three, in one go.
+
+57
+00:03:08.515 --> 00:03:09.543
+Let's recap.
+
+58
+00:03:10.393 --> 00:03:12.476
+origin is the copy on GitHub.
+
+59
+00:03:12.856 --> 00:03:16.205
+origin slash main is your bookmark of where it was.
+
+60
+00:03:16.585 --> 00:03:20.681
+git fetch downloads, and updates the bookmark, without touching your work.
+
+61
+00:03:21.061 --> 00:03:24.154
+git pull fetches, and then merges into your branch.
+
+62
+00:03:26.004 --> 00:03:26.853
+Quick check.
+
+63
+00:03:27.233 --> 00:03:31.116
+You want to see what your team pushed, without changing any of your files.
+
+64
+00:03:31.496 --> 00:03:32.508
+Fetch or pull?
+
+65
+00:03:38.358 --> 00:03:39.014
+Fetch.
+
+66
+00:03:39.394 --> 00:03:43.047
+It downloads the new commits and updates origin slash main,
+
+67
+00:03:43.047 --> 00:03:45.772
+but leaves your branch and your files alone.
+
+68
+00:03:47.622 --> 00:03:48.988
+Now try it yourself.
+
+69
+00:03:49.368 --> 00:03:52.779
+Open the lesson called fetch vs pull, in the BossGit
+
+70
+00:03:52.779 --> 00:03:55.469
+course, and type the commands in the lab.
+
+71
+00:03:55.849 --> 00:03:57.928
+Typing them yourself is how it sticks.
+
+72
+00:03:59.378 --> 00:04:02.786
+Then test yourself on forty one real Git problems, and
+
+73
+00:04:02.786 --> 00:04:05.436
+climb the ranks from Newcomer to Git Boss.
+
+74
+00:04:06.787 --> 00:04:08.067
+Thanks for watching!
+
+75
+00:04:08.447 --> 00:04:12.202
+Learn Git from zero to advanced, for free, on BossGit.
+
+76
+00:04:12.582 --> 00:04:14.369
+The link is in the description.
+

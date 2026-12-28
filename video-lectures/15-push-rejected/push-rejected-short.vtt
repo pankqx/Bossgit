@@ -1,0 +1,70 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:01.316
+Push rejected?
+
+2
+00:00:01.696 --> 00:00:03.362
+Don't reach for force push.
+
+3
+00:00:04.512 --> 00:00:05.900
+This is BossGit.
+
+4
+00:00:06.280 --> 00:00:09.075
+Learn Git from zero to advanced, for free.
+
+5
+00:00:10.125 --> 00:00:12.289
+A teammate pushed commit C first.
+
+6
+00:00:12.669 --> 00:00:14.816
+Your commit D doesn't include it.
+
+7
+00:00:15.666 --> 00:00:19.127
+Pushing would throw C away, so GitHub says no.
+
+8
+00:00:19.507 --> 00:00:21.122
+That protects your teammate.
+
+9
+00:00:21.972 --> 00:00:24.271
+Run git pull dash dash rebase.
+
+10
+00:00:24.651 --> 00:00:26.695
+Your commit lands on top of C.
+
+11
+00:00:27.075 --> 00:00:28.320
+Now push works.
+
+12
+00:00:29.170 --> 00:00:31.053
+And if you really must force,
+
+13
+00:00:31.053 --> 00:00:32.417
+use force with lease.
+
+14
+00:00:34.067 --> 00:00:35.401
+Thanks for watching!
+
+15
+00:00:35.781 --> 00:00:37.428
+Learn Git from zero to
+
+16
+00:00:37.428 --> 00:00:39.748
+advanced, for free, on BossGit.
+
+17
+00:00:40.128 --> 00:00:42.090
+The link is in the description.
+

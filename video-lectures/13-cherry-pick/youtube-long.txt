@@ -1,0 +1,17 @@
+git cherry-pick | Git explained simply
+
+Your teammate fixed a nasty bug, but the fix is stuck on a branch full of unfinished work. You need just that one fix on main, today. Here is how.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "git cherry-pick: copy one commit".
+
+Chapters
+0:00 Intro
+0:41 1 · The problem
+1:06 2 · Cherry-pick
+1:52 3 · A copy, not a move
+2:30 4 · When to use it
+3:12 Recap
+3:26 Quick check
+
+#git #github #learngit #programming

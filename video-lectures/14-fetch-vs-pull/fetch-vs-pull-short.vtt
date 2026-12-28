@@ -1,0 +1,70 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.474
+git pull gave you a surprise merge?
+
+2
+00:00:02.854 --> 00:00:03.947
+Here is why.
+
+3
+00:00:05.097 --> 00:00:06.485
+This is BossGit.
+
+4
+00:00:06.865 --> 00:00:09.659
+Learn Git from zero to advanced, for free.
+
+5
+00:00:10.709 --> 00:00:13.167
+A teammate pushed new commits to GitHub.
+
+6
+00:00:13.547 --> 00:00:15.356
+Your laptop doesn't know yet.
+
+7
+00:00:16.206 --> 00:00:18.769
+git fetch downloads them, and moves
+
+8
+00:00:18.769 --> 00:00:21.113
+your origin slash main bookmark.
+
+9
+00:00:21.493 --> 00:00:23.364
+Your own work is untouched.
+
+10
+00:00:24.214 --> 00:00:26.465
+git pull does that, and then merges
+
+11
+00:00:26.465 --> 00:00:28.329
+into your branch, right away.
+
+12
+00:00:29.179 --> 00:00:30.238
+Fetch to look.
+
+13
+00:00:30.618 --> 00:00:31.953
+Pull to bring it in.
+
+14
+00:00:33.603 --> 00:00:34.938
+Thanks for watching!
+
+15
+00:00:35.318 --> 00:00:36.964
+Learn Git from zero to
+
+16
+00:00:36.964 --> 00:00:39.285
+advanced, for free, on BossGit.
+
+17
+00:00:39.665 --> 00:00:41.626
+The link is in the description.
+
