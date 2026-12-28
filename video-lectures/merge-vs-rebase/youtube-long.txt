@@ -1,0 +1,28 @@
+Merge vs rebase | Git explained simply
+
+You built dark mode on your own branch. Your teammate pushed a login fix to main. Merge or rebase? See exactly what each one does to your history, with the real commands.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "Rebase vs merge, side by side".
+
+Chapters
+0:00 Intro
+0:30 1. The problem
+0:56 2. Merge
+1:33 3. Rebase
+2:21 4. Side by side
+2:31 5. The golden rule
+3:12 Recap
+3:30 Quick check
+
+Commands in this video
+git log --oneline --graph --all
+git merge main
+git cat-file -p HEAD
+git reset --hard ORIG_HEAD
+git rebase main
+git push --force-with-lease
+git pull --rebase
+git config --global pull.rebase true
+
+#git #github #learngit #programming

@@ -1,0 +1,78 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:01.713
+Merge or rebase?
+
+2
+00:00:02.093 --> 00:00:03.096
+Here is the real
+
+3
+00:00:03.096 --> 00:00:04.977
+difference, in under a minute.
+
+4
+00:00:06.027 --> 00:00:07.415
+This is BossGit.
+
+5
+00:00:07.795 --> 00:00:10.472
+Learn Git free, with a real terminal.
+
+6
+00:00:11.422 --> 00:00:13.808
+Your dark-mode branch has C and D.
+
+7
+00:00:14.188 --> 00:00:16.567
+Main just got a login fix, E.
+
+8
+00:00:17.417 --> 00:00:20.242
+git merge main joins them with one new
+
+9
+00:00:20.242 --> 00:00:22.622
+commit, M, that has two parents.
+
+10
+00:00:23.472 --> 00:00:26.918
+git rebase main instead replants C and D on
+
+11
+00:00:26.918 --> 00:00:29.402
+top of E, as brand new commits.
+
+12
+00:00:29.782 --> 00:00:31.043
+One straight line.
+
+13
+00:00:31.893 --> 00:00:32.753
+The rule.
+
+14
+00:00:33.133 --> 00:00:34.690
+Rebase your own work.
+
+15
+00:00:35.070 --> 00:00:36.397
+Merge shared work.
+
+16
+00:00:38.047 --> 00:00:39.381
+Thanks for watching!
+
+17
+00:00:39.761 --> 00:00:41.408
+Learn Git from zero to
+
+18
+00:00:41.408 --> 00:00:43.728
+advanced, for free, on BossGit.
+
+19
+00:00:44.108 --> 00:00:46.070
+The link is in the description.
+
