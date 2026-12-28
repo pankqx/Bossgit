@@ -1,0 +1,58 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.958
+Cloned a project and a folder is empty?
+
+2
+00:00:04.108 --> 00:00:05.496
+This is BossGit.
+
+3
+00:00:05.876 --> 00:00:08.670
+Learn Git from zero to advanced, for free.
+
+4
+00:00:09.720 --> 00:00:11.036
+It's a submodule.
+
+5
+00:00:11.416 --> 00:00:14.001
+Your project stores only a pointer to
+
+6
+00:00:14.001 --> 00:00:15.958
+another repository's commit.
+
+7
+00:00:16.808 --> 00:00:20.486
+Clone with dash dash recurse submodules, or run
+
+8
+00:00:20.486 --> 00:00:23.303
+git submodule update dash dash init.
+
+9
+00:00:24.153 --> 00:00:26.578
+A subtree copies the files instead.
+
+10
+00:00:26.958 --> 00:00:28.463
+Simpler for everyone.
+
+11
+00:00:29.913 --> 00:00:31.247
+Thanks for watching!
+
+12
+00:00:31.627 --> 00:00:33.274
+Learn Git from zero to
+
+13
+00:00:33.274 --> 00:00:35.594
+advanced, for free, on BossGit.
+
+14
+00:00:35.974 --> 00:00:37.935
+The link is in the description.
+

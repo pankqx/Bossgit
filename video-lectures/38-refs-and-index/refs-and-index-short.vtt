@@ -1,0 +1,58 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.325
+What is a branch, really, on your disk?
+
+2
+00:00:03.475 --> 00:00:04.863
+This is BossGit.
+
+3
+00:00:05.243 --> 00:00:08.037
+Learn Git from zero to advanced, for free.
+
+4
+00:00:09.087 --> 00:00:11.176
+A branch is a file in dot git
+
+5
+00:00:11.176 --> 00:00:12.834
+slash refs slash heads.
+
+6
+00:00:13.214 --> 00:00:15.033
+It holds one commit ID.
+
+7
+00:00:15.883 --> 00:00:17.410
+HEAD is a file too.
+
+8
+00:00:17.790 --> 00:00:19.628
+It names the branch you are on.
+
+9
+00:00:20.478 --> 00:00:22.456
+And the staging area is one
+
+10
+00:00:22.456 --> 00:00:23.848
+file, called index.
+
+11
+00:00:25.498 --> 00:00:26.833
+Thanks for watching!
+
+12
+00:00:27.213 --> 00:00:28.859
+Learn Git from zero to
+
+13
+00:00:28.859 --> 00:00:31.179
+advanced, for free, on BossGit.
+
+14
+00:00:31.559 --> 00:00:33.521
+The link is in the description.
+

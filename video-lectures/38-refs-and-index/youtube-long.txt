@@ -1,0 +1,16 @@
+Refs and the index | Git explained simply
+
+Branches, HEAD, the staging area. They sound like big ideas. Inside the dot git folder, each one is just a tiny file. Let's open them up.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "Refs and the index file".
+
+Chapters
+0:00 Intro
+0:39 1 · Refs
+1:21 2 · HEAD
+1:42 3 · The index
+2:11 Recap
+2:27 Quick check
+
+#git #github #learngit #programming

@@ -1,0 +1,7 @@
+git log, made readable #shorts
+
+git log is a wall of text. Make it one line per commit.
+
+Learn Git from zero to advanced, for free: https://bossgit.com
+
+#git #github #coding #shorts

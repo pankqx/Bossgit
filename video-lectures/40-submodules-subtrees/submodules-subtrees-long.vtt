@@ -1,0 +1,250 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:03.706
+You clone a project, open the libs folder, and it's empty.
+
+2
+00:00:04.086 --> 00:00:05.435
+Nothing is broken.
+
+3
+00:00:05.815 --> 00:00:09.263
+The project uses a submodule, and you missed one flag.
+
+4
+00:00:09.643 --> 00:00:12.175
+Let's make submodules and subtrees simple.
+
+5
+00:00:13.325 --> 00:00:17.719
+Welcome to BossGit, where you learn Git from zero to advanced, for free.
+
+6
+00:00:18.099 --> 00:00:19.884
+All the links are in the description.
+
+7
+00:00:21.134 --> 00:00:24.859
+Every lesson on BossGit comes with a real Git lab, right
+
+8
+00:00:24.859 --> 00:00:28.318
+beside it, so you can try each command as you learn.
+
+9
+00:00:29.668 --> 00:00:32.676
+In this video: Submodules vs subtrees.
+
+10
+00:00:33.056 --> 00:00:34.574
+Here is what you will learn.
+
+11
+00:00:35.424 --> 00:00:36.805
+What a submodule is.
+
+12
+00:00:37.185 --> 00:00:38.889
+The flag everyone forgets.
+
+13
+00:00:39.269 --> 00:00:40.480
+What a subtree is.
+
+14
+00:00:40.860 --> 00:00:42.279
+And which one to choose.
+
+15
+00:00:43.729 --> 00:00:47.548
+Sometimes one project needs code from another repository.
+
+16
+00:00:47.928 --> 00:00:52.318
+Say, your shop uses a shared UI kit, from its own repository.
+
+17
+00:00:53.168 --> 00:00:57.626
+A submodule puts the other repository inside a folder of yours.
+
+18
+00:00:58.006 --> 00:01:00.267
+But your project doesn't store its files.
+
+19
+00:01:00.647 --> 00:01:02.187
+It only stores a pointer.
+
+20
+00:01:02.567 --> 00:01:04.739
+One exact commit of the UI kit.
+
+21
+00:01:05.589 --> 00:01:08.823
+That's why the folder is empty after a normal clone.
+
+22
+00:01:09.203 --> 00:01:12.166
+Git cloned the pointer, but not the code it points to.
+
+23
+00:01:16.016 --> 00:01:16.835
+The fix.
+
+24
+00:01:17.215 --> 00:01:19.673
+Clone with dash dash recurse submodules.
+
+25
+00:01:20.053 --> 00:01:24.640
+Or, if you already cloned, run git submodule update dash dash init.
+
+26
+00:01:25.490 --> 00:01:29.085
+The good side, the shared code is pinned to an exact version.
+
+27
+00:01:29.465 --> 00:01:33.141
+The hard side, everyone must remember the extra commands.
+
+28
+00:01:33.521 --> 00:01:36.673
+And updating it needs a commit in both repositories.
+
+29
+00:01:40.523 --> 00:01:42.312
+A subtree works the other way.
+
+30
+00:01:42.692 --> 00:01:46.205
+It copies the other project's files into a folder of
+
+31
+00:01:46.205 --> 00:01:49.177
+yours, as normal files, in your own history.
+
+32
+00:01:50.027 --> 00:01:52.536
+Anyone who clones your shop gets the files.
+
+33
+00:01:52.916 --> 00:01:54.202
+No special flag.
+
+34
+00:01:54.582 --> 00:01:55.820
+Nothing to forget.
+
+35
+00:01:56.670 --> 00:02:00.424
+The cost, your repository grows, and sending changes
+
+36
+00:02:00.424 --> 00:02:03.240
+back to the UI kit takes an extra step.
+
+37
+00:02:07.090 --> 00:02:08.078
+So which one?
+
+38
+00:02:08.458 --> 00:02:10.567
+Want the simplest life for your team?
+
+39
+00:02:10.947 --> 00:02:12.086
+Use a subtree.
+
+40
+00:02:12.466 --> 00:02:15.815
+Need the exact same version shared by many projects?
+
+41
+00:02:16.195 --> 00:02:17.481
+Use a submodule.
+
+42
+00:02:17.861 --> 00:02:20.085
+And often, the best answer is neither.
+
+43
+00:02:20.465 --> 00:02:23.509
+A package from npm or pip does the job.
+
+44
+00:02:24.959 --> 00:02:25.987
+Let's recap.
+
+45
+00:02:26.837 --> 00:02:30.417
+A submodule stores a pointer to one commit of another
+
+46
+00:02:30.417 --> 00:02:34.133
+repository, so clone with dash dash recurse submodules.
+
+47
+00:02:34.513 --> 00:02:37.533
+A subtree copies the files into your own history.
+
+48
+00:02:37.913 --> 00:02:39.774
+Pick the simplest thing that works.
+
+49
+00:02:41.624 --> 00:02:42.473
+Quick check.
+
+50
+00:02:42.853 --> 00:02:47.273
+A teammate cloned the repository and the submodule folder is empty.
+
+51
+00:02:47.653 --> 00:02:48.683
+What do they run?
+
+52
+00:02:54.533 --> 00:02:58.523
+git submodule update dash dash init dash dash recursive.
+
+53
+00:02:58.903 --> 00:03:02.167
+Or clone again with dash dash recurse submodules.
+
+54
+00:03:04.017 --> 00:03:05.382
+Now try it yourself.
+
+55
+00:03:05.762 --> 00:03:09.229
+Open the lesson called Submodules and subtrees, in the
+
+56
+00:03:09.229 --> 00:03:12.376
+BossGit course, and type the commands in the lab.
+
+57
+00:03:12.756 --> 00:03:14.834
+Typing them yourself is how it sticks.
+
+58
+00:03:16.284 --> 00:03:19.692
+Then test yourself on forty one real Git problems, and
+
+59
+00:03:19.692 --> 00:03:22.343
+climb the ranks from Newcomer to Git Boss.
+
+60
+00:03:23.693 --> 00:03:24.973
+Thanks for watching!
+
+61
+00:03:25.353 --> 00:03:29.108
+Learn Git from zero to advanced, for free, on BossGit.
+
+62
+00:03:29.488 --> 00:03:31.275
+The link is in the description.
+

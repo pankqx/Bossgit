@@ -1,0 +1,16 @@
+Worktrees | Git explained simply
+
+You're deep in a feature, with half-done changes everywhere. Then someone asks you to check an urgent bug on main. Stash? Commit junk? There's a better way. A second folder.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "Worktrees".
+
+Chapters
+0:00 Intro
+0:42 1 · The problem
+1:02 2 · What a worktree is
+1:45 3 · Commands
+2:11 Recap
+2:28 Quick check
+
+#git #github #learngit #programming

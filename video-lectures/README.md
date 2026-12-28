@@ -48,3 +48,12 @@ To watch on GitHub: open a video file, then use the download button (or "View ra
 | 35 | What CI is | [long](35-what-is-ci/what-is-ci-long.mp4) | [short](35-what-is-ci/what-is-ci-short.mp4) | [thumbnail](35-what-is-ci/what-is-ci-thumbnail.jpg) |
 | 36 | You pushed a password. Now what? | [long](36-remove-a-secret/remove-a-secret-long.mp4) | [short](36-remove-a-secret/remove-a-secret-short.mp4) | [thumbnail](36-remove-a-secret/remove-a-secret-thumbnail.jpg) |
 | 37 | Hashes, and why they matter | [long](37-hashes/hashes-long.mp4) | [short](37-hashes/hashes-short.mp4) | [thumbnail](37-hashes/hashes-thumbnail.jpg) |
+| 38 | Refs and the index | [long](38-refs-and-index/refs-and-index-long.mp4) | [short](38-refs-and-index/refs-and-index-short.mp4) | [thumbnail](38-refs-and-index/refs-and-index-thumbnail.jpg) |
+| 39 | Worktrees | [long](39-worktrees/worktrees-long.mp4) | [short](39-worktrees/worktrees-short.mp4) | [thumbnail](39-worktrees/worktrees-thumbnail.jpg) |
+| 40 | Submodules vs subtrees | [long](40-submodules-subtrees/submodules-subtrees-long.mp4) | [short](40-submodules-subtrees/submodules-subtrees-short.mp4) | [thumbnail](40-submodules-subtrees/submodules-subtrees-thumbnail.jpg) |
+| 41 | The terminal: pwd, ls, cd | - | [short](41-terminal/terminal-short.mp4) | - |
+| 42 | Paths and hidden files | - | [short](42-paths-hidden/paths-hidden-short.mp4) | - |
+| 43 | git init | - | [short](43-git-init/git-init-short.mp4) | - |
+| 44 | Reading git status | - | [short](44-git-status/git-status-short.mp4) | - |
+| 45 | git log, made readable | - | [short](45-git-log/git-log-short.mp4) | - |
+| 46 | git show | - | [short](46-git-show/git-show-short.mp4) | - |

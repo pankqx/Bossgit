@@ -1,0 +1,238 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:03.519
+You're deep in a feature, with half-done changes everywhere.
+
+2
+00:00:03.899 --> 00:00:06.851
+Then someone asks you to check an urgent bug on main.
+
+3
+00:00:07.231 --> 00:00:07.984
+Stash?
+
+4
+00:00:08.364 --> 00:00:09.319
+Commit junk?
+
+5
+00:00:09.699 --> 00:00:10.870
+There's a better way.
+
+6
+00:00:11.250 --> 00:00:12.410
+A second folder.
+
+7
+00:00:13.560 --> 00:00:17.955
+Welcome to BossGit, where you learn Git from zero to advanced, for free.
+
+8
+00:00:18.335 --> 00:00:20.119
+All the links are in the description.
+
+9
+00:00:21.369 --> 00:00:25.095
+Every lesson on BossGit comes with a real Git lab, right
+
+10
+00:00:25.095 --> 00:00:28.554
+beside it, so you can try each command as you learn.
+
+11
+00:00:29.904 --> 00:00:31.725
+In this video: Worktrees.
+
+12
+00:00:32.105 --> 00:00:33.623
+Here is what you will learn.
+
+13
+00:00:34.473 --> 00:00:36.435
+The problem with switching branches.
+
+14
+00:00:36.815 --> 00:00:38.032
+What a worktree is.
+
+15
+00:00:38.412 --> 00:00:41.151
+And the commands to add, list and remove one.
+
+16
+00:00:42.601 --> 00:00:45.929
+One folder can only have one branch checked out at a time.
+
+17
+00:00:46.309 --> 00:00:48.176
+To look at main, you must switch.
+
+18
+00:00:48.556 --> 00:00:50.848
+And switching with half-done work is messy.
+
+19
+00:00:51.698 --> 00:00:54.906
+You need main and your feature open at the same time.
+
+20
+00:00:55.286 --> 00:00:56.448
+Is that possible?
+
+21
+00:01:02.298 --> 00:01:06.371
+A worktree is a second working folder, for the same repository.
+
+22
+00:01:06.751 --> 00:01:08.563
+It has its own branch checked out.
+
+23
+00:01:08.943 --> 00:01:12.490
+But it shares the same history, and the same dot git data.
+
+24
+00:01:16.340 --> 00:01:18.142
+Add one with git worktree add.
+
+25
+00:01:18.522 --> 00:01:20.378
+Give it a folder, and a branch.
+
+26
+00:01:20.758 --> 00:01:23.535
+Here, a folder called shop hotfix, on main.
+
+27
+00:01:24.385 --> 00:01:26.732
+Now you have two folders open at once.
+
+28
+00:01:27.112 --> 00:01:30.248
+Your feature folder, untouched, half-done work and all.
+
+29
+00:01:30.628 --> 00:01:32.254
+And a clean folder on main.
+
+30
+00:01:33.104 --> 00:01:36.159
+Fix the bug in the hotfix folder, commit, and push.
+
+31
+00:01:36.539 --> 00:01:38.374
+Your feature work never moved.
+
+32
+00:01:39.224 --> 00:01:44.045
+Both folders see the new commit right away, because they share one repository.
+
+33
+00:01:44.895 --> 00:01:46.659
+A few commands, and one rule.
+
+34
+00:01:47.509 --> 00:01:51.264
+git worktree list shows all your folders, and the branch in each.
+
+35
+00:01:52.114 --> 00:01:55.759
+When you're done, git worktree remove deletes the extra folder.
+
+36
+00:01:56.139 --> 00:01:59.280
+Your commits are safe, they live in the repository.
+
+37
+00:02:00.130 --> 00:02:00.971
+And the rule.
+
+38
+00:02:01.351 --> 00:02:04.703
+The same branch can't be checked out in two folders at once.
+
+39
+00:02:05.083 --> 00:02:07.356
+Git stops you, so the two don't fight.
+
+40
+00:02:11.206 --> 00:02:12.234
+Let's recap.
+
+41
+00:02:13.084 --> 00:02:17.927
+A worktree is an extra folder for the same repository, with its own branch.
+
+42
+00:02:18.307 --> 00:02:21.673
+Add one with git worktree add, a folder, and a branch.
+
+43
+00:02:22.053 --> 00:02:24.245
+List them, and remove them when you're done.
+
+44
+00:02:24.625 --> 00:02:26.764
+No stashing, no junk commits.
+
+45
+00:02:28.614 --> 00:02:29.463
+Quick check.
+
+46
+00:02:29.843 --> 00:02:32.389
+You have feature checked out in your main folder.
+
+47
+00:02:32.769 --> 00:02:35.075
+Can a new worktree also check out feature?
+
+48
+00:02:40.925 --> 00:02:41.506
+No.
+
+49
+00:02:41.886 --> 00:02:45.205
+A branch can only be checked out in one worktree at a time.
+
+50
+00:02:45.585 --> 00:02:48.517
+Use another branch, or make a new one with dash b.
+
+51
+00:02:50.367 --> 00:02:51.732
+Now try it yourself.
+
+52
+00:02:52.112 --> 00:02:55.023
+Open the lesson called Worktrees, in the BossGit
+
+53
+00:02:55.023 --> 00:02:57.510
+course, and type the commands in the lab.
+
+54
+00:02:57.890 --> 00:02:59.969
+Typing them yourself is how it sticks.
+
+55
+00:03:01.419 --> 00:03:04.827
+Then test yourself on forty one real Git problems, and
+
+56
+00:03:04.827 --> 00:03:07.477
+climb the ranks from Newcomer to Git Boss.
+
+57
+00:03:08.827 --> 00:03:10.108
+Thanks for watching!
+
+58
+00:03:10.488 --> 00:03:14.242
+Learn Git from zero to advanced, for free, on BossGit.
+
+59
+00:03:14.622 --> 00:03:16.410
+The link is in the description.
+

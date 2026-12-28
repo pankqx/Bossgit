@@ -1,0 +1,54 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.554
+What exactly changed in that one commit?
+
+2
+00:00:03.704 --> 00:00:05.092
+This is BossGit.
+
+3
+00:00:05.472 --> 00:00:08.266
+Learn Git from zero to advanced, for free.
+
+4
+00:00:09.316 --> 00:00:11.287
+git show, and a commit ID.
+
+5
+00:00:11.668 --> 00:00:13.332
+It prints who made it, when,
+
+6
+00:00:13.332 --> 00:00:14.877
+the message, and the diff.
+
+7
+00:00:15.727 --> 00:00:18.688
+With no ID, it shows the latest commit.
+
+8
+00:00:19.068 --> 00:00:21.550
+HEAD tilde one is the one before.
+
+9
+00:00:22.400 --> 00:00:25.508
+Add dash dash stat to see just the file names.
+
+10
+00:00:26.958 --> 00:00:28.293
+Thanks for watching!
+
+11
+00:00:28.673 --> 00:00:30.319
+Learn Git from zero to
+
+12
+00:00:30.319 --> 00:00:32.640
+advanced, for free, on BossGit.
+
+13
+00:00:33.020 --> 00:00:34.981
+The link is in the description.
+

@@ -1,0 +1,66 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.237
+git status is your best friend.
+
+2
+00:00:02.617 --> 00:00:04.164
+Here is how to read it.
+
+3
+00:00:05.314 --> 00:00:06.702
+This is BossGit.
+
+4
+00:00:07.082 --> 00:00:09.876
+Learn Git from zero to advanced, for free.
+
+5
+00:00:10.926 --> 00:00:12.716
+Untracked means a new file
+
+6
+00:00:12.716 --> 00:00:14.093
+Git has never saved.
+
+7
+00:00:14.473 --> 00:00:17.324
+Modified means a saved file you changed.
+
+8
+00:00:18.174 --> 00:00:20.553
+Changes to be committed means staged.
+
+9
+00:00:20.933 --> 00:00:22.790
+Those go into your next commit.
+
+10
+00:00:23.640 --> 00:00:24.444
+Lost?
+
+11
+00:00:24.824 --> 00:00:26.155
+Run git status.
+
+12
+00:00:26.535 --> 00:00:29.212
+It even tells you the command to run next.
+
+13
+00:00:30.662 --> 00:00:31.997
+Thanks for watching!
+
+14
+00:00:32.377 --> 00:00:34.023
+Learn Git from zero to
+
+15
+00:00:34.023 --> 00:00:36.344
+advanced, for free, on BossGit.
+
+16
+00:00:36.724 --> 00:00:38.685
+The link is in the description.
+

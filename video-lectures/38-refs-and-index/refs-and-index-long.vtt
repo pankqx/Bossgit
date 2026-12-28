@@ -1,0 +1,230 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.496
+Branches, HEAD, the staging area.
+
+2
+00:00:02.876 --> 00:00:04.560
+They sound like big ideas.
+
+3
+00:00:04.940 --> 00:00:08.794
+Inside the dot git folder, each one is just a tiny file.
+
+4
+00:00:09.174 --> 00:00:10.416
+Let's open them up.
+
+5
+00:00:11.566 --> 00:00:15.961
+Welcome to BossGit, where you learn Git from zero to advanced, for free.
+
+6
+00:00:16.341 --> 00:00:18.125
+All the links are in the description.
+
+7
+00:00:19.375 --> 00:00:23.101
+Every lesson on BossGit comes with a real Git lab, right
+
+8
+00:00:23.101 --> 00:00:26.560
+beside it, so you can try each command as you learn.
+
+9
+00:00:27.910 --> 00:00:30.252
+In this video: Refs and the index.
+
+10
+00:00:30.632 --> 00:00:32.150
+Here is what you will learn.
+
+11
+00:00:33.000 --> 00:00:33.986
+What a ref is.
+
+12
+00:00:34.367 --> 00:00:35.802
+What the HEAD file holds.
+
+13
+00:00:36.182 --> 00:00:37.794
+And what the index file is.
+
+14
+00:00:39.244 --> 00:00:40.974
+Here is the dot git folder.
+
+15
+00:00:41.354 --> 00:00:42.984
+Objects hold your content.
+
+16
+00:00:43.364 --> 00:00:46.707
+But look at refs, and the two files called HEAD and index.
+
+17
+00:00:47.557 --> 00:00:49.301
+A ref is a name for a commit.
+
+18
+00:00:49.681 --> 00:00:50.955
+A branch is a ref.
+
+19
+00:00:51.335 --> 00:00:55.424
+And a branch is literally a small text file, holding one commit ID.
+
+20
+00:00:56.274 --> 00:01:00.404
+When you commit on main, Git writes the new commit ID into that file.
+
+21
+00:01:00.784 --> 00:01:02.592
+That's all moving a branch means.
+
+22
+00:01:06.442 --> 00:01:09.663
+Remote bookmarks live here too, under refs remotes.
+
+23
+00:01:10.043 --> 00:01:11.793
+And tags, under refs tags.
+
+24
+00:01:12.643 --> 00:01:14.262
+A branch is just a file.
+
+25
+00:01:14.642 --> 00:01:15.728
+So what is HEAD?
+
+26
+00:01:21.578 --> 00:01:22.766
+Now the HEAD file.
+
+27
+00:01:23.146 --> 00:01:24.807
+It says which branch you are on.
+
+28
+00:01:25.657 --> 00:01:27.319
+It doesn't hold a commit ID.
+
+29
+00:01:27.699 --> 00:01:28.918
+It points at a branch.
+
+30
+00:01:29.298 --> 00:01:32.131
+HEAD points to main, and main points to a commit.
+
+31
+00:01:32.981 --> 00:01:36.208
+Switch branches, and Git just rewrites this one line.
+
+32
+00:01:36.588 --> 00:01:41.312
+And in detached HEAD, the file holds a commit ID instead of a branch name.
+
+33
+00:01:42.162 --> 00:01:43.462
+Last, the index.
+
+34
+00:01:43.842 --> 00:01:46.466
+It is one file, dot git slash index.
+
+35
+00:01:46.846 --> 00:01:48.426
+It is the staging area.
+
+36
+00:01:49.276 --> 00:01:53.414
+It lists every file for the next commit, with the ID of its content.
+
+37
+00:01:53.794 --> 00:01:56.364
+git ls files dash dash stage shows it.
+
+38
+00:01:57.214 --> 00:02:00.553
+When you git add a file, Git saves its content as an
+
+39
+00:02:00.553 --> 00:02:03.763
+object, and updates that file's line in the index.
+
+40
+00:02:04.143 --> 00:02:07.667
+When you commit, Git builds the snapshot straight from the index.
+
+41
+00:02:11.517 --> 00:02:12.545
+Let's recap.
+
+42
+00:02:13.395 --> 00:02:18.643
+A ref is a name for a commit, and a branch is a small file holding one commit ID.
+
+43
+00:02:19.023 --> 00:02:21.198
+HEAD is a file that points at your branch.
+
+44
+00:02:21.578 --> 00:02:25.631
+And the index is one file that lists everything for the next commit.
+
+45
+00:02:27.481 --> 00:02:28.330
+Quick check.
+
+46
+00:02:28.710 --> 00:02:32.508
+What is inside the file dot git slash refs slash heads slash main?
+
+47
+00:02:38.358 --> 00:02:39.767
+Just one commit ID.
+
+48
+00:02:40.147 --> 00:02:41.872
+The commit that main points to.
+
+49
+00:02:43.722 --> 00:02:45.087
+Now try it yourself.
+
+50
+00:02:45.467 --> 00:02:48.823
+Open the lesson called Refs and the index file, in the
+
+51
+00:02:48.823 --> 00:02:51.867
+BossGit course, and type the commands in the lab.
+
+52
+00:02:52.247 --> 00:02:54.326
+Typing them yourself is how it sticks.
+
+53
+00:02:55.776 --> 00:02:59.184
+Then test yourself on forty one real Git problems, and
+
+54
+00:02:59.184 --> 00:03:01.835
+climb the ranks from Newcomer to Git Boss.
+
+55
+00:03:03.185 --> 00:03:04.465
+Thanks for watching!
+
+56
+00:03:04.845 --> 00:03:08.600
+Learn Git from zero to advanced, for free, on BossGit.
+
+57
+00:03:08.980 --> 00:03:10.767
+The link is in the description.
+

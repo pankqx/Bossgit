@@ -1,0 +1,7 @@
+git show #shorts
+
+What exactly changed in that one commit?
+
+Learn Git from zero to advanced, for free: https://bossgit.com
+
+#git #github #coding #shorts

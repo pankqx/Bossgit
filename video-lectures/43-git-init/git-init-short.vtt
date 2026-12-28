@@ -1,0 +1,58 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:03.346
+How does a normal folder become a Git project?
+
+2
+00:00:03.726 --> 00:00:04.799
+One command.
+
+3
+00:00:05.949 --> 00:00:07.337
+This is BossGit.
+
+4
+00:00:07.717 --> 00:00:10.511
+Learn Git from zero to advanced, for free.
+
+5
+00:00:11.562 --> 00:00:14.090
+Go into your folder and run git init.
+
+6
+00:00:14.940 --> 00:00:17.687
+Git makes a hidden folder called dot git.
+
+7
+00:00:18.067 --> 00:00:20.536
+That folder is the repository.
+
+8
+00:00:20.916 --> 00:00:22.794
+It will hold your whole history.
+
+9
+00:00:23.644 --> 00:00:26.431
+Delete dot git, and the history is gone.
+
+10
+00:00:26.811 --> 00:00:29.599
+So leave it alone, and let Git manage it.
+
+11
+00:00:31.049 --> 00:00:32.383
+Thanks for watching!
+
+12
+00:00:32.763 --> 00:00:34.410
+Learn Git from zero to
+
+13
+00:00:34.410 --> 00:00:36.730
+advanced, for free, on BossGit.
+
+14
+00:00:37.110 --> 00:00:39.072
+The link is in the description.
+

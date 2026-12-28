@@ -1,0 +1,16 @@
+Submodules vs subtrees | Git explained simply
+
+You clone a project, open the libs folder, and it's empty. Nothing is broken. The project uses a submodule, and you missed one flag. Let's make submodules and subtrees simple.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "Submodules and subtrees".
+
+Chapters
+0:00 Intro
+0:44 1 · Submodules
+1:16 2 · The flag
+1:40 3 · Subtrees
+2:07 4 · Which one
+2:41 Quick check
+
+#git #github #learngit #programming

@@ -1,0 +1,7 @@
+git init #shorts
+
+How does a normal folder become a Git project? One command.
+
+Learn Git from zero to advanced, for free: https://bossgit.com
+
+#git #github #coding #shorts
