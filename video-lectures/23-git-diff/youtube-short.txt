@@ -1,0 +1,7 @@
+git diff, and what it compares #shorts
+
+Why does git diff sometimes show nothing?
+
+Learn Git from zero to advanced, for free: https://bossgit.com
+
+#git #github #coding #shorts

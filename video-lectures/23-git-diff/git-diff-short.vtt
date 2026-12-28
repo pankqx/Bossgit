@@ -1,0 +1,62 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.637
+Why does git diff sometimes show nothing?
+
+2
+00:00:03.787 --> 00:00:05.175
+This is BossGit.
+
+3
+00:00:05.555 --> 00:00:08.349
+Learn Git from zero to advanced, for free.
+
+4
+00:00:09.399 --> 00:00:11.825
+Plain git diff compares your working
+
+5
+00:00:11.825 --> 00:00:13.779
+folder with the staging area.
+
+6
+00:00:14.159 --> 00:00:16.066
+So it only shows changes you
+
+7
+00:00:16.066 --> 00:00:17.428
+have not staged yet.
+
+8
+00:00:18.278 --> 00:00:21.082
+After git add, there is no difference left.
+
+9
+00:00:21.462 --> 00:00:22.843
+So it shows nothing.
+
+10
+00:00:23.693 --> 00:00:26.027
+To see what you staged, use git
+
+11
+00:00:26.027 --> 00:00:27.683
+diff dash dash staged.
+
+12
+00:00:29.333 --> 00:00:30.667
+Thanks for watching!
+
+13
+00:00:31.047 --> 00:00:32.694
+Learn Git from zero to
+
+14
+00:00:32.694 --> 00:00:35.014
+advanced, for free, on BossGit.
+
+15
+00:00:35.394 --> 00:00:37.355
+The link is in the description.
+

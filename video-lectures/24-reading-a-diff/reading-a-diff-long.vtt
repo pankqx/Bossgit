@@ -1,0 +1,262 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:04.929
+A diff looks like a wall of plus signs, minus signs and strange at signs.
+
+2
+00:00:05.309 --> 00:00:07.277
+But it follows a few simple rules.
+
+3
+00:00:07.657 --> 00:00:11.018
+Learn them once, and you can read any diff, in any project.
+
+4
+00:00:12.168 --> 00:00:16.562
+Welcome to BossGit, where you learn Git from zero to advanced, for free.
+
+5
+00:00:16.943 --> 00:00:18.727
+All the links are in the description.
+
+6
+00:00:19.977 --> 00:00:23.702
+Every lesson on BossGit comes with a real Git lab, right
+
+7
+00:00:23.702 --> 00:00:27.162
+beside it, so you can try each command as you learn.
+
+8
+00:00:28.511 --> 00:00:30.577
+In this video: How to read a diff.
+
+9
+00:00:30.957 --> 00:00:32.475
+Here is what you will learn.
+
+10
+00:00:33.325 --> 00:00:34.659
+The two header lines.
+
+11
+00:00:35.039 --> 00:00:36.988
+The hunk line, with the at signs.
+
+12
+00:00:37.368 --> 00:00:39.863
+And plus, minus and context lines.
+
+13
+00:00:41.313 --> 00:00:42.675
+Here is a small diff.
+
+14
+00:00:43.055 --> 00:00:46.042
+Someone changed one greeting in app.js.
+
+15
+00:00:46.422 --> 00:00:47.897
+Let's read it from the top.
+
+16
+00:00:48.747 --> 00:00:50.521
+The first line names the file.
+
+17
+00:00:50.901 --> 00:00:53.561
+a slash app.js is the old version.
+
+18
+00:00:53.941 --> 00:00:56.699
+b slash app.js is the new version.
+
+19
+00:00:57.549 --> 00:00:58.933
+Then two header lines.
+
+20
+00:00:59.313 --> 00:01:01.628
+Three minus signs mark the old file.
+
+21
+00:01:02.008 --> 00:01:04.135
+Three plus signs mark the new file.
+
+22
+00:01:04.515 --> 00:01:07.855
+From now on, minus means old, and plus means new.
+
+23
+00:01:11.705 --> 00:01:14.024
+Those at signs and numbers look scary.
+
+24
+00:01:14.404 --> 00:01:15.552
+What could they mean?
+
+25
+00:01:21.402 --> 00:01:24.099
+Next comes the hunk line, with the at signs.
+
+26
+00:01:24.479 --> 00:01:26.643
+A hunk is one block of changes.
+
+27
+00:01:27.493 --> 00:01:31.177
+Minus three comma four means, in the old file, this block
+
+28
+00:01:31.177 --> 00:01:34.021
+starts at line three, and covers four lines.
+
+29
+00:01:34.401 --> 00:01:37.644
+Plus three comma four means the same for the new file.
+
+30
+00:01:41.494 --> 00:01:46.229
+After the at signs, Git often adds the name of the function the change is in.
+
+31
+00:01:46.609 --> 00:01:48.397
+That is just a helpful hint.
+
+32
+00:01:49.247 --> 00:01:50.271
+Now the body.
+
+33
+00:01:50.651 --> 00:01:53.110
+Lines that start with a space are context.
+
+34
+00:01:53.490 --> 00:01:54.804
+They did not change.
+
+35
+00:01:55.184 --> 00:01:57.644
+Git shows them so you can see where you are.
+
+36
+00:01:58.494 --> 00:02:01.051
+A line that starts with minus was removed.
+
+37
+00:02:01.431 --> 00:02:03.637
+A line that starts with plus was added.
+
+38
+00:02:04.487 --> 00:02:05.711
+And here is the key.
+
+39
+00:02:06.091 --> 00:02:08.529
+Git has no idea of a changed line.
+
+40
+00:02:08.909 --> 00:02:14.071
+A changed line is always shown as one minus line, followed by one plus line.
+
+41
+00:02:14.452 --> 00:02:15.334
+Old out.
+
+42
+00:02:15.714 --> 00:02:16.431
+New in.
+
+43
+00:02:20.281 --> 00:02:21.966
+So read this hunk out loud.
+
+44
+00:02:22.346 --> 00:02:25.455
+In the greet function, the line return Hi plus
+
+45
+00:02:25.455 --> 00:02:28.362
+name, became, return Hello comma plus name.
+
+46
+00:02:28.742 --> 00:02:30.043
+That's the whole story.
+
+47
+00:02:30.893 --> 00:02:31.921
+Let's recap.
+
+48
+00:02:32.771 --> 00:02:37.126
+Three minus signs is the old file, three plus signs is the new file.
+
+49
+00:02:37.506 --> 00:02:39.949
+The at sign line tells you where the hunk is.
+
+50
+00:02:40.329 --> 00:02:44.759
+A space means unchanged, minus means removed, plus means added.
+
+51
+00:02:45.139 --> 00:02:47.916
+And a changed line is a minus, then a plus.
+
+52
+00:02:49.766 --> 00:02:50.615
+Quick check.
+
+53
+00:02:50.995 --> 00:02:56.051
+A diff shows a minus line, and right below it a plus line that is almost the same.
+
+54
+00:02:56.431 --> 00:02:57.346
+What happened?
+
+55
+00:03:03.196 --> 00:03:04.568
+That line was changed.
+
+56
+00:03:04.948 --> 00:03:09.184
+Git shows a change as the old line removed and the new line added.
+
+57
+00:03:11.034 --> 00:03:12.400
+Now try it yourself.
+
+58
+00:03:12.780 --> 00:03:16.295
+Open the lesson called Reading a diff line by line, in the
+
+59
+00:03:16.295 --> 00:03:19.265
+BossGit course, and type the commands in the lab.
+
+60
+00:03:19.645 --> 00:03:21.724
+Typing them yourself is how it sticks.
+
+61
+00:03:23.174 --> 00:03:26.582
+Then test yourself on forty one real Git problems, and
+
+62
+00:03:26.582 --> 00:03:29.233
+climb the ranks from Newcomer to Git Boss.
+
+63
+00:03:30.583 --> 00:03:31.863
+Thanks for watching!
+
+64
+00:03:32.243 --> 00:03:35.998
+Learn Git from zero to advanced, for free, on BossGit.
+
+65
+00:03:36.378 --> 00:03:38.165
+The link is in the description.
+

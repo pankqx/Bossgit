@@ -1,0 +1,16 @@
+git diff, and what it compares | Git explained simply
+
+You changed some files, and you type git diff. Sometimes it shows your changes. Sometimes it shows nothing at all. Both are right, once you know what git diff compares.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "git diff and git diff --staged".
+
+Chapters
+0:00 Intro
+0:42 1 · Plain git diff
+1:37 2 · git diff --staged
+2:09 3 · Any two commits
+2:31 Recap
+2:47 Quick check
+
+#git #github #learngit #programming

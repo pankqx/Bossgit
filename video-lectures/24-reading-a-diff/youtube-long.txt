@@ -1,0 +1,16 @@
+How to read a diff | Git explained simply
+
+A diff looks like a wall of plus signs, minus signs and strange at signs. But it follows a few simple rules. Learn them once, and you can read any diff, in any project.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "Reading a diff line by line".
+
+Chapters
+0:00 Intro
+0:41 1 · The headers
+1:21 2 · The hunk line
+1:49 3 · Plus, minus, context
+2:31 Recap
+2:50 Quick check
+
+#git #github #learngit #programming

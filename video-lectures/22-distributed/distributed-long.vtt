@@ -1,0 +1,262 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:04.626
+What happens if the server holding all your code goes down, or burns down?
+
+2
+00:00:05.006 --> 00:00:07.290
+With old tools, your history is gone.
+
+3
+00:00:07.670 --> 00:00:09.350
+With Git, nothing is lost.
+
+4
+00:00:09.730 --> 00:00:10.669
+Here is why.
+
+5
+00:00:11.819 --> 00:00:16.214
+Welcome to BossGit, where you learn Git from zero to advanced, for free.
+
+6
+00:00:16.594 --> 00:00:18.378
+All the links are in the description.
+
+7
+00:00:19.628 --> 00:00:23.354
+Every lesson on BossGit comes with a real Git lab, right
+
+8
+00:00:23.354 --> 00:00:26.813
+beside it, so you can try each command as you learn.
+
+9
+00:00:28.163 --> 00:00:31.229
+In this video: Centralized vs distributed.
+
+10
+00:00:31.610 --> 00:00:33.127
+Here is what you will learn.
+
+11
+00:00:33.977 --> 00:00:35.749
+How centralized tools work.
+
+12
+00:00:36.129 --> 00:00:37.545
+How Git is different.
+
+13
+00:00:37.925 --> 00:00:39.969
+Why that makes Git fast and safe.
+
+14
+00:00:41.419 --> 00:00:44.491
+Older tools, like Subversion, are centralized.
+
+15
+00:00:44.871 --> 00:00:46.507
+There is one central server.
+
+16
+00:00:46.887 --> 00:00:48.474
+It holds the whole history.
+
+17
+00:00:48.854 --> 00:00:51.305
+Everyone else only has the latest files.
+
+18
+00:00:52.455 --> 00:00:56.675
+To see an old version, or to save a new one, you must talk to that server.
+
+19
+00:00:57.055 --> 00:00:58.049
+No network?
+
+20
+00:00:58.429 --> 00:00:59.489
+You can't commit.
+
+21
+00:00:59.869 --> 00:01:00.823
+Server lost?
+
+22
+00:01:01.203 --> 00:01:02.744
+The history goes with it.
+
+23
+00:01:04.094 --> 00:01:05.647
+Git is distributed.
+
+24
+00:01:06.027 --> 00:01:09.150
+Every clone is a full copy of the repository.
+
+25
+00:01:09.530 --> 00:01:12.204
+Every commit, every branch, the whole history.
+
+26
+00:01:13.054 --> 00:01:14.495
+GitHub has a copy.
+
+27
+00:01:14.875 --> 00:01:16.173
+Priya has a copy.
+
+28
+00:01:16.553 --> 00:01:17.652
+You have a copy.
+
+29
+00:01:18.032 --> 00:01:19.224
+They are all equal.
+
+30
+00:01:19.604 --> 00:01:21.449
+None of them is the only one.
+
+31
+00:01:22.299 --> 00:01:24.987
+So you can commit on a plane, with no internet.
+
+32
+00:01:25.367 --> 00:01:27.517
+Your commit is saved on your laptop.
+
+33
+00:01:27.897 --> 00:01:29.039
+You push it later.
+
+34
+00:01:29.889 --> 00:01:33.922
+And if GitHub ever lost your repository, any full clone could
+
+35
+00:01:33.922 --> 00:01:37.096
+rebuild it, with every commit and every message.
+
+36
+00:01:40.946 --> 00:01:45.234
+If every laptop has the full history, what happens when the server dies?
+
+37
+00:01:51.084 --> 00:01:52.361
+It is also fast.
+
+38
+00:01:52.741 --> 00:01:55.627
+Looking at the log, comparing versions, switching
+
+39
+00:01:55.627 --> 00:01:58.277
+branches, all of it happens on your own disk.
+
+40
+00:01:58.657 --> 00:02:00.182
+No waiting for a server.
+
+41
+00:02:01.032 --> 00:02:04.098
+So why use GitHub at all, if everyone has a copy?
+
+42
+00:02:04.478 --> 00:02:09.075
+Because a team needs one agreed place to share work, review it, and run tests.
+
+43
+00:02:09.455 --> 00:02:11.382
+GitHub is that meeting point.
+
+44
+00:02:11.762 --> 00:02:13.753
+But it is not the only copy.
+
+45
+00:02:17.603 --> 00:02:18.631
+Let's recap.
+
+46
+00:02:19.481 --> 00:02:22.430
+Centralized tools keep history on one server.
+
+47
+00:02:22.810 --> 00:02:24.363
+Git is distributed.
+
+48
+00:02:24.743 --> 00:02:26.715
+Every clone has the full history.
+
+49
+00:02:27.095 --> 00:02:31.552
+So you can work offline, everything is fast, and every clone is a backup.
+
+50
+00:02:33.402 --> 00:02:34.251
+Quick check.
+
+51
+00:02:34.631 --> 00:02:36.887
+You cloned a repository yesterday.
+
+52
+00:02:37.267 --> 00:02:38.764
+Today GitHub is down.
+
+53
+00:02:39.144 --> 00:02:41.724
+Can you read the full history and make commits?
+
+54
+00:02:47.574 --> 00:02:48.258
+Yes.
+
+55
+00:02:48.638 --> 00:02:50.535
+Your clone has the whole history.
+
+56
+00:02:50.915 --> 00:02:55.438
+You can log, branch and commit as usual, and push when GitHub is back.
+
+57
+00:02:57.288 --> 00:02:58.653
+Now try it yourself.
+
+58
+00:02:59.033 --> 00:03:03.404
+Open the lesson called Centralized and distributed version control, in
+
+59
+00:03:03.404 --> 00:03:06.713
+the BossGit course, and type the commands in the lab.
+
+60
+00:03:07.093 --> 00:03:09.172
+Typing them yourself is how it sticks.
+
+61
+00:03:10.622 --> 00:03:14.030
+Then test yourself on forty one real Git problems, and
+
+62
+00:03:14.030 --> 00:03:16.681
+climb the ranks from Newcomer to Git Boss.
+
+63
+00:03:18.031 --> 00:03:19.311
+Thanks for watching!
+
+64
+00:03:19.691 --> 00:03:23.446
+Learn Git from zero to advanced, for free, on BossGit.
+
+65
+00:03:23.826 --> 00:03:25.613
+The link is in the description.
+

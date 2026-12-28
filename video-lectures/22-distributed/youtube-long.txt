@@ -1,0 +1,16 @@
+Centralized vs distributed | Git explained simply
+
+What happens if the server holding all your code goes down, or burns down? With old tools, your history is gone. With Git, nothing is lost. Here is why.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "Centralized and distributed version control".
+
+Chapters
+0:00 Intro
+0:41 1 · Centralized
+1:04 2 · Distributed
+1:51 3 · Fast and safe
+2:17 Recap
+2:33 Quick check
+
+#git #github #learngit #programming

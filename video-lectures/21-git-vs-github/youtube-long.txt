@@ -1,0 +1,17 @@
+Git is not GitHub | Git explained simply
+
+Git and GitHub sound like the same thing. They are not. Mixing them up is the number one beginner confusion, and it makes everything else harder. Let's clear it up in three minutes.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "Git is not GitHub".
+
+Chapters
+0:00 Intro
+0:42 1 · Git
+1:15 2 · GitHub
+1:39 3 · Together
+2:06 4 · Learn Git first
+2:18 Recap
+2:34 Quick check
+
+#git #github #learngit #programming

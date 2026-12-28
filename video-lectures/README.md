@@ -31,3 +31,7 @@ To watch on GitHub: open a video file, then use the download button (or "View ra
 | 18 | Inside .git: blobs, trees, commits | [long](18-objects/objects-long.mp4) | [short](18-objects/objects-short.mp4) | [thumbnail](18-objects/objects-thumbnail.jpg) |
 | 19 | Forks and syncing with upstream | [long](19-forks/forks-long.mp4) | [short](19-forks/forks-short.mp4) | [thumbnail](19-forks/forks-thumbnail.jpg) |
 | 20 | Merge, squash, or rebase a PR | [long](20-pr-merge-buttons/pr-merge-buttons-long.mp4) | [short](20-pr-merge-buttons/pr-merge-buttons-short.mp4) | [thumbnail](20-pr-merge-buttons/pr-merge-buttons-thumbnail.jpg) |
+| 21 | Git is not GitHub | [long](21-git-vs-github/git-vs-github-long.mp4) | [short](21-git-vs-github/git-vs-github-short.mp4) | [thumbnail](21-git-vs-github/git-vs-github-thumbnail.jpg) |
+| 22 | Centralized vs distributed | [long](22-distributed/distributed-long.mp4) | [short](22-distributed/distributed-short.mp4) | [thumbnail](22-distributed/distributed-thumbnail.jpg) |
+| 23 | git diff, and what it compares | [long](23-git-diff/git-diff-long.mp4) | [short](23-git-diff/git-diff-short.mp4) | [thumbnail](23-git-diff/git-diff-thumbnail.jpg) |
+| 24 | How to read a diff | [long](24-reading-a-diff/reading-a-diff-long.mp4) | [short](24-reading-a-diff/reading-a-diff-short.mp4) | [thumbnail](24-reading-a-diff/reading-a-diff-thumbnail.jpg) |
