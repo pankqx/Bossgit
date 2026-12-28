@@ -1,0 +1,18 @@
+What a commit really is | Git explained simply
+
+Most people think a commit saves only the lines you changed. It doesn't. A commit saves a snapshot of your whole project. And that one idea explains most of Git.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "git commit and good messages".
+
+Chapters
+0:00 Intro
+0:43 1 · A snapshot
+1:28 2 · Inside a commit
+1:52 3 · The parent arrow
+2:09 4 · The ID
+2:52 5 · Commits never change
+3:19 Recap
+3:36 Quick check
+
+#git #github #learngit #programming

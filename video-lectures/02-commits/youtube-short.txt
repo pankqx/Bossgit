@@ -1,0 +1,7 @@
+What a commit really is #shorts
+
+A Git commit does not save your changes. It saves a photo of everything.
+
+Learn Git from zero to advanced, for free: https://bossgit.com
+
+#git #github #coding #shorts

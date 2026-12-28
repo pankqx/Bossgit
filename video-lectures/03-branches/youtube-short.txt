@@ -1,0 +1,7 @@
+Branches are just labels #shorts
+
+Stop thinking a Git branch copies your code. It doesn't copy anything.
+
+Learn Git from zero to advanced, for free: https://bossgit.com
+
+#git #github #coding #shorts

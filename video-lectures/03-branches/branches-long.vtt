@@ -1,0 +1,390 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.676
+Ever been scared to make a new branch, because you
+
+2
+00:00:02.676 --> 00:00:04.545
+thought it copies your whole project?
+
+3
+00:00:04.925 --> 00:00:05.777
+It doesn't.
+
+4
+00:00:06.157 --> 00:00:09.968
+And once you see what a branch really is, Git gets so much easier.
+
+5
+00:00:11.118 --> 00:00:15.512
+Welcome to BossGit, where you learn Git from zero to advanced, for free.
+
+6
+00:00:15.892 --> 00:00:17.677
+All the links are in the description.
+
+7
+00:00:18.927 --> 00:00:22.652
+Every lesson on BossGit comes with a real Git lab, right
+
+8
+00:00:22.652 --> 00:00:26.111
+beside it, so you can try each command as you learn.
+
+9
+00:00:27.461 --> 00:00:30.166
+In this video: Branches are just labels.
+
+10
+00:00:30.546 --> 00:00:32.064
+Here is what you will learn.
+
+11
+00:00:32.914 --> 00:00:35.026
+What a commit and a branch really are.
+
+12
+00:00:35.406 --> 00:00:37.614
+How HEAD decides which label moves.
+
+13
+00:00:37.994 --> 00:00:39.937
+Why making a branch is instant.
+
+14
+00:00:40.317 --> 00:00:42.655
+And what deleting a branch really deletes.
+
+15
+00:00:44.105 --> 00:00:45.542
+Let's start with commits.
+
+16
+00:00:45.922 --> 00:00:48.310
+Here is a small project with three commits.
+
+17
+00:00:49.160 --> 00:00:50.579
+Each circle is a commit.
+
+18
+00:00:50.959 --> 00:00:55.460
+A commit is a saved snapshot of all your files, at one moment in time.
+
+19
+00:00:55.840 --> 00:00:57.615
+Like a photo of your project.
+
+20
+00:00:58.465 --> 00:01:02.091
+Every commit also remembers the commit that came before it.
+
+21
+00:01:02.471 --> 00:01:03.814
+We call that its parent.
+
+22
+00:01:04.194 --> 00:01:06.984
+These arrows point from each commit back to its parent.
+
+23
+00:01:07.834 --> 00:01:09.733
+Before the big idea, a question.
+
+24
+00:01:10.113 --> 00:01:12.186
+Is a branch a copy of your files?
+
+25
+00:01:18.036 --> 00:01:19.092
+Now, the branch.
+
+26
+00:01:19.472 --> 00:01:21.664
+Here is the big idea of this video.
+
+27
+00:01:22.514 --> 00:01:24.519
+main is not those three circles.
+
+28
+00:01:24.899 --> 00:01:26.440
+main is this small label.
+
+29
+00:01:26.820 --> 00:01:29.240
+It is a name, that points at one commit.
+
+30
+00:01:29.620 --> 00:01:31.995
+Right now, it points at the newest one, C.
+
+31
+00:01:32.845 --> 00:01:34.593
+That is really all a branch is.
+
+32
+00:01:34.973 --> 00:01:39.986
+Inside the hidden dot git folder, a branch is usually just a tiny text file.
+
+33
+00:01:40.366 --> 00:01:42.746
+And inside that file is one commit ID.
+
+34
+00:01:46.596 --> 00:01:48.784
+So what happens when you make a new commit?
+
+35
+00:01:49.164 --> 00:01:50.576
+Let's watch closely.
+
+36
+00:01:51.426 --> 00:01:53.588
+First, Git saves a new commit, D.
+
+37
+00:01:53.968 --> 00:01:55.203
+Its parent is C.
+
+38
+00:01:56.053 --> 00:01:59.273
+Then Git moves the main label forward, from C to D.
+
+39
+00:01:59.653 --> 00:02:01.369
+The label follows your work.
+
+40
+00:02:01.749 --> 00:02:03.220
+You never move it by hand.
+
+41
+00:02:04.070 --> 00:02:05.677
+Two labels on one commit.
+
+42
+00:02:06.057 --> 00:02:08.006
+When you commit, which one moves?
+
+43
+00:02:13.856 --> 00:02:15.988
+But how does Git know which label to move?
+
+44
+00:02:16.368 --> 00:02:17.876
+That is the job of HEAD.
+
+45
+00:02:18.726 --> 00:02:21.487
+HEAD is a pointer to the branch you are on right now.
+
+46
+00:02:21.867 --> 00:02:24.321
+Think of it as a sign that says, you are here.
+
+47
+00:02:25.171 --> 00:02:28.389
+When you commit, Git moves the branch that HEAD points to.
+
+48
+00:02:28.769 --> 00:02:30.091
+Right now that is main.
+
+49
+00:02:30.941 --> 00:02:33.513
+Now let's make a second branch, called feature.
+
+50
+00:02:34.363 --> 00:02:35.701
+Look at what Git did.
+
+51
+00:02:36.081 --> 00:02:38.008
+It did not copy a single file.
+
+52
+00:02:38.388 --> 00:02:42.754
+It only made a second label, feature, pointing at the same commit, D.
+
+53
+00:02:43.604 --> 00:02:47.072
+And it moved HEAD onto feature, because that is where you are now.
+
+54
+00:02:47.922 --> 00:02:51.476
+A label is tiny, so making a branch takes no time at
+
+55
+00:02:51.476 --> 00:02:54.620
+all, even in a project with millions of files.
+
+56
+00:02:58.470 --> 00:03:00.142
+Now make a commit on feature.
+
+57
+00:03:00.992 --> 00:03:03.461
+The new commit, E, goes on top of D.
+
+58
+00:03:03.841 --> 00:03:07.506
+And only the feature label moves, because HEAD is on feature.
+
+59
+00:03:07.886 --> 00:03:09.953
+main stays exactly where it was.
+
+60
+00:03:10.803 --> 00:03:13.321
+Switch back to main, and HEAD moves with you.
+
+61
+00:03:13.701 --> 00:03:18.245
+Git also changes the files in your folder, so they match commit D again.
+
+62
+00:03:19.095 --> 00:03:21.904
+Make a commit here, and the history splits in two.
+
+63
+00:03:22.284 --> 00:03:23.203
+Two labels.
+
+64
+00:03:23.583 --> 00:03:24.841
+Two lines of work.
+
+65
+00:03:25.221 --> 00:03:27.031
+Both share everything up to D.
+
+66
+00:03:27.881 --> 00:03:28.980
+Last question.
+
+67
+00:03:29.360 --> 00:03:31.700
+When you delete a branch, what do you delete?
+
+68
+00:03:32.550 --> 00:03:33.617
+Only the label.
+
+69
+00:03:33.997 --> 00:03:35.148
+And Git is careful.
+
+70
+00:03:35.528 --> 00:03:38.288
+If the branch has commits that are not merged
+
+71
+00:03:38.288 --> 00:03:40.925
+anywhere, Git refuses, and warns you first.
+
+72
+00:03:41.775 --> 00:03:43.953
+If you are sure, use a capital D.
+
+73
+00:03:44.333 --> 00:03:45.618
+The label is gone.
+
+74
+00:03:45.998 --> 00:03:48.975
+Commit E still exists for a while, but nothing
+
+75
+00:03:48.975 --> 00:03:51.822
+points at it anymore, so it is hard to find.
+
+76
+00:03:52.202 --> 00:03:54.196
+You would need the reflog to get it back.
+
+77
+00:03:55.046 --> 00:03:56.361
+Let's sum it all up.
+
+78
+00:03:57.211 --> 00:03:59.753
+A branch is a name that points at one commit.
+
+79
+00:04:00.133 --> 00:04:03.286
+When you commit, the label that HEAD is on moves forward.
+
+80
+00:04:03.666 --> 00:04:06.773
+Making a branch copies nothing, so it is instant.
+
+81
+00:04:07.153 --> 00:04:10.524
+And deleting a branch removes the label, not the commits.
+
+82
+00:04:12.574 --> 00:04:13.423
+Quick check.
+
+83
+00:04:13.803 --> 00:04:14.869
+You are on main.
+
+84
+00:04:15.249 --> 00:04:18.405
+You run git switch -c fix, and then you commit.
+
+85
+00:04:18.785 --> 00:04:20.105
+Which label moves?
+
+86
+00:04:25.955 --> 00:04:27.387
+The fix label moves.
+
+87
+00:04:27.767 --> 00:04:32.545
+git switch with dash c made fix and put HEAD on it, so the new commit moves fix.
+
+88
+00:04:32.925 --> 00:04:34.400
+main stays where it was.
+
+89
+00:04:36.250 --> 00:04:37.616
+Now try it yourself.
+
+90
+00:04:37.996 --> 00:04:41.386
+Open the lesson called A branch is a sticky note, in the
+
+91
+00:04:41.386 --> 00:04:44.353
+BossGit course, and type the commands in the lab.
+
+92
+00:04:44.733 --> 00:04:46.812
+Typing them yourself is how it sticks.
+
+93
+00:04:48.262 --> 00:04:51.670
+Then test yourself on forty one real Git problems, and
+
+94
+00:04:51.670 --> 00:04:54.321
+climb the ranks from Newcomer to Git Boss.
+
+95
+00:04:55.671 --> 00:04:56.951
+Thanks for watching!
+
+96
+00:04:57.331 --> 00:05:01.086
+Learn Git from zero to advanced, for free, on BossGit.
+
+97
+00:05:01.466 --> 00:05:03.253
+The link is in the description.
+

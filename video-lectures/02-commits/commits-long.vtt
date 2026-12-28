@@ -1,0 +1,318 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:03.755
+Most people think a commit saves only the lines you changed.
+
+2
+00:00:04.135 --> 00:00:04.988
+It doesn't.
+
+3
+00:00:05.368 --> 00:00:08.141
+A commit saves a snapshot of your whole project.
+
+4
+00:00:08.521 --> 00:00:11.053
+And that one idea explains most of Git.
+
+5
+00:00:12.203 --> 00:00:16.598
+Welcome to BossGit, where you learn Git from zero to advanced, for free.
+
+6
+00:00:16.978 --> 00:00:18.762
+All the links are in the description.
+
+7
+00:00:20.012 --> 00:00:23.738
+Every lesson on BossGit comes with a real Git lab, right
+
+8
+00:00:23.738 --> 00:00:27.197
+beside it, so you can try each command as you learn.
+
+9
+00:00:28.547 --> 00:00:30.949
+In this video: What a commit really is.
+
+10
+00:00:31.329 --> 00:00:32.847
+Here is what you will learn.
+
+11
+00:00:33.697 --> 00:00:35.175
+What is inside a commit.
+
+12
+00:00:35.555 --> 00:00:37.078
+What the parent arrow means.
+
+13
+00:00:37.458 --> 00:00:38.960
+What that long ID is.
+
+14
+00:00:39.340 --> 00:00:41.314
+And why old commits never change.
+
+15
+00:00:42.764 --> 00:00:47.670
+Imagine taking a photo of your whole desk, every time you finish a step of work.
+
+16
+00:00:48.050 --> 00:00:49.488
+That photo is a commit.
+
+17
+00:00:50.338 --> 00:00:54.286
+The photo shows every file, exactly as it was at that moment.
+
+18
+00:00:54.666 --> 00:00:56.440
+Not just the lines you changed.
+
+19
+00:00:57.290 --> 00:00:58.423
+You keep working.
+
+20
+00:00:58.803 --> 00:01:00.822
+You add a new line, and commit again.
+
+21
+00:01:01.202 --> 00:01:03.414
+Git takes a new photo, commit B.
+
+22
+00:01:04.264 --> 00:01:05.895
+Git is clever about space.
+
+23
+00:01:06.275 --> 00:01:11.246
+If a file did not change, the new commit simply reuses the copy it already has.
+
+24
+00:01:11.626 --> 00:01:13.227
+So snapshots stay small.
+
+25
+00:01:17.077 --> 00:01:19.406
+What do you think is actually inside a commit?
+
+26
+00:01:19.786 --> 00:01:22.016
+Just the changes, or something more?
+
+27
+00:01:27.866 --> 00:01:29.525
+So what is inside a commit?
+
+28
+00:01:29.905 --> 00:01:31.165
+Let's open one up.
+
+29
+00:01:32.015 --> 00:01:33.414
+First, the snapshot.
+
+30
+00:01:33.794 --> 00:01:36.286
+A pointer to the full state of every file.
+
+31
+00:01:37.136 --> 00:01:39.667
+Second, the author, and the date and time.
+
+32
+00:01:40.517 --> 00:01:41.709
+Third, the message.
+
+33
+00:01:42.089 --> 00:01:44.422
+Your note that says why you made this change.
+
+34
+00:01:45.272 --> 00:01:46.618
+And fourth, the parent.
+
+35
+00:01:46.998 --> 00:01:49.507
+A link to the commit that came just before.
+
+36
+00:01:49.887 --> 00:01:51.554
+For B, the parent is A.
+
+37
+00:01:52.404 --> 00:01:54.970
+That parent link is the arrow in our drawing.
+
+38
+00:01:55.350 --> 00:01:57.431
+Each commit points back to its parent.
+
+39
+00:01:57.811 --> 00:02:00.837
+Follow the arrows, and you walk back through your history.
+
+40
+00:02:01.687 --> 00:02:03.849
+That is exactly what git log does.
+
+41
+00:02:04.229 --> 00:02:08.188
+It starts at your newest commit, and follows the parents, one by one.
+
+42
+00:02:09.038 --> 00:02:12.087
+Now, what about that long string of letters and numbers?
+
+43
+00:02:12.467 --> 00:02:15.219
+That is the commit ID, also called a hash.
+
+44
+00:02:16.069 --> 00:02:18.671
+Git makes it from everything inside the commit.
+
+45
+00:02:19.051 --> 00:02:22.425
+The snapshot, the author, the date, the message, and the parent.
+
+46
+00:02:22.805 --> 00:02:24.433
+It is like a fingerprint.
+
+47
+00:02:28.283 --> 00:02:31.267
+Change even one letter of anything inside, and you
+
+48
+00:02:31.267 --> 00:02:33.595
+get a completely different fingerprint.
+
+49
+00:02:33.975 --> 00:02:37.347
+That is why we usually use just the first seven characters.
+
+50
+00:02:37.727 --> 00:02:40.581
+They are almost always enough to tell commits apart.
+
+51
+00:02:41.431 --> 00:02:42.266
+Now think.
+
+52
+00:02:42.646 --> 00:02:46.656
+If you change one letter in an old commit, what happens to its ID?
+
+53
+00:02:52.506 --> 00:02:54.619
+This leads to a very important rule.
+
+54
+00:02:54.999 --> 00:02:56.630
+Old commits never change.
+
+55
+00:02:57.480 --> 00:03:02.524
+If you edit an old commit, say with amend or rebase, Git can't change it in place.
+
+56
+00:03:02.904 --> 00:03:05.547
+It makes a brand new commit, with a new ID.
+
+57
+00:03:05.927 --> 00:03:07.955
+The old one is simply left behind.
+
+58
+00:03:08.805 --> 00:03:12.742
+That's why rewriting history that you already shared causes trouble.
+
+59
+00:03:13.122 --> 00:03:15.454
+Your teammates still have the old commits.
+
+60
+00:03:19.304 --> 00:03:20.332
+Let's recap.
+
+61
+00:03:21.182 --> 00:03:23.870
+A commit is a snapshot of your whole project.
+
+62
+00:03:24.250 --> 00:03:27.595
+It stores the author, the date, a message, and its parent.
+
+63
+00:03:27.975 --> 00:03:30.533
+Its ID is a fingerprint of all of that.
+
+64
+00:03:30.913 --> 00:03:32.397
+And commits never change.
+
+65
+00:03:32.777 --> 00:03:34.329
+Editing one makes a new one.
+
+66
+00:03:36.179 --> 00:03:37.028
+Quick check.
+
+67
+00:03:37.408 --> 00:03:42.187
+You fix a typo in your last commit message with git commit --amend.
+
+68
+00:03:42.567 --> 00:03:44.542
+Does the commit keep the same ID?
+
+69
+00:03:50.392 --> 00:03:50.973
+No.
+
+70
+00:03:51.353 --> 00:03:56.277
+The message is part of the fingerprint, so amend makes a new commit with a new ID.
+
+71
+00:03:58.127 --> 00:03:59.492
+Now try it yourself.
+
+72
+00:03:59.872 --> 00:04:03.559
+Open the lesson called git commit and good messages, in the
+
+73
+00:04:03.559 --> 00:04:06.621
+BossGit course, and type the commands in the lab.
+
+74
+00:04:07.001 --> 00:04:09.080
+Typing them yourself is how it sticks.
+
+75
+00:04:10.530 --> 00:04:13.938
+Then test yourself on forty one real Git problems, and
+
+76
+00:04:13.938 --> 00:04:16.589
+climb the ranks from Newcomer to Git Boss.
+
+77
+00:04:17.939 --> 00:04:19.219
+Thanks for watching!
+
+78
+00:04:19.599 --> 00:04:23.354
+Learn Git from zero to advanced, for free, on BossGit.
+
+79
+00:04:23.734 --> 00:04:25.521
+The link is in the description.
+

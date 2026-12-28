@@ -1,0 +1,74 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.735
+A Git commit does not save your changes.
+
+2
+00:00:03.115 --> 00:00:05.213
+It saves a photo of everything.
+
+3
+00:00:06.362 --> 00:00:07.750
+This is BossGit.
+
+4
+00:00:08.130 --> 00:00:10.925
+Learn Git from zero to advanced, for free.
+
+5
+00:00:11.975 --> 00:00:14.189
+Each commit is a snapshot of your
+
+6
+00:00:14.189 --> 00:00:16.135
+whole project, at one moment.
+
+7
+00:00:16.985 --> 00:00:19.196
+Each one points back to its parent.
+
+8
+00:00:19.576 --> 00:00:21.327
+That arrow is your history.
+
+9
+00:00:22.177 --> 00:00:25.628
+Its ID is a fingerprint of everything inside.
+
+10
+00:00:26.008 --> 00:00:28.949
+Change one letter, and the ID changes.
+
+11
+00:00:29.799 --> 00:00:31.459
+So editing an old commit
+
+12
+00:00:31.459 --> 00:00:33.050
+always makes a new one.
+
+13
+00:00:33.900 --> 00:00:35.479
+Commits are snapshots.
+
+14
+00:00:35.859 --> 00:00:37.224
+They never change.
+
+15
+00:00:38.874 --> 00:00:40.209
+Thanks for watching!
+
+16
+00:00:40.589 --> 00:00:42.235
+Learn Git from zero to
+
+17
+00:00:42.235 --> 00:00:44.556
+advanced, for free, on BossGit.
+
+18
+00:00:44.936 --> 00:00:46.897
+The link is in the description.
+

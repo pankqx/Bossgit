@@ -11,4 +11,6 @@ To watch on GitHub: open a video file, then use the download button (or "View ra
 
 | # | Topic | Long | Short | Thumbnail |
 |---|---|---|---|---|
+| 02 | What a commit really is | [long](02-commits/commits-long.mp4) | [short](02-commits/commits-short.mp4) | [thumbnail](02-commits/commits-thumbnail.jpg) |
+| 03 | Branches are just labels | [long](03-branches/branches-long.mp4) | [short](03-branches/branches-short.mp4) | [thumbnail](03-branches/branches-thumbnail.jpg) |
 | 07 | Merge vs rebase | [long](07-rebase-vs-merge/rebase-vs-merge-long.mp4) | [short](07-rebase-vs-merge/rebase-vs-merge-short.mp4) | [thumbnail](07-rebase-vs-merge/rebase-vs-merge-thumbnail.jpg) |

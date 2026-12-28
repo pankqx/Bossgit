@@ -1,0 +1,86 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.983
+Stop thinking a Git branch copies your code.
+
+2
+00:00:03.363 --> 00:00:04.961
+It doesn't copy anything.
+
+3
+00:00:06.111 --> 00:00:07.499
+This is BossGit.
+
+4
+00:00:07.879 --> 00:00:10.674
+Learn Git from zero to advanced, for free.
+
+5
+00:00:11.724 --> 00:00:13.267
+Here are three commits.
+
+6
+00:00:13.647 --> 00:00:15.435
+Snapshots of your project.
+
+7
+00:00:15.815 --> 00:00:17.307
+main is just a label,
+
+8
+00:00:17.307 --> 00:00:19.226
+pointing at the newest one.
+
+9
+00:00:20.076 --> 00:00:21.624
+Make a commit, and Git
+
+10
+00:00:21.624 --> 00:00:23.313
+moves the label forward.
+
+11
+00:00:24.163 --> 00:00:25.963
+Make a new branch, and Git
+
+12
+00:00:25.963 --> 00:00:27.694
+just adds a second label.
+
+13
+00:00:28.074 --> 00:00:29.717
+No files are copied.
+
+14
+00:00:30.097 --> 00:00:31.914
+That is why it is instant.
+
+15
+00:00:32.764 --> 00:00:35.987
+Commit on feature, and only that label moves.
+
+16
+00:00:36.837 --> 00:00:39.534
+A branch is a name that points at one commit.
+
+17
+00:00:39.914 --> 00:00:40.808
+That's it.
+
+18
+00:00:42.458 --> 00:00:43.792
+Thanks for watching!
+
+19
+00:00:44.172 --> 00:00:45.819
+Learn Git from zero to
+
+20
+00:00:45.819 --> 00:00:48.139
+advanced, for free, on BossGit.
+
+21
+00:00:48.519 --> 00:00:50.481
+The link is in the description.
+

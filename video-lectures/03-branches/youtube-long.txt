@@ -1,0 +1,19 @@
+Branches are just labels | Git explained simply
+
+Ever been scared to make a new branch, because you thought it copies your whole project? It doesn't. And once you see what a branch really is, Git gets so much easier.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "A branch is a sticky note".
+
+Chapters
+0:00 Intro
+0:44 1 · Commits
+1:18 2 · The branch
+1:46 3 · Committing moves the label
+2:14 4 · HEAD
+2:31 5 · A new branch
+3:28 6 · Deleting a branch
+3:55 Recap
+4:12 Quick check
+
+#git #github #learngit #programming
