@@ -1,0 +1,70 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.640
+Why does git merge sometimes make a
+
+2
+00:00:02.640 --> 00:00:04.774
+new commit, and sometimes not?
+
+3
+00:00:05.925 --> 00:00:07.312
+This is BossGit.
+
+4
+00:00:07.692 --> 00:00:10.487
+Learn Git from zero to advanced, for free.
+
+5
+00:00:11.537 --> 00:00:13.706
+If main has not moved since you
+
+6
+00:00:13.706 --> 00:00:16.434
+branched, Git just slides main forward.
+
+7
+00:00:16.814 --> 00:00:18.345
+That's a fast-forward.
+
+8
+00:00:19.195 --> 00:00:22.793
+But if both branches moved on, Git combines them in
+
+9
+00:00:22.793 --> 00:00:25.403
+a new merge commit, with two parents.
+
+10
+00:00:26.253 --> 00:00:27.772
+No new work on main?
+
+11
+00:00:28.152 --> 00:00:29.312
+Fast-forward.
+
+12
+00:00:29.692 --> 00:00:30.800
+Both moved?
+
+13
+00:00:31.180 --> 00:00:32.224
+Merge commit.
+
+14
+00:00:33.873 --> 00:00:35.208
+Thanks for watching!
+
+15
+00:00:35.588 --> 00:00:37.235
+Learn Git from zero to
+
+16
+00:00:37.235 --> 00:00:39.555
+advanced, for free, on BossGit.
+
+17
+00:00:39.935 --> 00:00:41.896
+The link is in the description.
+

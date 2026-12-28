@@ -1,0 +1,82 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:01.984
+Detached HEAD sounds scary.
+
+2
+00:00:02.364 --> 00:00:03.944
+It is actually simple.
+
+3
+00:00:05.094 --> 00:00:06.482
+This is BossGit.
+
+4
+00:00:06.862 --> 00:00:09.656
+Learn Git from zero to advanced, for free.
+
+5
+00:00:10.706 --> 00:00:12.301
+HEAD means, where you are.
+
+6
+00:00:12.681 --> 00:00:15.246
+Normally it points at a branch, like main.
+
+7
+00:00:16.096 --> 00:00:17.928
+Check out an old commit, and HEAD
+
+8
+00:00:17.928 --> 00:00:19.649
+points straight at that commit.
+
+9
+00:00:20.029 --> 00:00:21.294
+That is detached.
+
+10
+00:00:22.144 --> 00:00:23.742
+Commit here, and no branch
+
+11
+00:00:23.742 --> 00:00:25.339
+points at your new commit.
+
+12
+00:00:25.719 --> 00:00:27.685
+Switch away, and it gets lost.
+
+13
+00:00:28.535 --> 00:00:30.523
+To keep it, make a branch right
+
+14
+00:00:30.523 --> 00:00:32.446
+there, with git switch dash c.
+
+15
+00:00:33.296 --> 00:00:35.202
+Detached is fine for looking.
+
+16
+00:00:35.582 --> 00:00:37.350
+Branch it before you leave.
+
+17
+00:00:39.000 --> 00:00:40.335
+Thanks for watching!
+
+18
+00:00:40.715 --> 00:00:42.362
+Learn Git from zero to
+
+19
+00:00:42.362 --> 00:00:44.682
+advanced, for free, on BossGit.
+
+20
+00:00:45.062 --> 00:00:47.023
+The link is in the description.
+

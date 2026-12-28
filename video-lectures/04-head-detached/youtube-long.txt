@@ -1,0 +1,17 @@
+HEAD and detached HEAD | Git explained simply
+
+You checked out an old commit, and Git said, you are in detached HEAD state. It sounds scary. It isn't. But there is one trap you need to know about.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "Detached HEAD, and how to get out".
+
+Chapters
+0:00 Intro
+0:40 1 · What HEAD is
+1:14 2 · Detached
+1:54 3 · The trap
+2:24 4 · Keep your work
+2:59 Recap
+3:14 Quick check
+
+#git #github #learngit #programming

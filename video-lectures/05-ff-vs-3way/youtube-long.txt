@@ -1,0 +1,16 @@
+Fast-forward vs three-way merge | Git explained simply
+
+Sometimes git merge makes a new commit. Sometimes it doesn't. Same command, two different results. Let's find out why.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "Three-way merges and merge commits".
+
+Chapters
+0:00 Intro
+0:41 1 · Fast-forward
+1:31 2 · Three-way merge
+2:24 3 · Choosing yourself
+3:13 Recap
+3:30 Quick check
+
+#git #github #learngit #programming

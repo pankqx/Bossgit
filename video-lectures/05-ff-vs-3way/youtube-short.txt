@@ -1,0 +1,7 @@
+Fast-forward vs three-way merge #shorts
+
+Why does git merge sometimes make a new commit, and sometimes not?
+
+Learn Git from zero to advanced, for free: https://bossgit.com
+
+#git #github #coding #shorts

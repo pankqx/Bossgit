@@ -13,4 +13,6 @@ To watch on GitHub: open a video file, then use the download button (or "View ra
 |---|---|---|---|---|
 | 02 | What a commit really is | [long](02-commits/commits-long.mp4) | [short](02-commits/commits-short.mp4) | [thumbnail](02-commits/commits-thumbnail.jpg) |
 | 03 | Branches are just labels | [long](03-branches/branches-long.mp4) | [short](03-branches/branches-short.mp4) | [thumbnail](03-branches/branches-thumbnail.jpg) |
+| 04 | HEAD and detached HEAD | [long](04-head-detached/head-detached-long.mp4) | [short](04-head-detached/head-detached-short.mp4) | [thumbnail](04-head-detached/head-detached-thumbnail.jpg) |
+| 05 | Fast-forward vs three-way merge | [long](05-ff-vs-3way/ff-vs-3way-long.mp4) | [short](05-ff-vs-3way/ff-vs-3way-short.mp4) | [thumbnail](05-ff-vs-3way/ff-vs-3way-thumbnail.jpg) |
 | 07 | Merge vs rebase | [long](07-rebase-vs-merge/rebase-vs-merge-long.mp4) | [short](07-rebase-vs-merge/rebase-vs-merge-short.mp4) | [thumbnail](07-rebase-vs-merge/rebase-vs-merge-thumbnail.jpg) |

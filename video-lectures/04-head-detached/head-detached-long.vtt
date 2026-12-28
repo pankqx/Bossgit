@@ -1,0 +1,326 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:04.435
+You checked out an old commit, and Git said, you are in detached HEAD state.
+
+2
+00:00:04.815 --> 00:00:05.907
+It sounds scary.
+
+3
+00:00:06.287 --> 00:00:07.129
+It isn't.
+
+4
+00:00:07.509 --> 00:00:09.681
+But there is one trap you need to know about.
+
+5
+00:00:10.831 --> 00:00:15.226
+Welcome to BossGit, where you learn Git from zero to advanced, for free.
+
+6
+00:00:15.606 --> 00:00:17.390
+All the links are in the description.
+
+7
+00:00:18.640 --> 00:00:22.365
+Every lesson on BossGit comes with a real Git lab, right
+
+8
+00:00:22.365 --> 00:00:25.825
+beside it, so you can try each command as you learn.
+
+9
+00:00:27.175 --> 00:00:29.559
+In this video: HEAD and detached HEAD.
+
+10
+00:00:29.939 --> 00:00:31.457
+Here is what you will learn.
+
+11
+00:00:32.307 --> 00:00:33.243
+What HEAD is.
+
+12
+00:00:33.623 --> 00:00:35.028
+What detached means.
+
+13
+00:00:35.408 --> 00:00:36.845
+The one trap to avoid.
+
+14
+00:00:37.225 --> 00:00:38.804
+And how to keep your work safe.
+
+15
+00:00:40.254 --> 00:00:41.567
+Here is a project.
+
+16
+00:00:41.947 --> 00:00:45.388
+Four commits, and a main branch pointing at the newest one.
+
+17
+00:00:46.238 --> 00:00:47.923
+HEAD answers one question.
+
+18
+00:00:48.303 --> 00:00:49.622
+Where am I right now?
+
+19
+00:00:50.002 --> 00:00:52.002
+Normally, HEAD points at a branch.
+
+20
+00:00:52.382 --> 00:00:53.932
+Here, it points at main.
+
+21
+00:00:54.782 --> 00:00:56.165
+You can see it yourself.
+
+22
+00:00:56.545 --> 00:01:00.264
+The file dot git slash HEAD says, ref, refs heads main.
+
+23
+00:01:00.644 --> 00:01:02.608
+In plain words, I am on main.
+
+24
+00:01:03.458 --> 00:01:07.368
+When HEAD is on a branch, every new commit moves that branch forward.
+
+25
+00:01:07.748 --> 00:01:09.919
+That is the normal, safe way to work.
+
+26
+00:01:13.769 --> 00:01:15.780
+Now, let's visit an old commit.
+
+27
+00:01:16.160 --> 00:01:19.158
+Say you want to see how the project looked at commit B.
+
+28
+00:01:20.008 --> 00:01:22.219
+Git moves HEAD straight onto commit B.
+
+29
+00:01:22.599 --> 00:01:23.821
+Not onto a branch.
+
+30
+00:01:24.201 --> 00:01:25.241
+Onto a commit.
+
+31
+00:01:25.621 --> 00:01:27.321
+That is what detached means.
+
+32
+00:01:27.701 --> 00:01:29.962
+HEAD is no longer attached to any branch.
+
+33
+00:01:30.812 --> 00:01:33.522
+Your files now look exactly like commit B.
+
+34
+00:01:33.902 --> 00:01:36.611
+And this is completely fine for looking around.
+
+35
+00:01:36.991 --> 00:01:39.828
+You can read code, run tests, and try things.
+
+36
+00:01:43.678 --> 00:01:44.803
+Here is the trap.
+
+37
+00:01:45.183 --> 00:01:47.938
+If you commit right now, where does that commit go?
+
+38
+00:01:53.788 --> 00:01:54.762
+Now the trap.
+
+39
+00:01:55.142 --> 00:01:57.163
+What happens if you make a commit here?
+
+40
+00:01:58.013 --> 00:02:00.323
+Git makes commit E, on top of B.
+
+41
+00:02:00.703 --> 00:02:02.045
+And HEAD moves to E.
+
+42
+00:02:02.425 --> 00:02:03.188
+But look.
+
+43
+00:02:03.568 --> 00:02:05.171
+No branch points at E.
+
+44
+00:02:05.551 --> 00:02:06.646
+Only HEAD does.
+
+45
+00:02:07.496 --> 00:02:09.042
+Now switch back to main.
+
+46
+00:02:09.422 --> 00:02:10.951
+HEAD jumps back to main.
+
+47
+00:02:11.331 --> 00:02:14.218
+And commit E has nothing pointing at it anymore.
+
+48
+00:02:15.068 --> 00:02:16.415
+Git even warns you.
+
+49
+00:02:16.795 --> 00:02:18.597
+You are leaving one commit behind.
+
+50
+00:02:18.977 --> 00:02:23.775
+It isn't deleted yet, but it is lost from view, and Git will clean it up one day.
+
+51
+00:02:24.625 --> 00:02:27.153
+So how do you keep work you made while detached?
+
+52
+00:02:27.533 --> 00:02:28.236
+Easy.
+
+53
+00:02:28.616 --> 00:02:29.611
+Give it a branch.
+
+54
+00:02:30.461 --> 00:02:33.824
+Right after the commit, while you are still on it, run git
+
+55
+00:02:33.824 --> 00:02:36.259
+switch with dash c, and a new branch name.
+
+56
+00:02:36.639 --> 00:02:40.226
+The branch label lands on your commit, and HEAD attaches to it.
+
+57
+00:02:41.076 --> 00:02:42.241
+Now E is safe.
+
+58
+00:02:42.621 --> 00:02:45.522
+A branch points at it, so it will never get lost.
+
+59
+00:02:46.372 --> 00:02:48.022
+And if you already switched away?
+
+60
+00:02:48.402 --> 00:02:51.192
+The reflog remembers every place HEAD has been.
+
+61
+00:02:51.572 --> 00:02:54.967
+You can find the commit ID there, and make a branch at it.
+
+62
+00:02:58.817 --> 00:02:59.845
+Let's recap.
+
+63
+00:03:00.695 --> 00:03:02.162
+HEAD means, where you are.
+
+64
+00:03:02.542 --> 00:03:04.251
+Normally it points at a branch.
+
+65
+00:03:04.631 --> 00:03:06.762
+Detached means it points straight at a commit.
+
+66
+00:03:07.142 --> 00:03:08.544
+Looking around is safe.
+
+67
+00:03:08.924 --> 00:03:12.348
+But before you leave, put a branch on any commit you want to keep.
+
+68
+00:03:14.198 --> 00:03:15.047
+Quick check.
+
+69
+00:03:15.427 --> 00:03:18.542
+You are in detached HEAD and you made two commits you like.
+
+70
+00:03:18.922 --> 00:03:20.848
+What is the quickest way to keep them?
+
+71
+00:03:26.698 --> 00:03:30.392
+Run git switch dash c with a new branch name, right where you are.
+
+72
+00:03:30.772 --> 00:03:34.420
+The branch points at your newest commit, and both commits are safe.
+
+73
+00:03:36.270 --> 00:03:37.636
+Now try it yourself.
+
+74
+00:03:38.016 --> 00:03:41.959
+Open the lesson called Detached HEAD, and how to get out, in the
+
+75
+00:03:41.959 --> 00:03:44.978
+BossGit course, and type the commands in the lab.
+
+76
+00:03:45.358 --> 00:03:47.437
+Typing them yourself is how it sticks.
+
+77
+00:03:48.887 --> 00:03:52.295
+Then test yourself on forty one real Git problems, and
+
+78
+00:03:52.295 --> 00:03:54.946
+climb the ranks from Newcomer to Git Boss.
+
+79
+00:03:56.296 --> 00:03:57.576
+Thanks for watching!
+
+80
+00:03:57.956 --> 00:04:01.711
+Learn Git from zero to advanced, for free, on BossGit.
+
+81
+00:04:02.091 --> 00:04:03.878
+The link is in the description.
+
