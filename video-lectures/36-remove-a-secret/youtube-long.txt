@@ -1,0 +1,16 @@
+You pushed a password. Now what? | Git explained simply
+
+You pushed a commit, and inside it is an API key. Your heart drops. Deleting the file in a new commit does not help. Here is what to do, in the right order.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "Removing a secret from history".
+
+Chapters
+0:00 Intro
+0:45 1 · Why delete is not enough
+1:22 2 · Step zero
+1:43 3 · Rewrite history
+2:10 4 · Never again
+2:43 Quick check
+
+#git #github #learngit #programming

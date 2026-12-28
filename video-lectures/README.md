@@ -45,3 +45,6 @@ To watch on GitHub: open a video file, then use the download button (or "View ra
 | 32 | The pull request flow | [long](32-pull-request-flow/pull-request-flow-long.mp4) | [short](32-pull-request-flow/pull-request-flow-short.mp4) | [thumbnail](32-pull-request-flow/pull-request-flow-thumbnail.jpg) |
 | 33 | Team workflows compared | [long](33-team-workflows/team-workflows-long.mp4) | [short](33-team-workflows/team-workflows-short.mp4) | [thumbnail](33-team-workflows/team-workflows-thumbnail.jpg) |
 | 34 | Branch protection | [long](34-branch-protection/branch-protection-long.mp4) | [short](34-branch-protection/branch-protection-short.mp4) | [thumbnail](34-branch-protection/branch-protection-thumbnail.jpg) |
+| 35 | What CI is | [long](35-what-is-ci/what-is-ci-long.mp4) | [short](35-what-is-ci/what-is-ci-short.mp4) | [thumbnail](35-what-is-ci/what-is-ci-thumbnail.jpg) |
+| 36 | You pushed a password. Now what? | [long](36-remove-a-secret/remove-a-secret-long.mp4) | [short](36-remove-a-secret/remove-a-secret-short.mp4) | [thumbnail](36-remove-a-secret/remove-a-secret-thumbnail.jpg) |
+| 37 | Hashes, and why they matter | [long](37-hashes/hashes-long.mp4) | [short](37-hashes/hashes-short.mp4) | [thumbnail](37-hashes/hashes-thumbnail.jpg) |

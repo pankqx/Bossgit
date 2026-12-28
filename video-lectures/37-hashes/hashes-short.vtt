@@ -1,0 +1,58 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:03.344
+Why can't anyone secretly change Git history?
+
+2
+00:00:04.494 --> 00:00:05.882
+This is BossGit.
+
+3
+00:00:06.262 --> 00:00:09.056
+Learn Git from zero to advanced, for free.
+
+4
+00:00:10.106 --> 00:00:12.264
+Every commit ID is a hash, a
+
+5
+00:00:12.264 --> 00:00:14.344
+fingerprint of its content.
+
+6
+00:00:14.724 --> 00:00:17.300
+Change one byte, and the hash changes.
+
+7
+00:00:18.150 --> 00:00:20.410
+Each commit stores its parent's hash.
+
+8
+00:00:20.791 --> 00:00:22.464
+So editing an old commit
+
+9
+00:00:22.464 --> 00:00:24.417
+changes every hash after it.
+
+10
+00:00:25.267 --> 00:00:26.706
+Everyone would notice.
+
+11
+00:00:28.356 --> 00:00:29.690
+Thanks for watching!
+
+12
+00:00:30.070 --> 00:00:31.717
+Learn Git from zero to
+
+13
+00:00:31.717 --> 00:00:34.037
+advanced, for free, on BossGit.
+
+14
+00:00:34.417 --> 00:00:36.379
+The link is in the description.
+

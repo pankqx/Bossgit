@@ -1,0 +1,242 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:01.518
+It works on my machine.
+
+2
+00:00:01.898 --> 00:00:05.713
+Every developer has said it, right before it broke for everyone else.
+
+3
+00:00:06.094 --> 00:00:09.494
+CI is a robot that tests every change, on a clean
+
+4
+00:00:09.494 --> 00:00:11.993
+computer, before it can hurt anyone.
+
+5
+00:00:13.143 --> 00:00:17.538
+Welcome to BossGit, where you learn Git from zero to advanced, for free.
+
+6
+00:00:17.918 --> 00:00:19.702
+All the links are in the description.
+
+7
+00:00:20.952 --> 00:00:24.677
+Every lesson on BossGit comes with a real Git lab, right
+
+8
+00:00:24.677 --> 00:00:28.137
+beside it, so you can try each command as you learn.
+
+9
+00:00:29.487 --> 00:00:31.566
+In this video: What CI is.
+
+10
+00:00:31.946 --> 00:00:33.464
+Here is what you will learn.
+
+11
+00:00:34.314 --> 00:00:35.471
+What C I means.
+
+12
+00:00:35.851 --> 00:00:37.495
+How a workflow file works.
+
+13
+00:00:37.875 --> 00:00:40.067
+And how checks protect a pull request.
+
+14
+00:00:41.517 --> 00:00:44.206
+CI stands for continuous integration.
+
+15
+00:00:44.586 --> 00:00:48.182
+Every time someone pushes, a fresh computer on GitHub
+
+16
+00:00:48.182 --> 00:00:51.711
+downloads the code, installs it, and runs the tests.
+
+17
+00:00:52.091 --> 00:00:53.044
+Automatically.
+
+18
+00:00:54.194 --> 00:00:58.272
+If a test fails, everyone finds out in minutes, not weeks later.
+
+19
+00:00:58.652 --> 00:01:01.784
+The change that broke it is small, and easy to find.
+
+20
+00:01:03.034 --> 00:01:06.191
+On GitHub, CI is done with GitHub Actions.
+
+21
+00:01:06.571 --> 00:01:11.734
+You describe the job in a small file, in the folder dot github slash workflows.
+
+22
+00:01:12.584 --> 00:01:14.257
+The on line says when to run.
+
+23
+00:01:14.637 --> 00:01:17.752
+Here, on every push, and on every pull request.
+
+24
+00:01:18.602 --> 00:01:20.151
+Jobs are the work to do.
+
+25
+00:01:20.531 --> 00:01:24.258
+This one, called test, runs on a fresh Ubuntu computer.
+
+26
+00:01:25.108 --> 00:01:26.484
+And steps run in order.
+
+27
+00:01:26.864 --> 00:01:27.998
+Check out the code.
+
+28
+00:01:28.378 --> 00:01:29.893
+Install the packages.
+
+29
+00:01:30.273 --> 00:01:31.359
+Run the tests.
+
+30
+00:01:32.209 --> 00:01:35.482
+If any step fails, the whole run fails, and goes red.
+
+31
+00:01:39.332 --> 00:01:40.920
+Tests run on every push.
+
+32
+00:01:41.300 --> 00:01:43.531
+Why does that matter for a pull request?
+
+33
+00:01:49.381 --> 00:01:51.173
+Here is where it really pays off.
+
+34
+00:01:51.553 --> 00:01:54.333
+Open a pull request, and the checks run on it.
+
+35
+00:01:55.183 --> 00:01:56.698
+This time a test fails.
+
+36
+00:01:57.078 --> 00:02:01.476
+The check turns red, right on the pull request, and the merge button warns you.
+
+37
+00:02:02.326 --> 00:02:03.978
+You fix it, and push again.
+
+38
+00:02:04.358 --> 00:02:06.368
+CI runs again, by itself.
+
+39
+00:02:06.748 --> 00:02:07.447
+Green.
+
+40
+00:02:07.827 --> 00:02:09.295
+Now it's safe to merge.
+
+41
+00:02:10.145 --> 00:02:13.703
+With branch protection, you can even make green checks a rule.
+
+42
+00:02:14.083 --> 00:02:16.302
+Then red code simply cannot be merged.
+
+43
+00:02:20.152 --> 00:02:21.180
+Let's recap.
+
+44
+00:02:22.030 --> 00:02:25.670
+CI runs your tests on every push, on a clean computer.
+
+45
+00:02:26.050 --> 00:02:31.106
+In GitHub Actions, a workflow file says when to run, the jobs, and the steps.
+
+46
+00:02:31.486 --> 00:02:34.536
+Checks show green or red on every pull request.
+
+47
+00:02:36.386 --> 00:02:37.235
+Quick check.
+
+48
+00:02:37.615 --> 00:02:39.664
+Your pull request shows a red check.
+
+49
+00:02:40.044 --> 00:02:41.115
+What does that mean?
+
+50
+00:02:46.965 --> 00:02:49.994
+One of the CI steps failed, usually a test.
+
+51
+00:02:50.374 --> 00:02:54.180
+Open the check to read the log, fix the problem, and push again.
+
+52
+00:02:56.030 --> 00:02:57.395
+Now try it yourself.
+
+53
+00:02:57.775 --> 00:03:00.923
+Open the lesson called What CI is, in the BossGit
+
+54
+00:03:00.923 --> 00:03:03.557
+course, and type the commands in the lab.
+
+55
+00:03:03.937 --> 00:03:06.016
+Typing them yourself is how it sticks.
+
+56
+00:03:07.466 --> 00:03:10.874
+Then test yourself on forty one real Git problems, and
+
+57
+00:03:10.874 --> 00:03:13.524
+climb the ranks from Newcomer to Git Boss.
+
+58
+00:03:14.874 --> 00:03:16.155
+Thanks for watching!
+
+59
+00:03:16.535 --> 00:03:20.289
+Learn Git from zero to advanced, for free, on BossGit.
+
+60
+00:03:20.669 --> 00:03:22.457
+The link is in the description.
+

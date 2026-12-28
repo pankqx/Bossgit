@@ -1,0 +1,16 @@
+Hashes, and why they matter | Git explained simply
+
+Every commit has a strange ID, like 3f9a1e7. It isn't random. It is a fingerprint of the commit. And it is the reason nobody can secretly change Git history.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "Hashes and why they matter".
+
+Chapters
+0:00 Intro
+0:43 1 · What a hash is
+1:33 2 · The chain
+2:10 3 · In practice
+2:32 Recap
+2:49 Quick check
+
+#git #github #learngit #programming

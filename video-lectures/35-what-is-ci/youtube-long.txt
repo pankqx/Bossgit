@@ -1,0 +1,16 @@
+What CI is | Git explained simply
+
+It works on my machine. Every developer has said it, right before it broke for everyone else. CI is a robot that tests every change, on a clean computer, before it can hurt anyone.
+
+Learn Git from zero to advanced, for free, with a real Git terminal in your browser: https://bossgit.com
+Practise this topic in the lesson "What CI is".
+
+Chapters
+0:00 Intro
+0:41 1 · What CI is
+1:03 2 · The workflow file
+1:49 3 · Checks on a pull request
+2:20 Recap
+2:36 Quick check
+
+#git #github #learngit #programming
